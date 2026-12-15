@@ -1,0 +1,62 @@
+{
+  "id": "./",
+  "name": "Quản lý tài chính",
+  "short_name": "Tài chính",
+  "description": "Quản lý tài chính cá nhân chạy offline: tiền mặt, ngân hàng, tiết kiệm, tài sản, nợ vay, thu chi, dự án.",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#d9e6fc",
+  "theme_color": "#2f6df0",
+  "lang": "vi",
+  "dir": "ltr",
+  "categories": [
+    "finance",
+    "productivity"
+  ],
+  "icons": [
+    {
+      "src": "icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icons/icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "Thu chi",
+      "short_name": "Thu chi",
+      "url": "./index.html#cash",
+      "icons": [
+        {
+          "src": "icons/icon-192.png",
+          "sizes": "192x192"
+        }
+      ]
+    },
+    {
+      "name": "Tài chính",
+      "short_name": "Tài chính",
+      "url": "./index.html#port",
+      "icons": [
+        {
+          "src": "icons/icon-192.png",
+          "sizes": "192x192"
+        }
+      ]
+    }
+  ]
+}
