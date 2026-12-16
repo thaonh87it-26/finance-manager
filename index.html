@@ -278,6 +278,10 @@ v_err:['Không dùng được micro ({e}). Hãy gõ câu lệnh.','Microphone un
 v_ph:['Nói hoặc gõ: chi 50 nghìn ăn trưa','Speak or type: spent 20 on lunch'],cat_g_tx:['Mục thu chi','Income & expense categories'],inst_t:['Cài đặt ứng dụng','Install app'],inst_b:['Cài app vào thiết bị','Install on this device'],
 drag_h:['Kéo để đổi thứ tự (hoặc dùng phím ↑ ↓)','Drag to reorder (or use ↑ ↓ keys)'],prog_by:['Tiến độ theo','Progress by'],pm_money:['Tiền','Amount'],pm_qty:['Số lượng','Quantity'],
 cat_g_unit:['Danh mục đơn vị','Units'],new_unit:['Đơn vị mới','New unit'],spent_l:['Đã chi','Spent'],dup_u:['Đơn vị đã tồn tại','Unit already exists'],unit_used_t:['Không thể xóa đơn vị','Can’t delete unit'],unit_used_m:['Đơn vị “{n}” đang được dùng ở:','Unit “{n}” is used in:'],lg_units:['Đơn vị','Unit'],
+tx_lock:['Phiếu gồm nhiều dòng liên quan (mua bán tài sản...): chỉ sửa được ngày và ghi chú. Muốn đổi số tiền hãy xóa rồi tạo lại.','This entry has linked lines (asset trades...): only the date and note can be edited. To change amounts, delete and re-create it.'],
+ab_t:['Giới thiệu và bản quyền','About and copyright'],
+ab_d:['Quản lý tài chính là ứng dụng ghi chép và theo dõi tiền cá nhân, chạy offline, dữ liệu lưu ngay trên thiết bị của bạn. Chức năng chính: ghi thu chi (kể cả nhập bằng giọng nói); quản lý tiền mặt, ngân hàng, tiết kiệm, quỹ dự phòng, tài sản, vay nợ và cho vay; dự thu dự chi có lặp lại; quản lý dự án theo giai đoạn và hạng mục; thống kê và biểu đồ dòng tiền; hướng dẫn từng bước, điểm thưởng và bảng đánh giá sử dụng; sao lưu JSON; giao diện Sáng hoặc Bóng mờ, tiếng Việt và English, tiền VND và USD.','Finance Manager is a personal money tracker that works offline and keeps your data on your own device. Main features: income and expense entries (including voice input); cash, bank, savings, emergency fund, assets, loans and lending; repeating planned income and expenses; projects with phases and items; statistics and cash-flow charts; a step-by-step guide, reward stars and a usage checklist; JSON backup; Light or Frosted look, Vietnamese and English, VND and USD.'],
+ab_c:['Bản quyền thuộc về thaonh87.it@gmail.com','Copyright belongs to thaonh87.it@gmail.com'],ab_time:['Thời gian: Hà Nội 12/2026','Date: Hanoi, 12/2026'],
 nav_check:['Đánh giá sử dụng','Usage checklist'],ck_score:['Điểm sử dụng','Usage score'],ck_used:['Đã dùng {a}/{b} tính năng','{a}/{b} features used'],
 ck_lv0:['Khởi đầu','Getting started'],ck_lv1:['Làm quen','Familiar'],ck_lv2:['Thành thạo','Proficient'],ck_lv3:['Chuyên gia','Expert'],
 ck_rules:['Dùng một tính năng lần đầu: +10 điểm. Mỗi lần khai báo dữ liệu thật: +3 (tối đa 5 lần). Mỗi lần sửa hoặc xóa: +1 (tối đa 5 lần). Bấm vào một dòng để xem chức năng và liên hệ với phần khác.','First use of a feature: +10. Each time you declare real data: +3 (up to 5 times). Each edit or delete: +1 (up to 5 times). Tap a row to see what it does and how it connects.'],
@@ -467,7 +471,7 @@ function ufSave(){ufRead();const s=F.src,a=F.act,amt=toBase(parseNum(F.amt)),ent
  persist();closeSheet();render();toast(t('saved'))}
 function txDetail(id){const x=db.tx.find(y=>y.id===id);if(!x)return;const n=x.gid?db.tx.filter(y=>y.gid===x.gid).length:1;
  openSheet(txTitle(x),`<p><b class='${x.type==='in'?'pos':'neg'}'>${x.type==='in'?'+':'−'}${money(x.amt)}</b> · ${fd(x.date)} · ${esc(nname(x.nk))}</p>`+(x.who?`<p class='mu'>${esc(x.who)}</p>`:'')+(n>1?`<p class='mu'>${t('grp_n',{n})}</p>`:'')+`<p class='mu'>${t('del_q')}</p>`,
- [{l:t('close')},{l:t('del'),c:'d',f:()=>{delGroup(id);persist();closeSheet();render();toast(t('deleted'))}}])}
+ [{l:t('close')},{l:t('del'),c:'d',f:()=>{delGroup(id);persist();closeSheet();render();toast(t('deleted'))}},{l:t('edit'),c:'p',f:()=>txEdit(id)}])}
 function adjForm(){const accs=accList();
  openSheet(t('adjust'),sel(t('acct'),'j_a',accs,'a:cash','data-act=\'adjr\'')+`<p class='mu'>${t('cur_bal')}: <b id='j_c'></b></p>`+fld(t('real_amt'),'j_r','',mi(cdec(),true))+`<p class='mu'>${t('diff')}: <b id='j_d'>—</b></p>`,
  [{l:t('cancel')},{l:t('save'),c:'p',f:()=>{const k=$('#j_a').value,d=toBase(parseNum($('#j_r').value))-val(k);if(!$('#j_r').value||!d)return toast(t('bad_num'));
@@ -516,7 +520,7 @@ const IC={plus:'<path d="M12 5v14M5 12h14"/>',edit:'<path d="M4 20h4L19 9l-4-4L4
 const AI={io:'swap',dep:'down',wd:'up',sell:'tag',gift:'gift',lost:'lost',repay:'up',collect:'down',more:'plus',buy:'cart'};
 const ic=n=>`<svg class='ic' viewBox='0 0 24 24' aria-hidden='true'>${IC[n]||''}</svg>`;
 const ib=(n,l,a,c)=>`<button class='btn s i ${c||''}' ${a} title='${esc(l)}' aria-label='${esc(l)}'>${ic(n)}</button>`;
-function btnIcon(l){const m={};m[t('cancel')]='x';m[t('close')]='x';m[t('save')]='check';m[t('del')]='trash';m[t('create')]='check';m[t('copy')]='copy';m[t('download')]='down';m[t('import')]='down';m['+ '+t('add')]='plus';m[t('v_mic')]='mic';return m[l]}
+function btnIcon(l){const m={};m[t('cancel')]='x';m[t('close')]='x';m[t('save')]='check';m[t('del')]='trash';m[t('create')]='check';m[t('copy')]='copy';m[t('download')]='down';m[t('import')]='down';m['+ '+t('add')]='plus';m[t('v_mic')]='mic';m[t('edit')]='edit';return m[l]}
 const tf=(l,i,v,r)=>`<label class='fl'>${l}<textarea id='${i}' rows='${r||2}'>${esc(v)}</textarea></label>`;
 const catOf=x=>{const c=x.cid&&db.cats.find(k=>k.id===x.cid);return c?c.name:(x.cat||'')};
 const catSel=(l,i,v)=>`<div class='fl'>${l}<div class='sr'><select id='${i}'>${[['','—'],...db.cats.map(c=>[c.id,c.name])].map(([k,n])=>`<option value='${esc(k)}'${String(v||'')===String(k)?' selected':''}>${esc(n)}</option>`).join('')}</select>${ib('plus',t('new_cat'),`data-act='qcat' data-for='${i}'`)}</div></div>`;
@@ -892,7 +896,7 @@ function trk(k,c,x,old,seen){
   if(A.f>B.f||A.i>B.i)bump('phase','a');else if(A.f<B.f||A.i<B.i)bump('phase','d');else if(sj(x.phases)!==sj(old.phases))bump('phase','e');else bump('project','e')}}
 function diffLog(){if(!snap||!db)return;const cut=Date.now()-30*864e5,seen=new Set(),delTx=[];
  COLS.forEach(c=>{const prev=snap[c],cur=new Map(db[c].map(x=>[x.id,x]));
-  cur.forEach((x,id)=>{if(!prev.has(id)){lg1('add',c,x);trk('a',c,x,null,seen)}else if(sj(x)!==prev.get(id)&&!QUIET.includes(c)){lg1('edit',c,x);if(c!=='tx')trk('e',c,x,JSON.parse(prev.get(id)),seen)}});
+  cur.forEach((x,id)=>{if(!prev.has(id)){lg1('add',c,x);trk('a',c,x,null,seen)}else if(sj(x)!==prev.get(id)&&!QUIET.includes(c)){lg1('edit',c,x);if(c!=='tx')trk('e',c,x,JSON.parse(prev.get(id)),seen);else{const kk='e'+(x.gid||x.id);if(!seen.has(kk)){seen.add(kk);bump(groupFeat(x.gid?db.tx.filter(y=>y.gid===x.gid):[x]),'e')}}}});
   prev.forEach((s,id)=>{if(!cur.has(id)){const o=JSON.parse(s);lg1('del',c,o);if(c==='tx')delTx.push(o);else trk('d',c,o,null,seen)}});
   snap[c]=new Map(db[c].map(x=>[x.id,sj(x)]))});
  const gs={};delTx.forEach(o=>{const k=o.gid||o.id;(gs[k]=gs[k]||[]).push(o)});Object.values(gs).forEach(l=>bump(groupFeat(l),'d'));
@@ -940,6 +944,22 @@ function vCheck(){let tot=0,mx=0;const R=FEATS.map(f=>{const r=featPts(f);tot+=r
   return `<div class='row' data-act='ckt' data-v='${f.k}'><span class='ckb ${r.used?'ok':''}'>${r.used?ic('check'):''}</span><div class='mid'><span class='nm'>${G2(f.t[0],f.t[1])}</span>${f.simple?'':`<small>${t('ck_cnt',{a:r.u.a,e:r.u.e+r.u.d})}</small>`}</div><span class='amt'>${r.pts}/${r.max}</span></div>`+
   (o?`<div class='ckd'><p>${G2(f.d[0],f.d[1])}</p><p><b>${t('ck_rel')}:</b> ${G2(f.rel[0],f.rel[1])}</p><div class='l2' style='margin:4px 0 0'><button class='btn s p' data-act='ckgo' data-v='${f.k}'>${ic('edit')}${t('ck_go')}</button></div></div>`:'')}).join('')+`</div>`});
  return h}
+
+/* ---------- Sửa phiếu thu chi ---------- */
+function txEdit(id){const x=db.tx.find(y=>y.id===id);if(!x)return;
+ const L0=x.gid?db.tx.filter(y=>y.gid===x.gid):[x],single=L0.length===1&&!x.mv&&x.nk[0]==='a',amtOk=!single&&L0.every(y=>y.amt===x.amt&&y.nk[0]!=='s'),note=tf(t('note'),'x_note',x.note);let b;
+ if(single){const accs=accList();if(!accs.some(a=>a[0]===x.nk))accs.push([x.nk,nname(x.nk)]);
+  b=`<div class='f2'>${sel(t('dir'),'x_dir',[['out',t('t_out')],['in',t('t_in')]],x.type)}${mf(t('amount'),'x_amt',x.amt)}</div><div class='f2'>${dtf(t('date'),'x_date',x.date)}${sel(t('acct'),'x_acc',accs,x.nk)}</div><div class='f2'>${catSel(t('cat'),'x_cid',x.cid)}${fld(t('who'),'x_who',x.who||'',`maxlength='60'`)}</div>`+(db.projects.length?sel(t('nav_proj'),'x_pid',[['','-'],...db.projects.map(p=>[p.id,p.name])],x.pid||''):'')+(x.iid?nf(t('qty'),'x_q',x.q,4):'')+note}
+ else b=(amtOk?mf(t('amount'),'x_amt',x.amt):`<p class='mu'>${t('tx_lock')}</p>`)+dtf(t('date'),'x_date',x.date)+note;
+ openSheet(t('edit')+': '+txTitle(x),b,[{l:t('cancel')},{l:t('save'),c:'p',f:()=>txEditSave(id,single,amtOk)}])}
+function txEditSave(id,single,amtOk){const x=db.tx.find(y=>y.id===id);if(!x)return;const L0=x.gid?db.tx.filter(y=>y.gid===x.gid):[x],date=$('#x_date').value||x.date,note=$('#x_note').value.trim();
+ if(single){const a=toBase(parseNum($('#x_amt').value));if(!(a>0))return toast(t('bad_num'));
+  adj(x.nk,-eff(x));x.type=$('#x_dir').value;x.amt=a;x.nk=$('#x_acc').value;x.cid=$('#x_cid').value;x.who=$('#x_who').value.trim();
+  if($('#x_pid')){const np=$('#x_pid').value;if(np!==(x.pid||'')&&x.iid){delete x.iid;delete x.q}x.pid=np}
+  if(x.iid&&$('#x_q'))x.q=parseNum($('#x_q').value);adj(x.nk,eff(x))}
+ else if(amtOk){const a=toBase(parseNum($('#x_amt').value));if(!(a>0))return toast(t('bad_num'));L0.forEach(y=>{adj(y.nk,-eff(y));y.amt=a;adj(y.nk,eff(y))})}
+ L0.forEach(y=>{y.date=date;y.note=note});persist();closeSheet();render();toast(t('saved'))}
+const aboutCard=()=>`<div class='card'><h3>${t('ab_t')}</h3><p style='margin:6px 0'>${t('ab_d')}</p><div class='mu'><b>${t('ab_c')}</b></div><div class='mu'>${t('ab_time')}</div></div>`;
 
 /* ---------- Các màn hình ---------- */
 const mon=()=>vm||td().slice(0,7);
@@ -1002,7 +1022,7 @@ function vStat1(){const[f,e]=range(),S=statsR(f,e),K=sp.k;
 function vSet(){const l=L(),st={idb:'st_idb',ls:'st_ls',mem:'st_mem'}[Store.mode];
  return `<div class='card'><h3>${t('set_lang')}</h3><div class='sg' style='margin-top:6px'>${['vi','en'].map(k=>`<button class='btn${k===l?' on':''}' data-act='lang' data-v='${k}' style='display:flex;align-items:center;gap:6px'>${FLAG[k]}${k==='vi'?'Tiếng Việt':'English'}</button>`).join('')}</div></div>
  <div class='card'><h3>${t('set_cur')}</h3><div class='f2' style='margin-top:6px'>${sel('','s_cur',[['VND','VND'],['USD','USD']],db.settings.cur,`data-act='cur'`)}${fld('','s_rate',numIn(db.settings.rate,2),mi(2)+` aria-label='${esc(t('rate'))}'`)}</div><small>${t('rate')} · ${t('cur_note')}</small></div>
- ${appearCard()}${installCard()}<div class='card'><h3>${t('data')}</h3><small>${t('storage')}: ${t(st)}</small><div class='sg' style='margin-top:6px'><button class='btn' data-act='exp'>${ic('up')}${t('export')}</button><button class='btn' data-act='imp'>${ic('down')}${t('import')}</button><button class='btn d' data-act='rst'>${ic('trash')}${t('reset')}</button></div></div>`}
+ ${appearCard()}${installCard()}<div class='card'><h3>${t('data')}</h3><small>${t('storage')}: ${t(st)}</small><div class='sg' style='margin-top:6px'><button class='btn' data-act='exp'>${ic('up')}${t('export')}</button><button class='btn' data-act='imp'>${ic('down')}${t('import')}</button><button class='btn d' data-act='rst'>${ic('trash')}${t('reset')}</button></div></div>${aboutCard()}`}
 const VIEWS={home:vHome2,cash:vCash,port:vPort,proj:vProj,stat:vStat,cat:vCat,log:vLog,guide:vGuide,check:vCheck,set:vSet};
 function render(){starSync();applyPrefs();const l=L();document.documentElement.lang=l;document.title=t('app');$('#ttl').innerHTML=`<span class='logo'><svg class='ic' viewBox='0 0 24 24'>${ICON.port}</svg></span>${esc(t('app'))}`;
  $('#nav').innerHTML=ROUTES.filter(r=>!CFG.includes(r)).map(r=>`<button class='pill${r===route?' on':''}' data-act='go' data-v='${r}'><svg viewBox='0 0 24 24' aria-hidden='true'>${ICON[r]}</svg>${t('nav_'+r)}</button>`).join('');
