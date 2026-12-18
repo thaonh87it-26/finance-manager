@@ -210,6 +210,9 @@ html[data-fr=glass] .no{background:#f0a500;color:#16213a}
 .sl{animation:sl .25s ease}@keyframes sl{from{opacity:0;transform:translateX(12px)}to{opacity:1;transform:none}}
 #starb{margin-left:auto;margin-right:6px;background:rgba(255,255,255,.88);padding:0 10px;gap:4px}#starb .ic{fill:#f5b301;stroke:#d99a00;width:16px;height:16px}
 html[data-fr=glass] #starb{background:rgba(12,24,52,.7);color:#fff}
+.drl .row[data-act]:hover,.chip[data-act=drill]:hover,.ov3>div[data-act=drill]:hover,.row[data-act=drill]:hover{background:rgba(47,109,240,.07)}
+.chip[data-act=drill]:hover{outline:1.5px solid var(--bl);outline-offset:-1.5px}
+svg text,svg circle,svg polyline,svg polygon,svg rect:not([data-act]),svg line{pointer-events:none}
 .ckb{width:22px;height:22px;border-radius:50%;border:2px solid var(--ln);display:flex;align-items:center;justify-content:center;flex:none;color:#fff}.ckb.ok{background:var(--gr);border-color:var(--gr)}.ckb .ic{width:14px;height:14px;stroke-width:3}
 .ckd{background:var(--ch);border-radius:10px;padding:8px 10px;margin:2px 0 6px;font-size:13px}.ckd p{margin:0 0 4px}
 .cal{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;margin-top:6px}.cal div{text-align:center;border-radius:8px;padding:5px 0;font-size:12px;background:var(--ch)}.cal .ok{background:rgba(26,154,86,.2);color:var(--gr)}.cal .no2{background:rgba(214,59,59,.15);color:var(--rd)}
@@ -387,7 +390,7 @@ const pn=id=>{const p=db.projects.find(x=>x.id===id);return p?esc(p.name):''};
 const sheetOn=()=>$('#ov').classList.contains('on');
 function openSheet(title,body,actions){const o=$('#ov');o.innerHTML=`<div class='sh' role='dialog' aria-modal='true'><h3>${title}</h3>${body}<div class='ar'></div></div>`;
  const r=o.querySelector('.ar');actions.forEach(a=>{const b=document.createElement('button');b.className='btn '+(a.c||'')+(btnIcon(a.l)?' i':'');if(btnIcon(a.l))b.innerHTML=ic(btnIcon(a.l));else b.textContent=a.l;b.title=a.l;b.setAttribute('aria-label',a.l);b.onclick=()=>a.f?a.f():closeSheet();r.appendChild(b)});o.classList.add('on');dirty=false;hPush()}
-function closeSheet(){$('#ov').classList.remove('on');dirty=false;hPop()}
+function closeSheet(){if(ctx&&ctx.child){drillOpen();return}ctx=null;$('#ov').classList.remove('on');dirty=false;hPop()}
 function hPush(){if(hOpen)return;try{history.pushState({sh:1},'');hOpen=true}catch(e){}}
 function hPop(){if(!hOpen)return;hOpen=false;skipPop++;try{history.back()}catch(e){skipPop--}}
 function tryClose(){if(!sheetOn())return;if(!dirty){closeSheet();return}if($('#ov .cf'))return;
@@ -570,7 +573,7 @@ function vLog(){const l=[...db.log].sort((a,b)=>b.ts-a.ts).slice(0,400);let day=
 
 IC.wallet=ICON.port;IC.target='<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/>';IC.coins='<ellipse cx="12" cy="6" rx="7" ry="3"/><path d="M5 6v6c0 1.7 3.1 3 7 3s7-1.3 7-3V6M5 12v6c0 1.7 3.1 3 7 3s7-1.3 7-3v-6"/>';IC.piggy='<path d="M19 11a7 7 0 0 0-7-5H9a5 5 0 0 0-5 5v1a4 4 0 0 0 2 3v3h3v-2h4v2h3v-3a5 5 0 0 0 3-4z"/><circle cx="15" cy="11" r=".8"/>';
 const rIc=x=>{const m=x.mv||x.nk[0]!=='a';return `<span class='rb ${m?'b':x.type==='in'?'g':'r'}'>${ic(m?'swap':x.type==='in'?'down':'up')}</span>`};
-function vHome2b(){const M=stats(),O=overdue(),mo=td().slice(0,7),e=iso(new Date(+mo.slice(0,4),+mo.slice(5),0)),
+function vHome2bOld(){const M=stats(),O=overdue(),mo=td().slice(0,7),e=iso(new Date(+mo.slice(0,4),+mo.slice(5),0)),
  col=(c,i,l,v,k)=>`<div><span class='bic ${c}'>${ic(i)}</span><small>${l}</small><b class='${k||''}'>${v}</b></div>`,
  ml=new Date(+mo.slice(0,4),+mo.slice(5)-1,1).toLocaleDateString(L()==='vi'?'vi-VN':'en-US',{month:'long',year:'numeric'}),
  recent=db.tx.map((x,i)=>[x,i]).sort((a,b)=>b[0].date.localeCompare(a[0].date)||b[1]-a[1]).slice(0,5).map(a=>a[0]),
@@ -750,20 +753,20 @@ function gBuckets(){const n=new Date(),y=n.getFullYear(),m=n.getMonth(),d=n.getD
 const gEff=x=>{const e=eff(x);return x.nk[0]==='d'?((get(x.nk)||{}).kind==='lend'?e:-e):e};
 function atDate(k,d){let v=k==='cash'?Calc.avail():Calc.grand();db.tx.forEach(x=>{if(x.date>d){if(k==='cash'){if(x.nk[0]==='a')v-=eff(x)}else v-=gEff(x)}});return v}
 function barSvg(D){const mx=Math.max(1,...D.map(d=>Math.max(d.i,d.o))),W=560,H=170,pb=20,pt=13,bw=W/D.length,k=v=>(H-pb-pt)*v/mx,step=D.length>16?2:1;let s='';
- D.forEach((b,n)=>{const x=n*bw,w=bw*.3;[[b.i,x+bw*.16,'#1a9a56'],[b.o,x+bw*.54,'#d23f3f']].forEach(([v,px,c])=>{if(v>0){const h=Math.max(2,k(v));s+=`<rect x='${px}' y='${H-pb-h}' width='${w}' height='${h}' rx='2' fill='${c}'/>`+(D.length<=12?`<text x='${px+w/2}' y='${H-pb-h-3}' text-anchor='middle' font-size='9' style='fill:var(--mu)'>${short(v)}</text>`:'')}});
+ D.forEach((b,n)=>{const x=n*bw,w=bw*.3;if(b.id)s+=`<rect x='${x}' y='0' width='${bw}' height='${H-pb}' fill='transparent' data-act='drill' data-v='${b.id}' style='cursor:pointer'/>`;[[b.i,x+bw*.16,'#1a9a56'],[b.o,x+bw*.54,'#d23f3f']].forEach(([v,px,c])=>{if(v>0){const h=Math.max(2,k(v));s+=`<rect x='${px}' y='${H-pb-h}' width='${w}' height='${h}' rx='2' fill='${c}'/>`+(D.length<=12?`<text x='${px+w/2}' y='${H-pb-h-3}' text-anchor='middle' font-size='9' style='fill:var(--mu)'>${short(v)}</text>`:'')}});
   if(n%step===0)s+=`<text x='${x+bw/2}' y='${H-5}' text-anchor='middle' font-size='10' style='fill:var(--mu)'>${b.l}</text>`});
  return `<svg viewBox='0 0 ${W} ${H}' style='width:100%;height:auto;display:block' role='img'><line x1='0' x2='${W}' y1='${H-pb}' y2='${H-pb}' style='stroke:var(--ln)'/>${s}</svg>`}
 function lineSvg(D,col){const W=560,H=180,pl=10,pr=10,pb=22,pt=18,vs=D.map(d=>d.v);let mn=Math.min(...vs),mx=Math.max(...vs);if(mn===mx){mn-=1;mx+=1}const pad=(mx-mn)*.1;mn-=pad;mx+=pad;
  const X=i=>D.length>1?pl+i*(W-pl-pr)/(D.length-1):W/2,Y=v=>pt+(H-pt-pb)*(1-(v-mn)/(mx-mn)),pts=D.map((d,i)=>X(i)+','+Y(d.v)).join(' '),
  zero=mn<0&&mx>0?`<line x1='0' x2='${W}' y1='${Y(0)}' y2='${Y(0)}' style='stroke:var(--ln)' stroke-dasharray='4 4'/>`:'',lab=Math.ceil(D.length/6),xl=Math.ceil(D.length/8);let s='';
- D.forEach((d,i)=>{s+=`<circle cx='${X(i)}' cy='${Y(d.v)}' r='3' fill='${col}'/>`;
+ D.forEach((d,i)=>{if(d.id)s+=`<rect x='${X(i)-W/D.length/2}' y='0' width='${W/D.length}' height='${H-pb}' fill='transparent' data-act='drill' data-v='${d.id}' style='cursor:pointer'/>`;s+=`<circle cx='${X(i)}' cy='${Y(d.v)}' r='3' fill='${col}'/>`;
   if(i%lab===0||i===D.length-1)s+=`<text x='${X(i)}' y='${Y(d.v)-7}' text-anchor='${i===0?'start':i===D.length-1?'end':'middle'}' font-size='9.5' style='fill:var(--mu)'>${shortS(d.v)}</text>`;
   if(i%xl===0||i===D.length-1)s+=`<text x='${X(i)}' y='${H-5}' text-anchor='middle' font-size='10' style='fill:var(--mu)'>${d.l}</text>`});
  return `<svg viewBox='0 0 ${W} ${H}' style='width:100%;height:auto;display:block' role='img'><line x1='0' x2='${W}' y1='${H-pb}' y2='${H-pb}' style='stroke:var(--ln)'/>${zero}<polygon points='${X(0)},${H-pb} ${pts} ${X(D.length-1)},${H-pb}' fill='${col}' opacity='.12'/><polyline points='${pts}' fill='none' stroke='${col}' stroke-width='2.5' stroke-linejoin='round'/>${s}</svg>`}
 function flowCard(){const B=gBuckets(),T0=td();let body;
- if(fc.k==='flow'){const D=B.map(([a,b,l])=>{let i=0,o=0;legs().forEach(x=>{if(x.date>=a&&x.date<=b){if(x.type==='in')i+=x.amt;else o+=x.amt}});return{l,i,o}});
+ if(fc.k==='flow'){const D=B.map(([a,b,l])=>{let i=0,o=0;legs().forEach(x=>{if(x.date>=a&&x.date<=b){if(x.type==='in')i+=x.amt;else o+=x.amt}});return{l,i,o,id:dq(txList(l+' · '+t('fl_flow'),()=>legs().filter(x=>x.date>=a&&x.date<=b)))}});
   body=barSvg(D)+`<div class='mu' style='display:flex;gap:12px'><span><i class='dot' style='background:#1a9a56'></i> ${t('t_in')}</span><span><i class='dot' style='background:#d23f3f'></i> ${t('t_out')}</span></div>`}
- else{const D=B.map(([a,b,l])=>({l,v:atDate(fc.k,b>T0?T0:b)}));body=lineSvg(D,fc.k==='cash'?'#4d8dff':'#f0a500')}
+ else{const D=B.map(([a,b,l])=>({l,v:atDate(fc.k,b>T0?T0:b),id:dq(txList(l+' · '+t('fl_'+fc.k),()=>fc.k==='cash'?db.tx.filter(x=>x.nk[0]==='a'&&x.date>=a&&x.date<=b):db.tx.filter(x=>x.date>=a&&x.date<=b)))}));body=lineSvg(D,fc.k==='cash'?'#4d8dff':'#f0a500')}
  return `<div class='card'><div class='hd'><h3>${t('fl_t')}</h3><div class='sg'>${['day','week','month'].map(g=>`<button class='btn s${fc.g===g?' on':''}' data-act='fcg' data-v='${g}'>${t('g_'+g)}</button>`).join('')}</div></div><div class='tabs'>${[['flow','fl_flow'],['cash','fl_cash'],['grand','fl_grand']].map(([k,n])=>`<button class='${fc.k===k?'on':''}' data-act='fck' data-v='${k}'>${t(n)}</button>`).join('')}</div>${body}<small>${t('fl_'+fc.k+'_h')}</small></div>`}
 function vStat(){return flowCard()+vStat1()}
 
@@ -961,6 +964,54 @@ function txEditSave(id,single,amtOk){const x=db.tx.find(y=>y.id===id);if(!x)retu
  L0.forEach(y=>{y.date=date;y.note=note});persist();closeSheet();render();toast(t('saved'))}
 const aboutCard=()=>`<div class='card'><h3>${t('ab_t')}</h3><p style='margin:6px 0'>${t('ab_d')}</p><div class='mu'><b>${t('ab_c')}</b></div><div class='mu'>${t('ab_time')}</div></div>`;
 
+/* ---------- Truy xuất ngược: bấm số liệu để xem danh sách chi tiết ---------- */
+let ctx=null,dqn=0;const DRQ={};
+const dq=fn=>{const k='q'+(++dqn);DRQ[k]=fn;return k};
+const chipd=(l,v,c,id)=>`<div class='chip' data-act='drill' data-v='${id}' style='cursor:pointer'><small>${l}</small><b class='${c||''}'>${v}</b></div>`;
+const rowK=(l,v,s,c,id)=>`<div class='row'${id?` data-act='drill' data-v='${id}'`:''}><div class='mid'><span class='nm'>${l}</span></div><span class='amt ${c||''}'>${s||''}${money(v)}</span></div>`;
+function openDrill(fn,parent){ctx={fn,parent:parent||null,child:false};drillOpen()}
+function drillOpen(){const d=ctx.fn();ctx.child=false;openSheet(esc(d.t),`<div class='drl'>${d.head||''}${d.rows}</div>`,[{l:t('close'),f:()=>{const p=ctx&&ctx.parent;ctx=null;if(p){ctx=p;drillOpen()}else closeSheet()}}])}
+function txList(title,get){return()=>{const l=get().map((x,i)=>[x,i]).sort((a,b)=>b[0].date.localeCompare(a[0].date)||b[1]-a[1]).map(a=>a[0]),I=sm(l.filter(x=>x.type==='in').map(x=>x.amt)),O=sm(l.filter(x=>x.type!=='in').map(x=>x.amt));
+ return{t:title,head:`<div class='chips' style='margin:0 0 6px'>${chip(t('t_in'),money(I),'pos')}${chip(t('t_out'),mz(O),'neg')}${dchip(t('diff'),I-O)}</div>`,rows:l.length?l.map(txRow).join(''):`<p class='mu'>${t('none')}</p>`}}}
+function ent2(k,x){const neg=k==='debt'&&x.kind!=='lend';return `<div class='row' data-act='edit' data-k='${k}' data-id='${x.id}'><div class='mid'><span class='nm'>${k==='cash'?t('c_cash'):esc(x.name)}${k==='debt'?` <span class='tag'>${t(x.kind==='lend'?'lend':'borrow')}</span>`:''}</span>${k==='debt'||k==='sav'?`<small>${debtInfo(x)}</small>`:k==='asset'?`<small>${numIn(x.qty,4)} \u00d7 ${money(x.price)}</small>`:''}</div><b class='amt ${neg?'neg':''}'>${neg?'\u2212':''}${money(entVal(k,x))}</b></div>`}
+const entList2=(title,k,flt)=>()=>{const r=rowsOf(k).filter(flt||(()=>true));return{t:title,head:`<div class='chips' style='margin:0 0 6px'>${chip(t('amount'),money(sm(r.map(x=>entVal(k,x)))))}</div>`,rows:r.length?r.map(x=>ent2(k,x)).join(''):`<p class='mu'>${t('none')}</p>`}};
+const drAvail=()=>({t:t('avail'),head:`<div class='chips' style='margin:0 0 6px'>${chip(t('c_cash'),money(Calc.cash()))}${chip(t('c_bank'),money(Calc.bank()))}${chip(t('avail'),money(Calc.avail()))}</div>`,rows:db.accounts.map(x=>ent2(x.type==='cash'?'cash':'bank',x)).join('')});
+const planList=(title,flt)=>()=>{const l=actP().filter(flt).sort((a,b)=>a.date.localeCompare(b.date)),S=sm(l.map(p=>p.amt));return{t:title,head:`<div class='chips' style='margin:0 0 6px'>${chip(t('amount'),money(S))}</div>`,rows:l.length?l.map(p=>`<div class='row' data-act='epl' data-id='${p.id}'><div class='mid'><span class='nm'>${lbl(p)}</span><small>${fd(p.date)}${p.rep?' \u00b7 '+t('rep_'+p.rep):''} \u00b7 ${esc(nname(p.nk))}</small></div><span class='amt ${p.type==='in'?'pos':'neg'}'>${p.type==='in'?'+':'\u2212'}${money(p.amt)}</span></div>`).join(''):`<p class='mu'>${t('none')}</p>`}};
+const premList=inc=>()=>{const R=pItemsRem().filter(o=>(o.i.type==='in')===inc);return{t:t('from_proj')+' \u00b7 '+t(inc?'t_in':'t_out'),head:'',rows:R.length?R.map(o=>`<div class='row' data-act='ufj' data-pj='${o.p.id}' data-ph='${o.f.id}' data-it='${o.i.id}'><div class='mid'><span class='nm'>${esc(o.i.name)}</span><small>${esc(o.p.name)} \u203a ${esc(o.f.name)}</small></div><span class='amt ${inc?'pos':'neg'}'>${inc?'+':'\u2212'}${money(o.r)}</span></div>`).join(''):`<p class='mu'>${t('none')}</p>`}};
+const drProj=()=>{const P=actP(),pi=sm(P.filter(p=>p.type==='in').map(p=>p.amt)),po=sm(P.filter(p=>p.type!=='in').map(p=>p.amt)),R=pItemsRem(),ri=sm(R.filter(o=>o.i.type==='in').map(o=>o.r)),ro=sm(R.filter(o=>o.i.type!=='in').map(o=>o.r));
+ return{t:t('proj'),head:'',rows:rowK(t('avail'),Calc.avail(),'','',dq(drAvail))+rowK(t('p_in'),pi,'+ ','pos',dq(planList(t('p_in'),p=>p.type==='in')))+rowK(t('p_out'),po,'\u2212 ','neg',dq(planList(t('p_out'),p=>p.type!=='in')))+rowK(t('from_proj')+' \u00b7 '+t('t_in'),ri,'+ ','pos',dq(premList(true)))+rowK(t('from_proj')+' \u00b7 '+t('t_out'),ro,'\u2212 ','neg',dq(premList(false)))+rowK(t('proj'),Calc.proj(),'= ','')}};
+const drPlanOut=()=>{const po=sm(actP().filter(p=>p.type!=='in').map(p=>p.amt)),ro=sm(pItemsRem().filter(o=>o.i.type!=='in').map(o=>o.r));return{t:t('plan_exp'),head:'',rows:rowK(t('p_out'),po,'','neg',dq(planList(t('p_out'),p=>p.type!=='in')))+rowK(t('from_proj'),ro,'','neg',dq(premList(false)))+rowK(t('plan_exp'),po+ro,'= ','neg')}};
+const drGrand=()=>({t:t('grand'),head:'',rows:rowK(t('avail'),Calc.avail(),'','',dq(drAvail))+rowK(t('c_sav'),Calc.savings(),'+ ','',dq(entList2(t('c_sav'),'sav')))+rowK(t('c_res'),Calc.reserve(),'+ ','',dq(entList2(t('c_res'),'res')))+rowK(t('c_asset'),Calc.assets(),'+ ','',dq(entList2(t('c_asset'),'asset')))+rowK(t('lend'),Calc.lend(),'+ ','pos',dq(entList2(t('lend'),'debt',x=>x.kind==='lend')))+rowK(t('borrow'),Calc.borrow(),'\u2212 ','neg',dq(entList2(t('borrow'),'debt',x=>x.kind!=='lend')))+rowK(t('grand'),Calc.grand(),'= ','')});
+const monthEnd=m=>iso(new Date(+m.slice(0,4),+m.slice(5),0));
+const drInc=(f,e,ty,title)=>txList(title,()=>legs().filter(x=>x.type===ty&&x.date>=f&&x.date<=e));
+function drOpen(f,e){const S=statsR(f,e),imp=Calc.avail()-S.open;
+ return{t:t('open')+' \u00b7 '+fd(f),head:'',rows:rowK(t('avail'),Calc.avail(),'','',dq(drAvail))+rowK(fd(f)+' \u2192 '+t('g_day').toLowerCase()+' nay',Math.abs(imp),imp>=0?'\u2212 ':'+ ','',dq(txList(t('open'),()=>db.tx.filter(x=>x.nk[0]==='a'&&x.date>=f))))+rowK(t('open'),S.open,'= ','')}}
+function drEnd(f,e){const S=statsR(f,e),mvn=S.end-S.open-S.inc+S.out;
+ return{t:t('balance')+' \u00b7 '+fd(e),head:'',rows:rowK(t('open'),S.open,'','',dq(()=>drOpen(f,e)))+rowK(t('income'),S.inc,'+ ','pos',dq(drInc(f,e,'in',t('income'))))+rowK(t('expense'),S.out,'\u2212 ','neg',dq(drInc(f,e,'out',t('expense'))))+rowK(t('a_dep')+' / '+t('a_buy'),Math.abs(mvn),mvn>=0?'+ ':'\u2212 ','',dq(txList(t('a_dep'),()=>db.tx.filter(x=>x.nk[0]==='a'&&x.mv&&x.date>=f&&x.date<=e))))+rowK(t('balance'),S.end,'= ','')}}
+function grpHtml2(title,rows,mk){const tot=sm(rows.map(r=>r[1]));return `<div class='card'><h3>${title}</h3>`+(rows.length?rows.map(([k,v])=>{const pc=Math.round(v*100/tot),id=mk?mk(k):'';return `<div class='row' style='border:0;padding:5px 0 0'${id?` data-act='drill' data-v='${id}'`:''}><div class='mid'><span class='nm'>${esc(k)}</span></div><span class='amt'>${money(v)} \u00b7 ${pc}%</span></div><div class='bar'><i style='width:${pc}%'></i></div>`}).join(''):`<p class='mu'>${t('none')}</p>`)+`</div>`}
+const chipsP=(f,e,S,cls)=>`<div class='chips'${cls||''}>${chipd(t('open'),money(S.open),'',dq(()=>drOpen(f,e)))}${chipd(t('income'),money(S.inc),'pos',dq(drInc(f,e,'in',t('income'))))}${chipd(t('expense'),mz(S.out),'neg',dq(drInc(f,e,'out',t('expense'))))}${chipd(t('balance'),money(S.end),'',dq(()=>drEnd(f,e)))}</div>`;
+function vHome2b(){const M=stats(),O=overdue(),mo=td().slice(0,7),f=mo+'-01',e=monthEnd(mo),
+ col=(c,i,l,v,k,id)=>`<div${id?` data-act='drill' data-v='${id}' style='cursor:pointer'`:''}><span class='bic ${c}'>${ic(i)}</span><small>${l}</small><b class='${k||''}'>${v}</b></div>`,
+ ml=new Date(+mo.slice(0,4),+mo.slice(5)-1,1).toLocaleDateString(L()==='vi'?'vi-VN':'en-US',{month:'long',year:'numeric'}),
+ recent=db.tx.map((x,i)=>[x,i]).sort((a,b)=>b[0].date.localeCompare(a[0].date)||b[1]-a[1]).slice(0,5).map(a=>a[0]),
+ prj=db.projects.filter(p=>pst(p)!=='st_2').slice(0,3),inM=ty=>txList(t(ty==='in'?'income':'expense')+' \u00b7 '+ml,()=>legs().filter(x=>x.type===ty&&x.date>=f&&x.date<=e));
+ const A=`<div class='card'><div class='ov3'>${col('b','wallet',t('avail'),money(Calc.avail()),'',dq(drAvail))}${col('g','target',t('proj'),money(Calc.proj()),'',dq(drProj))}${col('o','coins',t('grand'),money(Calc.grand()),'',dq(drGrand))}</div><div class='chips'>${chip(`${t('due_in')} (${O.ni})`,money(O.i),'pos','over_in')}${chip(`${t('due_out')} (${O.no})`,mz(O.o),'neg','over_out')}</div><div class='chips'>${chipd(t('c_res'),money(Calc.reserve()),'',dq(entList2(t('c_res'),'res')))}${chipd(t('c_sav'),money(Calc.savings()),'',dq(entList2(t('c_sav'),'sav')))}${chipd(t('c_asset'),money(Calc.assets()),'',dq(entList2(t('c_asset'),'asset')))}${chipd(t('lend'),money(Calc.lend()),'pos',dq(entList2(t('lend'),'debt',x=>x.kind==='lend')))}${chipd(t('borrow'),mz(Calc.borrow()),'neg',dq(entList2(t('borrow'),'debt',x=>x.kind!=='lend')))}</div></div>`,
+ B=`<div class='card'><div class='hd'><div><h3 class='ttl2'>${t('ov_t')}</h3><small style='text-transform:capitalize'>${ml}</small></div></div><div class='ov3'>${col('g','down',t('income'),money(M.inc),'pos',dq(inM('in')))}${col('r','up',t('expense'),mz(M.out),'neg',dq(inM('out')))}${col('b','piggy',t('c_sav'),money(Calc.savings()),'',dq(entList2(t('c_sav'),'sav')))}</div></div>`,
+ R=`<div class='card'><div class='hd'><h3>${t('recent')}</h3><button class='lk' data-act='go' data-v='cash'>${t('see_all')} \u203a</button></div>`+(recent.length?recent.map(txRow).join(''):`<p class='mu'>${t('none')}</p>`)+`</div>`,
+ P=`<div class='card'><div class='hd'><h3>${t('prj_plan')}</h3><button class='lk' data-act='go' data-v='proj'>${t('see_all')} \u203a</button></div>`+(prj.length?prj.map(p=>{const s=pStat(p),pc=s.po>0?Math.min(100,Math.round(s.so*100/s.po)):0;return `<div class='row' data-act='opj' data-id='${p.id}'><div class='mid'><span class='nm'>${esc(p.name)}</span><div class='bar'><i style='width:${pc}%'></i></div><small>${t('left')}: ${money(Math.max(s.po-s.so,0))}</small></div><b>${pc}%</b></div>`}).join(''):`<p class='mu'>${t('none')}</p>`)+`</div>`,
+ D=buckets().map(([a,b,l])=>{let i=0,o=0;legs().forEach(x=>{if(x.date>=a&&x.date<=b){if(x.type==='in')i+=x.amt;else o+=x.amt}});return{l,i,o,id:dq(txList(l,()=>legs().filter(x=>x.date>=a&&x.date<=b)))}}),
+ C=`<div class='card'><div class='hd'><h3>${t('chart_t')}</h3><div class='sg'>${['week','month'].map(m=>`<button class='btn s${cm===m?' on':''}' data-act='cmode' data-v='${m}'>${t('m_'+m)}</button>`).join('')}</div></div>${barSvg(D)}<div class='mu' style='display:flex;gap:12px'><span><i class='dot' style='background:#1a9a56'></i> ${t('t_in')}</span><span><i class='dot' style='background:#d23f3f'></i> ${t('t_out')}</span></div></div>`;
+ return `<div class='g2'><div>${A}${B}${R}</div><div>${P}${C}${grpHtml2(t('top_exp'),groupBy(f,e,'out',catOf).slice(0,5),n=>dq(txList(n,()=>legs().filter(x=>x.type==='out'&&x.date>=f&&x.date<=e&&(catOf(x)||'\u2014')===n))))}</div></div>`}
+function vStat1(){const[f,e]=range(),S=statsR(f,e),K=sp.k;
+ let h=`<div class='card'><div class='sg'>${['week','month','year','custom'].map(m=>`<button class='btn s${sp.m===m?' on':''}' data-act='smode' data-v='${m}'>${t('m_'+m)}</button>`).join('')}</div>`;
+ h+=sp.m==='custom'?`<div class='f2' style='margin-top:7px'>${dtf(t('from'),'r_f',f)}${dtf(t('to'),'r_e',e)}</div>`:`<div class='mn' style='margin:7px 0 0'><button class='btn s' data-act='rprev'>\u2039</button><b>${rlabel(f,e)}</b><button class='btn s' data-act='rnext'>\u203a</button></div>`;
+ h+=chipsP(f,e,S)+`</div>`;
+ const pl=Calc.planOut(),av=Calc.avail(),rs=Calc.reserve(),ln=(a,v,s,c,id)=>rowK(a,v,s,c,id);
+ h+=`<div class='card'><h3>${t('after')}</h3><small>${t('after_hint')}</small>${ln(t('avail'),av,'','',dq(drAvail))}${ln(t('c_res'),rs,'+ ','',dq(entList2(t('c_res'),'res')))}${ln(t('c_sav'),Calc.savings(),'+ ','',dq(entList2(t('c_sav'),'sav')))}${ln(t('lend'),Calc.lend(),'+ ','pos',dq(entList2(t('lend'),'debt',x=>x.kind==='lend')))}${ln(t('borrow'),Calc.borrow(),'\u2212 ','neg',dq(entList2(t('borrow'),'debt',x=>x.kind!=='lend')))}${ln(t('plan_exp'),pl,'\u2212 ','neg',dq(drPlanOut))}${ln(t('after'),av+rs+Calc.savings()+Calc.lend()-Calc.borrow()-pl,'= ','')}</div>`;
+ h+=`<div class='card'><div class='sg'>${['out','in'].map(k=>`<button class='btn s${K===k?' on':''}' data-act='skind' data-v='${k}'>${t(k==='out'?'t_out':'t_in')}</button>`).join('')}</div></div>`;
+ const gk=(fn)=>n=>dq(txList(n,()=>legs().filter(x=>x.type===K&&x.date>=f&&x.date<=e&&(fn(x)||'\u2014')===n))),pj=x=>(db.projects.find(p=>p.id===x.pid)||{}).name;
+ return h+grpHtml2(t('by_cat'),groupBy(f,e,K,catOf),gk(catOf))+grpHtml2(t('by_who'),groupBy(f,e,K,x=>x.who),gk(x=>x.who))+grpHtml2(t('by_proj'),groupBy(f,e,K,pj),gk(pj))}
+
 /* ---------- Các màn hình ---------- */
 const mon=()=>vm||td().slice(0,7);
 const shiftM=(m,d)=>{const[y,n]=m.split('-').map(Number),x=new Date(y,n-1+d,1);return x.getFullYear()+'-'+String(x.getMonth()+1).padStart(2,'0')};
@@ -998,7 +1049,7 @@ function vPDOld(p){const s=pStat(p),ph=p.phases||[];
  <div class='chips'>${chip(t('plan_out'),money(s.po))}${chip(t('expense'),mz(s.so),'neg')}${chip(t('left'),money(s.po-s.so),s.po-s.so<0?'neg':'')}${s.pi||s.si?chip(t('plan_in'),money(s.pi))+chip(t('income'),money(s.si),'pos')+chip(t('left'),money(s.pi-s.si)):''}</div></div>`+(ph.length?ph.map(card).join(''):`<div class='card'><p class='mu'>${t('none')}</p></div>`)}
 function vCash(){const MM=mon(),M=stats(MM),T=td(),od=actP().filter(p=>p.date<=T).length;
  let h=`<div class='card'><div class='hero'><div><div class='mu'>${t('avail')}</div><div class='big'>${money(Calc.avail())}</div></div><div class='rt'><small>${t('proj')}</small><b>${money(Calc.proj())}</b></div></div></div>`;
- h+=`<div class='card'>${mnav(MM)}<div class='chips' style='margin-top:0'>${chip(t('open'),money(M.open))}${chip(t('income'),money(M.inc),'pos')}${chip(t('expense'),mz(M.out),'neg')}${chip(t('balance'),money(M.end))}</div><div class='l2'><button class='btn s' data-act='adjf'>${ic('sliders')}${t('adjust')}</button></div></div>`;
+ h+=`<div class='card'>${mnav(MM)}${chipsP(MM+'-01',monthEnd(MM),M,` style='margin-top:0'`)}<div class='l2'><button class='btn s' data-act='adjf'>${ic('sliders')}${t('adjust')}</button></div></div>`;
  h+=`<div class='card'><div class='tabs'><button class='${sub==='tx'?'on':''}' data-act='sub' data-v='tx'>${t('s_tx')}</button><button class='${sub==='plan'?'on':''}' data-act='sub' data-v='plan'>${t('s_plan')}${od?` <span class='tag neg'>${od}</span>`:''}</button></div>`;
  if(sub==='tx'){const l=db.tx.map((x,i)=>[x,i]).filter(a=>a[0].date.slice(0,7)===MM).sort((a,b)=>b[0].date.localeCompare(a[0].date)||b[1]-a[1]).map(a=>a[0]);h+=l.length?l.map(txRow).join(''):`<p class='mu'>${t('none')}</p>`}
  else{const l=[...db.plans].sort((a,b)=>a.date.localeCompare(b.date)).filter(p=>pf==='over_in'?!p.off&&p.date<=T&&p.type==='in':pf==='over_out'?!p.off&&p.date<=T&&p.type!=='in':1),R=pItemsRem();
@@ -1011,7 +1062,7 @@ function range(){const r=sp.ref||td(),[y,mo,d]=r.split('-').map(Number);
  if(sp.m==='month')return[r.slice(0,7)+'-01',iso(new Date(y,mo,0))];if(sp.m==='year')return[y+'-01-01',y+'-12-31'];return[sp.f||td().slice(0,7)+'-01',sp.e||td()]}
 function shiftR(k){const[y,mo,d]=(sp.ref||td()).split('-').map(Number);sp.ref=iso(sp.m==='week'?new Date(y,mo-1,d+7*k):sp.m==='month'?new Date(y,mo-1+k,1):new Date(y+k,mo-1,1))}
 function rlabel(f,e){if(sp.m==='week')return fd(f)+' - '+fd(e);if(sp.m==='year')return f.slice(0,4);const[y,n]=f.split('-').map(Number);return new Date(y,n-1,1).toLocaleDateString(L()==='vi'?'vi-VN':'en-US',{month:'long',year:'numeric'})}
-function vStat1(){const[f,e]=range(),S=statsR(f,e),K=sp.k;
+function vStat1Old(){const[f,e]=range(),S=statsR(f,e),K=sp.k;
  let h=`<div class='card'><div class='sg'>${['week','month','year','custom'].map(m=>`<button class='btn s${sp.m===m?' on':''}' data-act='smode' data-v='${m}'>${t('m_'+m)}</button>`).join('')}</div>`;
  h+=sp.m==='custom'?`<div class='f2' style='margin-top:7px'>${dtf(t('from'),'r_f',f)}${dtf(t('to'),'r_e',e)}</div>`:`<div class='mn' style='margin:7px 0 0'><button class='btn s' data-act='rprev'>‹</button><b>${rlabel(f,e)}</b><button class='btn s' data-act='rnext'>›</button></div>`;
  h+=`<div class='chips'>${chip(t('open'),money(S.open))}${chip(t('income'),money(S.inc),'pos')}${chip(t('expense'),mz(S.out),'neg')}${chip(t('balance'),money(S.end))}</div></div>`;
@@ -1050,10 +1101,10 @@ const ACT={go:(b,v)=>{$('#cfgm').hidden=true;location.hash=v},flip:()=>setLang(L
  exp:doExport,imp:doImport,rst:doReset,pmode:(b,v)=>{const p=db.projects.find(x=>x.id===pSel);if(p){p.pmode=v;persist();render()}},stars:()=>starSheet(),gsx:()=>{db.settings.gs=1;persist();render()},fck:(b,v)=>{fc.k=v;render()},fcg:(b,v)=>{fc.g=v;render()},
  gprev:()=>{if(gi>0){gi--;render();scrollTo(0,0)}},gnext:()=>{if(gi<GD.length-1){gi++;render();scrollTo(0,0)}},glv:(b,v)=>{const k=GD.findIndex(x=>x.lv===+v);if(k>=0){gi=k;render()}},gtoc:()=>gToc(),gjump:(b,v)=>{gi=+v;closeSheet();render();scrollTo(0,0)},
  gseed:()=>{seedTo(GD[gi].seed);render();toast(t('g_seeded'))},greset:()=>{const st=db.settings;db=blank();db.settings=Object.assign({},st);render();toast(t('g_reset_ok'))},gtry:(b,v)=>{GD[gi].try[+v][1]()},
- ckt:(b,v)=>{ckOpen=ckOpen===v?'':v;render()},ckgo:(b,v)=>{const f=FEATS.find(x=>x.k===v);if(f)f.go()},
+ drill:(b,v)=>{const fn=DRQ[v];if(fn)openDrill(fn,b.closest('.drl')?ctx:null)},ckt:(b,v)=>{ckOpen=ckOpen===v?'':v;render()},ckgo:(b,v)=>{const f=FEATS.find(x=>x.k===v);if(f)f.go()},
  nunit:()=>unitForm(),eunit:b=>unitForm(b.dataset.id),qunit:b=>qunit(b.dataset.for),ufmic:()=>ufListen(),ufgo:()=>ufAnalyze(),inst:()=>{const p=window._ip;if(p){p.prompt();window._ip=null;render()}},frm:(b,v)=>{db.settings.frame=v;persist();render()},fsz:(b,v)=>{db.settings.fs=+v;persist();render()},cfg:()=>{const m=$('#cfgm');m.hidden=!m.hidden},ncat:()=>catForm(),ecat:b=>catForm(b.dataset.id),qcat:b=>qcat(b.dataset.for)};
 ACT.mprev=()=>{if(route==='cash'){vm=shiftM(mon(),-1);render()}};ACT.mnext=()=>{if(route==='cash'){vm=shiftM(mon(),1);render()}};
-document.addEventListener('click',e=>{if(!e.target.closest('#cfgm,#cfgb'))$('#cfgm').hidden=true;const b=e.target.closest('[data-act]');if(!b)return;const f=ACT[b.dataset.act];if(f)f(b,b.dataset.v)});
+document.addEventListener('click',e=>{if(!e.target.closest('#cfgm,#cfgb'))$('#cfgm').hidden=true;const b=e.target.closest('[data-act]');if(!b)return;if(ctx&&b.dataset.act!=='drill'&&b.closest('.drl'))ctx.child=true;const f=ACT[b.dataset.act];if(f)f(b,b.dataset.v)});
 document.addEventListener('input',e=>{const x=e.target;if(x.classList.contains('mi')){const v=fmtNum(x.value,+x.dataset.dec||0);x.value=x.dataset.neg?v:v.replace('-','')}if(x.id==='j_r')adjDiff();if(x.id==='s_fs')$('#fs_v').textContent=Math.round(+x.value*100)+'%'});
 document.addEventListener('change',e=>{const x=e.target,a=x.dataset.act;
  if(a==='cur'){db.settings.cur=x.value;persist();render()}
