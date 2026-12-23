@@ -50,3 +50,32 @@ Sửa `index.html`, đổi `VERSION` trong `sw.js` (ví dụ `fin-v2`), tải l�
 
 ## 8. Cấu trúc JSON (tóm tắt)
 `settings`, `accounts` (tiền mặt `cash` và bank), `assets`, `reserves`, `savings`, `debts`, `cats` (hạng mục), `tx` (các dòng thu chi, mỗi dòng gắn một mục qua `nk` như `a:cash`, `s:<id>`), `plans` (dự thu chi), `projects` (dự án → giai đoạn → hạng mục), `log` (nhật ký 30 ngày).
+
+## 9. Đồng bộ Google Drive (nhiều máy dùng chung một tài khoản Gmail)
+Tính năng nằm ở **Cài đặt → Đồng bộ Google Drive**. Dữ liệu được lưu thành một file `finance-data.json` trong **thư mục ẩn riêng của app** (appDataFolder) trên Drive của bạn: chỉ app này đọc được và không lẫn với file khác.
+
+### Chuẩn bị một lần (người đưa app lên host làm)
+1. Vào https://console.cloud.google.com, tạo một Project.
+2. APIs & Services → Library → bật **Google Drive API**.
+3. OAuth consent screen: chọn External, điền tên app và email hỗ trợ. Ở phần Scopes thêm `.../auth/drive.appdata` và `.../auth/userinfo.email` (cả hai không thuộc nhóm nhạy cảm). Chọn **Publish app** để mọi tài khoản Gmail dùng được. Nếu để chế độ Testing thì chỉ các tài khoản trong danh sách Test users dùng được và phiên đăng nhập hết hạn sau 7 ngày.
+4. Credentials → Create credentials → OAuth client ID → loại **Web application**. Ở **Authorized JavaScript origins** thêm địa chỉ web của app, ví dụ `https://ten-cua-ban.netlify.app` (không có dấu `/` ở cuối, không có đường dẫn). Khi thử trên máy thêm `http://localhost:8080`.
+5. Sao chép **Client ID**. Dán vào dòng `const GCLIENT='';` trong `index.html` (mọi máy dùng luôn), hoặc để người dùng nhập trong Cài đặt (mỗi máy nhập một lần).
+
+### Dùng trên từng máy
+1. Cài đặt → Đồng bộ Google Drive → **Đăng nhập Google**, dùng **cùng một tài khoản Gmail** trên mọi máy.
+2. Lần đầu nếu cả Drive lẫn máy này đều có dữ liệu, app hỏi chọn: dùng dữ liệu Drive, dùng dữ liệu máy này, hoặc gộp cả hai. Máy mới chưa có dữ liệu thì tự lấy dữ liệu từ Drive.
+3. Sau đó app tự đồng bộ: khi mở app, vài giây sau mỗi thay đổi, khi quay lại app, khi có mạng trở lại và định kỳ 5 phút. Nút **Đồng bộ ngay** để đồng bộ thủ công. Có thể tắt tự động đồng bộ bằng ô tích.
+
+### Cách gộp dữ liệu
+- App ghi nhớ bản dữ liệu ở lần đồng bộ trước và gộp ba bên: bản đó, bản trên máy, bản trên Drive.
+- Phiếu hoặc mục thêm mới ở hai máy đều được giữ. Xóa ở một máy thì xóa ở máy kia (trừ khi máy kia vừa sửa mục đó).
+- Số dư và số lượng được **cộng dồn thay đổi** của cả hai máy nên không bị ghi đè.
+- Cùng một thông tin bị sửa ở hai máy: lấy bản của máy thay đổi sau cùng.
+- Kiểu khung, cỡ chữ, font và ngôn ngữ là thiết lập riêng của từng máy, không đồng bộ.
+
+### Lưu ý
+- Cần Internet để đăng nhập và đồng bộ. Khi offline app vẫn dùng bình thường, thay đổi được đẩy lên khi có mạng.
+- Token Google hết hạn mỗi giờ. App tự xin lại khi bạn vẫn đăng nhập Google trên trình duyệt, nếu không sẽ báo "Cần đăng nhập lại" và bạn bấm **Đồng bộ ngay**.
+- Client ID và email chỉ lưu trên từng máy, không nằm trong dữ liệu đồng bộ.
+- Đăng nhập Google mở cửa sổ bật lên, hãy cho phép popup. Bản Windows đóng gói bằng WebView2 có thể chặn đăng nhập, khi đó hãy cài PWA qua Edge hoặc Chrome.
+- Tính năng không chạy được trong khung xem thử của Claude (chặn kết nối ra ngoài). Hãy thử trên bản đã đưa lên tên miền riêng.

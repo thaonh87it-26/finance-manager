@@ -1,5 +1,5 @@
 /* Service worker: chạy offline. Khi cập nhật app, đổi số phiên bản VERSION để máy người dùng tải bản mới. */
-const VERSION = 'fin-v5';
+const VERSION = 'fin-v6';
 const FILES = ['./', './index.html', './manifest.json', './icons/icon-192.png', './icons/icon-512.png', './icons/icon-maskable-512.png', './icons/apple-touch-icon.png', './icons/favicon-32.png'];
 
 self.addEventListener('install', e => {

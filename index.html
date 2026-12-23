@@ -74,7 +74,7 @@ input[type=file]{font-size:13px;margin-bottom:6px}
 #ov.on{display:flex}
 .sh{background:var(--cd);width:100%;max-width:440px;border-radius:16px;padding:12px;max-height:calc(100vh - 36px - env(safe-area-inset-top,0px));overflow:auto;box-shadow:0 8px 30px rgba(0,0,0,.35);position:relative}
 .sh h3{font-size:16px;margin:0 0 8px}
-.sh .ar{display:flex;gap:6px;justify-content:flex-end;margin-top:9px}
+.sh .ar{display:flex;gap:6px;justify-content:flex-end;margin-top:9px;flex-wrap:wrap}
 .cf{position:fixed;inset:0;background:rgba(0,0,0,.45);z-index:35;display:flex;align-items:flex-start;justify-content:center;padding:calc(env(safe-area-inset-top,0px) + 90px) 16px 16px}
 .cfb{background:var(--cd);border-radius:16px;padding:14px;width:100%;max-width:320px;box-shadow:0 8px 30px rgba(0,0,0,.35)}.cfb h3{margin:0 0 4px}.cfb .ar{display:flex;gap:6px;justify-content:flex-end;margin-top:9px}
 #toast{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(20px + env(safe-area-inset-bottom,0px));background:#16213a;color:#fff;padding:8px 14px;border-radius:18px;z-index:40;opacity:0;pointer-events:none;transition:opacity .2s;max-width:90%;text-align:center;font-size:13px}
@@ -281,9 +281,16 @@ v_err:['Không dùng được micro ({e}). Hãy gõ câu lệnh.','Microphone un
 v_ph:['Nói hoặc gõ: chi 50 nghìn ăn trưa','Speak or type: spent 20 on lunch'],cat_g_tx:['Mục thu chi','Income & expense categories'],inst_t:['Cài đặt ứng dụng','Install app'],inst_b:['Cài app vào thiết bị','Install on this device'],
 drag_h:['Kéo để đổi thứ tự (hoặc dùng phím ↑ ↓)','Drag to reorder (or use ↑ ↓ keys)'],prog_by:['Tiến độ theo','Progress by'],pm_money:['Tiền','Amount'],pm_qty:['Số lượng','Quantity'],
 cat_g_unit:['Danh mục đơn vị','Units'],new_unit:['Đơn vị mới','New unit'],spent_l:['Đã chi','Spent'],dup_u:['Đơn vị đã tồn tại','Unit already exists'],unit_used_t:['Không thể xóa đơn vị','Can’t delete unit'],unit_used_m:['Đơn vị “{n}” đang được dùng ở:','Unit “{n}” is used in:'],lg_units:['Đơn vị','Unit'],
+sy_t:['Đồng bộ Google Drive','Google Drive sync'],sy_d:['Đăng nhập tài khoản Google để dữ liệu tự đồng bộ giữa các máy. Dữ liệu nằm trong thư mục ẩn riêng của app trên Drive của bạn, không lẫn với file khác.','Sign in with Google to keep your data in sync across devices. It is stored in a private hidden app folder in your Drive, separate from your other files.'],
+sy_cid:['Google OAuth Client ID','Google OAuth Client ID'],sy_cid_h:['Tạo Client ID loại Web tại Google Cloud Console, bật Google Drive API và thêm địa chỉ web của app vào "Authorized JavaScript origins". Xem README.','Create a Web Client ID in Google Cloud Console, enable the Google Drive API and add this app\u2019s web address to "Authorized JavaScript origins". See the README.'],
+sy_save:['Lưu Client ID','Save Client ID'],sy_login:['Đăng nhập Google','Sign in with Google'],sy_auto:['Tự động đồng bộ khi mở app và khi có thay đổi','Sync automatically on open and on changes'],sy_now:['Đồng bộ ngay','Sync now'],sy_out:['Đăng xuất','Sign out'],sy_chg:['Đổi Client ID','Change Client ID'],
+sy_last:['Lần đồng bộ cuối','Last sync'],sy_never:['chưa đồng bộ','never'],sy_s_ok:['Đã đồng bộ','Synced'],sy_s_busy:['Đang đồng bộ...','Syncing...'],sy_s_err:['Lỗi: {e}','Error: {e}'],sy_s_login:['Cần đăng nhập lại để đồng bộ: bấm Đồng bộ ngay','Sign in again to sync: tap Sync now'],sy_s_link:['Cần liên kết lại dữ liệu: bấm Đồng bộ ngay','Re-link needed: tap Sync now'],
+sy_link_t:['Liên kết dữ liệu','Link your data'],sy_link_d:['Drive đã có dữ liệu và máy này cũng có dữ liệu. Chọn cách xử lý:','Drive already has data and this device has data too. Choose what to do:'],
+sy_link_r:['Dùng dữ liệu trên Drive (thay dữ liệu máy này)','Use Drive data (replace this device)'],sy_link_l:['Dùng dữ liệu máy này (ghi đè Drive)','Use this device\u2019s data (overwrite Drive)'],sy_link_m:['Gộp cả hai (số dư có thể bị cộng đôi nếu cùng nhập số đầu kì)','Merge both (balances may double if the same opening amounts were entered)'],
+sy_e_gis:['Không tải được thư viện Google (đang offline hoặc môi trường không cho phép). Hãy dùng bản cài trên tên miền HTTPS riêng.','Could not load Google\u2019s library (offline or blocked). Use the installed app on your own HTTPS domain.'],sy_e_cid:['Chưa có Client ID','Missing Client ID'],sy_e_cancel:['Đăng nhập bị hủy hoặc bị chặn cửa sổ bật lên','Sign-in was cancelled or the popup was blocked'],sy_e_403:['Chưa bật Google Drive API hoặc thiếu quyền truy cập','Google Drive API is not enabled or permission is missing'],
 tx_lock:['Phiếu gồm nhiều dòng liên quan (mua bán tài sản...): chỉ sửa được ngày và ghi chú. Muốn đổi số tiền hãy xóa rồi tạo lại.','This entry has linked lines (asset trades...): only the date and note can be edited. To change amounts, delete and re-create it.'],
 ab_t:['Giới thiệu và bản quyền','About and copyright'],
-ab_d:['Quản lý tài chính là ứng dụng ghi chép và theo dõi tiền cá nhân, chạy offline, dữ liệu lưu ngay trên thiết bị của bạn. Chức năng chính: ghi thu chi (kể cả nhập bằng giọng nói); quản lý tiền mặt, ngân hàng, tiết kiệm, quỹ dự phòng, tài sản, vay nợ và cho vay; dự thu dự chi có lặp lại; quản lý dự án theo giai đoạn và hạng mục; thống kê và biểu đồ dòng tiền; hướng dẫn từng bước, điểm thưởng và bảng đánh giá sử dụng; sao lưu JSON; giao diện Sáng hoặc Bóng mờ, tiếng Việt và English, tiền VND và USD.','Finance Manager is a personal money tracker that works offline and keeps your data on your own device. Main features: income and expense entries (including voice input); cash, bank, savings, emergency fund, assets, loans and lending; repeating planned income and expenses; projects with phases and items; statistics and cash-flow charts; a step-by-step guide, reward stars and a usage checklist; JSON backup; Light or Frosted look, Vietnamese and English, VND and USD.'],
+ab_d:['Quản lý tài chính là ứng dụng ghi chép và theo dõi tiền cá nhân, chạy offline, dữ liệu lưu ngay trên thiết bị của bạn. Chức năng chính: ghi thu chi (kể cả nhập bằng giọng nói); quản lý tiền mặt, ngân hàng, tiết kiệm, quỹ dự phòng, tài sản, vay nợ và cho vay; dự thu dự chi có lặp lại; quản lý dự án theo giai đoạn và hạng mục; thống kê và biểu đồ dòng tiền; hướng dẫn từng bước, điểm thưởng và bảng đánh giá sử dụng; sao lưu JSON và đồng bộ Google Drive; giao diện Sáng hoặc Bóng mờ, tiếng Việt và English, tiền VND và USD.','Finance Manager is a personal money tracker that works offline and keeps your data on your own device. Main features: income and expense entries (including voice input); cash, bank, savings, emergency fund, assets, loans and lending; repeating planned income and expenses; projects with phases and items; statistics and cash-flow charts; a step-by-step guide, reward stars and a usage checklist; JSON backup and Google Drive sync; Light or Frosted look, Vietnamese and English, VND and USD.'],
 ab_c:['Bản quyền thuộc về thaonh87.it@gmail.com','Copyright belongs to thaonh87.it@gmail.com'],ab_time:['Thời gian: Hà Nội 12/2026','Date: Hanoi, 12/2026'],
 nav_check:['Đánh giá sử dụng','Usage checklist'],ck_score:['Điểm sử dụng','Usage score'],ck_used:['Đã dùng {a}/{b} tính năng','{a}/{b} features used'],
 ck_lv0:['Khởi đầu','Getting started'],ck_lv1:['Làm quen','Familiar'],ck_lv2:['Thành thạo','Proficient'],ck_lv3:['Chuyên gia','Expert'],
@@ -330,7 +337,7 @@ const Store={mode:'idb',h:null,
  async load(){try{this.h=await this.open();return await new Promise((res,rej)=>{const q=this.h.transaction('kv').objectStore('kv').get('db');q.onsuccess=()=>res(q.result||null);q.onerror=()=>rej(q.error)})}
   catch(e){this.mode='ls';try{return localStorage.getItem('fin-db')}catch(e2){this.mode='mem';return null}}},
  async save(s){try{if(this.mode==='idb'){await new Promise((res,rej)=>{const tx=this.h.transaction('kv','readwrite');tx.objectStore('kv').put(s,'db');tx.oncomplete=res;tx.onerror=()=>rej(tx.error)})}else if(this.mode==='ls')localStorage.setItem('fin-db',s)}catch(e){this.mode='mem'}}};
-function persist(){if(DEMO)return;diffLog();clearTimeout(timer);timer=setTimeout(()=>Store.save(JSON.stringify(db)),150)}
+function persist(){if(DEMO)return;diffLog();if(db.meta)db.meta.mt=Date.now();SYNC.dirty=true;if(SYNC.cfg&&SYNC.cfg.on){SYNC.cfg.pend=true;syncSave()}schedSync();clearTimeout(timer);timer=setTimeout(()=>Store.save(JSON.stringify(db)),150)}
 
 /* ---------- Tiện ích ---------- */
 const L=()=>db.settings.lang;
@@ -933,6 +940,7 @@ const FEATS=[
 {k:'projlog',g:'proj',noed:1,t:['Ghi chi cho dự án','Log project spending'],d:['Ghi mua hoặc thu cho một hạng mục của dự án.','Log a purchase or receipt against a project item.'],rel:['Tạo phiếu thu chi thật (trừ tiền thật) và cập nhật đã chi, còn lại, tiến độ %.','Creates a real entry (real money moves) and updates spent, left and progress %.'],go:()=>{const p=db.projects.find(x=>allItems(x).length);if(!p)return db.projects.length?uf({src:'proj',ent:db.projects[0].id}):pjForm();const f=p.phases.find(x=>x.items.length);uf({src:'proj',ent:p.id,ph:f.id,it:f.items[0].id})}},
 {k:'stats',g:'track',simple:1,t:['Xem thống kê và biểu đồ','View statistics and charts'],d:['Xem Đầu kì, Thu, Chi, Tồn cuối kì và các biểu đồ dòng tiền.','See Opening, Income, Expense, Closing and the cash-flow charts.'],rel:['Tổng hợp từ mọi phiếu bạn đã ghi; ghi càng đều số liệu càng đúng.','Built from every entry you logged; the steadier you log, the more accurate it is.'],go:()=>{location.hash='stat'}},
 {k:'guide',g:'track',simple:1,t:['Xem hướng dẫn','View the guide'],d:['Học từng khái niệm với dữ liệu thử, không lưu vào sổ thật.','Learn each concept with practice data that is never saved to your books.'],rel:['Dùng đúng các form thật nên giúp bạn hiểu mối liên hệ giữa các chức năng.','It uses the real forms, so you learn how the features connect.'],go:()=>{location.hash='guide'}},
+{k:'sync',g:'track',simple:1,used:()=>!!syncCfg().on,t:['Đồng bộ Google Drive','Google Drive sync'],d:['Đăng nhập Google để dữ liệu tự đồng bộ giữa nhiều máy dùng chung một tài khoản.','Sign in with Google so your data syncs across devices that share one account.'],rel:['Gộp thay đổi từ mọi máy (cả số dư) và lưu trong thư mục ẩn của app trên Drive; là bản sao lưu tự động.','Merges changes from every device (including balances) and stores them in the app\u2019s hidden Drive folder; works as an automatic backup.'],go:()=>{location.hash='set'}},
 {k:'backup',g:'track',noed:1,t:['Sao lưu JSON','JSON backup'],d:['Xuất toàn bộ dữ liệu ra JSON để sao lưu hoặc chuyển máy.','Export all data to JSON for backup or moving devices.'],rel:['Chứa tất cả mục ở trên; nhập lại ở máy khác để khôi phục.','Contains everything above; import it on another device to restore.'],go:()=>doExport()},
 {k:'habit',g:'track',simple:1,used:()=>bestStreak()>=3,t:['Ghi sổ 3 ngày liên tiếp','Log 3 days in a row'],d:['Ghi sổ ít nhất 3 ngày liên tiếp để hình thành thói quen.','Log for at least 3 days in a row to build the habit.'],rel:['Nối với điểm ★ ở góc trên: ghi mỗi ngày +1 ★, bỏ lỡ −1 ★.','Linked to the ★ score on top: +1 ★ per logged day, −1 ★ per missed day.'],go:()=>uf()},
 {k:'look',g:'track',simple:1,used:()=>{const s=db.settings;return s.frame==='glass'||+s.fs!==1||(s.ff&&s.ff!=='sys')},t:['Tùy chỉnh giao diện','Customize the look'],d:['Đổi kiểu khung (Sáng hoặc Bóng mờ), cỡ chữ, font chữ cho dễ nhìn.','Change the card style (Light or Frosted), text size and font for comfort.'],rel:['Chỉ đổi cách hiển thị, không ảnh hưởng dữ liệu.','Only changes how things look, not your data.'],go:()=>{location.hash='set'}}
@@ -1012,6 +1020,102 @@ function vStat1(){const[f,e]=range(),S=statsR(f,e),K=sp.k;
  const gk=(fn)=>n=>dq(txList(n,()=>legs().filter(x=>x.type===K&&x.date>=f&&x.date<=e&&(fn(x)||'\u2014')===n))),pj=x=>(db.projects.find(p=>p.id===x.pid)||{}).name;
  return h+grpHtml2(t('by_cat'),groupBy(f,e,K,catOf),gk(catOf))+grpHtml2(t('by_who'),groupBy(f,e,K,x=>x.who),gk(x=>x.who))+grpHtml2(t('by_proj'),groupBy(f,e,K,pj),gk(pj))}
 
+/* ---------- Đồng bộ Google Drive ---------- */
+const GCLIENT='';/* Điền Google OAuth Client ID tại đây, hoặc nhập trong Cài đặt */
+const SYNC={cfg:null,token:'',tokExp:0,tc:null,tcCid:'',busy:false,dirty:false,timer:0,status:'',err:'',booted:false,gis:null};
+const SY_SCOPE='https://www.googleapis.com/auth/drive.appdata https://www.googleapis.com/auth/userinfo.email',SY_FILE='finance-data.json';
+IC.sync='<path d="M20 11a8 8 0 0 0-14-4M4 5v4h4M4 13a8 8 0 0 0 14 4M20 19v-4h-4"/>';
+function syncCfg(){if(SYNC.cfg)return SYNC.cfg;let c={};try{c=JSON.parse(localStorage.getItem('fin-sync')||'{}')}catch(e){}SYNC.cfg=Object.assign({cid:GCLIENT,email:'',on:false,auto:true,fid:'',rmt:'',last:0},c);if(!SYNC.cfg.cid)SYNC.cfg.cid=GCLIENT;return SYNC.cfg}
+function syncSave(){try{localStorage.setItem('fin-sync',JSON.stringify(SYNC.cfg))}catch(e){}}
+async function kvPut(k,v){try{if(Store.mode==='idb'){await new Promise((res,rej)=>{const tx=Store.h.transaction('kv','readwrite');tx.objectStore('kv').put(v,k);tx.oncomplete=res;tx.onerror=()=>rej(tx.error)})}else localStorage.setItem('fin-'+k,v)}catch(e){}}
+async function kvGet(k){try{if(Store.mode==='idb')return await new Promise((res,rej)=>{const q=Store.h.transaction('kv').objectStore('kv').get(k);q.onsuccess=()=>res(q.result||null);q.onerror=()=>rej(q.error)});return localStorage.getItem('fin-'+k)}catch(e){return null}}
+function loadGis(){return new Promise((res,rej)=>{if(window.google&&google.accounts&&google.accounts.oauth2)return res();if(SYNC.gis)return SYNC.gis.then(res,rej);
+ SYNC.gis=new Promise((rs,rj)=>{const s=document.createElement('script');s.src='https://accounts.google.com/gsi/client';s.async=true;s.onload=()=>rs();s.onerror=()=>{SYNC.gis=null;rj(new Error('offline'))};document.head.appendChild(s)});SYNC.gis.then(res,rej)})}
+function getToken(interactive){return new Promise(async(res,rej)=>{const c=syncCfg();if(!c.cid)return rej(new Error('cid'));
+ if(SYNC.token&&Date.now()<SYNC.tokExp-60000)return res(SYNC.token);
+ try{await loadGis()}catch(e){return rej(new Error('offline'))}
+ if(!SYNC.tc||SYNC.tcCid!==c.cid){SYNC.tcCid=c.cid;SYNC.tc=google.accounts.oauth2.initTokenClient({client_id:c.cid,scope:SY_SCOPE,callback:()=>{}})}
+ let done=false;const fin=(f,v)=>{if(!done){done=true;clearTimeout(tm);f(v)}},tm=setTimeout(()=>fin(rej,new Error('timeout')),interactive?120000:15000);
+ SYNC.tc.callback=r=>{if(r.error)return fin(rej,new Error(r.error));SYNC.token=r.access_token;SYNC.tokExp=Date.now()+(+r.expires_in||3600)*1000;fin(res,r.access_token)};
+ SYNC.tc.error_callback=e=>fin(rej,new Error((e&&e.type)||'popup_failed'));
+ try{SYNC.tc.requestAccessToken({prompt:interactive?(c.email?'':'consent'):'none',hint:c.email||undefined})}catch(e){fin(rej,e)}})}
+async function gfetch(url,opt,retry){const tk=await getToken(false);const r=await fetch(url,Object.assign({},opt,{headers:Object.assign({Authorization:'Bearer '+tk},(opt&&opt.headers)||{})}));
+ if(r.status===401&&!retry){SYNC.token='';return gfetch(url,opt,true)}if(!r.ok){const e=new Error('http '+r.status);e.status=r.status;throw e}return r}
+async function driveFind(){const q=encodeURIComponent(`name='${SY_FILE}' and trashed=false`),r=await gfetch(`https://www.googleapis.com/drive/v3/files?spaces=appDataFolder&q=${q}&fields=files(id,modifiedTime)&orderBy=modifiedTime%20desc&pageSize=5`),j=await r.json();return(j.files||[])[0]||null}
+async function driveGet(id){const r=await gfetch(`https://www.googleapis.com/drive/v3/files/${id}?alt=media`);return r.json()}
+async function drivePut(id,obj){const body=JSON.stringify(obj);
+ if(!id){const b='fin'+Math.random().toString(36).slice(2),mp=`--${b}\r\nContent-Type: application/json; charset=UTF-8\r\n\r\n${JSON.stringify({name:SY_FILE,parents:['appDataFolder']})}\r\n--${b}\r\nContent-Type: application/json\r\n\r\n${body}\r\n--${b}--`;
+  const r=await gfetch('https://www.googleapis.com/upload/drive/v3/files?uploadType=multipart&fields=id,modifiedTime',{method:'POST',headers:{'Content-Type':'multipart/related; boundary='+b},body:mp});return r.json()}
+ const r=await gfetch(`https://www.googleapis.com/upload/drive/v3/files/${id}?uploadType=media&fields=id,modifiedTime`,{method:'PATCH',headers:{'Content-Type':'application/json'},body});return r.json()}
+/* --- gộp dữ liệu 3 bên (bản gốc lần đồng bộ trước, máy này, Drive) --- */
+const ADD_F=new Set(['bal','qty']);
+const isIdArr=a=>Array.isArray(a)&&a.length>0&&a.every(x=>x&&typeof x==='object'&&x.id);
+function mergeVal(b,l,r,lNew,k){if(sj(l)===sj(r))return l;if(sj(l)===sj(b))return r;if(sj(r)===sj(b))return l;
+ if(ADD_F.has(k)&&typeof l==='number'&&typeof r==='number'){const bb=+b||0;return +(bb+(l-bb)+(r-bb)).toFixed(6)}
+ if(Array.isArray(l)&&Array.isArray(r)&&(isIdArr(l)||isIdArr(r)||isIdArr(b)))return mergeArr(Array.isArray(b)?b:[],l,r,lNew);
+ if(l&&r&&typeof l==='object'&&typeof r==='object'&&!Array.isArray(l)&&!Array.isArray(r))return mergeObj(b&&typeof b==='object'?b:{},l,r,lNew);
+ return lNew?l:r}
+function mergeObj(b,l,r,lNew){const o={};new Set([...Object.keys(b||{}),...Object.keys(l||{}),...Object.keys(r||{})]).forEach(k=>{const v=mergeVal((b||{})[k],(l||{})[k],(r||{})[k],lNew,k);if(v!==undefined)o[k]=v});return o}
+function mergeArr(b,l,r,lNew){const m=a=>new Map((a||[]).map(x=>[x.id,x])),bm=m(b),lm=m(l),rm=m(r),seen=new Set(),ids=[];
+ [...(lNew?l:r),...(lNew?r:l)].forEach(x=>{if(!seen.has(x.id)){seen.add(x.id);ids.push(x.id)}});
+ const out=[];ids.forEach(id=>{const bi=bm.get(id),li=lm.get(id),ri=rm.get(id);let v;
+  if(!bi)v=li&&ri?(lNew?li:ri):(li||ri);
+  else if(!li&&!ri)v=null;
+  else if(!li)v=sj(ri)===sj(bi)?null:ri;
+  else if(!ri)v=sj(li)===sj(bi)?null:li;
+  else v=mergeObj(bi,li,ri,lNew);
+  if(v)out.push(v)});return out}
+function mergeDb(B,L,R,lNew){const o={};
+ ['accounts','assets','reserves','debts','savings','cats','units','tx','plans','projects'].forEach(c=>{o[c]=mergeArr(B[c]||[],L[c]||[],R[c]||[],lNew)});
+ const lg=new Map();[...(L.log||[]),...(R.log||[])].forEach(e=>lg.set(e.id,e));o.log=[...lg.values()].sort((a,b)=>a.ts-b.ts).filter(e=>e.ts>=Date.now()-30*864e5);
+ const sl=L.stars||{},sr=R.stars||{};o.stars={total:Math.max(sl.total||0,sr.total||0),last:[sl.last||'',sr.last||''].sort().pop(),today:[sl.today||'',sr.today||''].sort().pop()};
+ const u={};new Set([...Object.keys(L.usage||{}),...Object.keys(R.usage||{})]).forEach(k=>{const a=(L.usage||{})[k]||{},b=(R.usage||{})[k]||{};u[k]={a:Math.max(a.a||0,b.a||0),e:Math.max(a.e||0,b.e||0),d:Math.max(a.d||0,b.d||0),u:Math.max(a.u||0,b.u||0)}});o.usage=u;
+ const ls=L.settings||{},rs=R.settings||{},bs=B.settings||{};o.settings=Object.assign({},ls,{cur:mergeVal(bs.cur,ls.cur,rs.cur,lNew),rate:mergeVal(bs.rate,ls.rate,rs.rate,lNew)});
+ o.meta=Object.assign({},L.meta,{mt:Math.max((L.meta||{}).mt||0,(R.meta||{}).mt||0)});o.uinit=L.uinit||R.uinit;return o}
+/* --- đồng bộ --- */
+const syPayload=()=>{const o=JSON.parse(JSON.stringify(db));delete o._seed;return o};
+const isPristine=d=>!d.tx.length&&!d.assets.length&&!d.reserves.length&&!d.debts.length&&!d.savings.length&&!d.plans.length&&!d.projects.length&&d.accounts.length<=1&&!(d.accounts[0]&&d.accounts[0].bal);
+function applyDb(o){const keep=db.settings;db=norm(JSON.parse(JSON.stringify(o)));db.settings=Object.assign({},db.settings,keep,{cur:(o.settings||{}).cur||keep.cur,rate:(o.settings||{}).rate||keep.rate});snapInit();try{Store.save(JSON.stringify(db))}catch(e){}if(!sheetOn())render()}
+function askLink(){return new Promise(res=>{let done=false;const fin=v=>{if(!done){done=true;clearInterval(iv);res(v)}},iv=setInterval(()=>{if(!sheetOn())fin('cancel')},400);
+ openSheet(t('sy_link_t'),`<p>${t('sy_link_d')}</p>`,[{l:t('cancel'),f:()=>{fin('cancel');closeSheet()}},{l:t('sy_link_m'),f:()=>{fin('merge');closeSheet()}},{l:t('sy_link_l'),f:()=>{fin('local');closeSheet()}},{l:t('sy_link_r'),c:'p',f:()=>{fin('remote');closeSheet()}}])})}
+function syMsg(e){const m=String(e&&e.message||e);if(m==='offline')return t('sy_e_gis');if(m==='cid')return t('sy_e_cid');if(/popup_closed|popup_failed|access_denied|user_cancel|timeout/.test(m))return t('sy_e_cancel');if(e&&e.status===403)return t('sy_e_403');if(e&&e.status===401)return t('sy_s_login');return m}
+function setStatus(s,e){SYNC.status=s;SYNC.err=e?syMsg(e):'';if(route==='set'&&!sheetOn()&&!DEMO)render()}
+async function syncNow(manual){const c=syncCfg();if(SYNC.busy||DEMO||!c.on||!c.cid||!db)return;SYNC.busy=true;setStatus('busy');const wasDirty=SYNC.dirty||c.pend;SYNC.dirty=false;c.pend=false;
+ try{
+  try{await getToken(false)}catch(e){if(manual)await getToken(true);else{SYNC.busy=false;SYNC.dirty=true;c.pend=true;return setStatus(/offline/.test(e.message)?'err':'login',/offline/.test(e.message)?e:null)}}
+  for(let att=0;att<3;att++){
+   const f=await driveFind();
+   if(!f){const r=await drivePut('',syPayload());c.fid=r.id;c.rmt=r.modifiedTime;await kvPut('syncBase',JSON.stringify(syPayload()));break}
+   const changed=f.modifiedTime!==c.rmt||f.id!==c.fid;
+   if(!changed){if(!wasDirty&&await kvGet('syncBase'))break;const r=await drivePut(f.id,syPayload());c.rmt=r.modifiedTime;await kvPut('syncBase',JSON.stringify(syPayload()));break}
+   const remote=await driveGet(f.id),f2=await driveFind();if(!f2||f2.modifiedTime!==f.modifiedTime)continue;
+   let baseS=await kvGet('syncBase'),base=baseS?JSON.parse(baseS):null,merged;
+   if(!base){
+    if(isPristine(db))merged=remote;
+    else{if(!manual){SYNC.dirty=true;c.pend=true;SYNC.busy=false;return setStatus('link')}
+     const ch=await askLink();if(ch==='cancel'){c.pend=true;SYNC.busy=false;return setStatus('link')}
+     merged=ch==='remote'?remote:ch==='local'?syPayload():mergeDb(blank(),db,remote,(db.meta.mt||0)>=((remote.meta||{}).mt||0))}
+   }else merged=mergeDb(base,db,remote,(db.meta.mt||0)>=((remote.meta||{}).mt||0));
+   applyDb(merged);const pay=syPayload();c.fid=f.id;
+   if(sj(pay)!==sj(remote)||manual&&false){const r=await drivePut(f.id,pay);c.rmt=r.modifiedTime}else c.rmt=f.modifiedTime;
+   await kvPut('syncBase',JSON.stringify(pay));break}
+  c.last=Date.now();setStatus('ok')
+ }catch(e){SYNC.dirty=true;c.pend=true;setStatus('err',e)}finally{SYNC.busy=false;syncSave()}}
+function schedSync(){const c=SYNC.cfg;if(!c||!c.on||!c.auto||DEMO)return;clearTimeout(SYNC.timer);SYNC.timer=setTimeout(()=>{if(sheetOn()||SYNC.busy){schedSync();return}syncNow(false)},4000)}
+function syncBoot(){const c=syncCfg();if(!c.on||SYNC.booted)return;SYNC.booted=true;if(c.auto)setTimeout(()=>syncNow(false),900);
+ document.addEventListener('visibilitychange',()=>{const k=syncCfg();if(!document.hidden&&k.on&&k.auto&&Date.now()-k.last>30000)syncNow(false)});
+ addEventListener('online',()=>{const k=syncCfg();if(k.on&&k.auto)syncNow(false)});
+ setInterval(()=>{const k=syncCfg();if(!document.hidden&&k.on&&k.auto)syncNow(false)},300000)}
+async function syLogin(){const c=syncCfg();try{setStatus('busy');await getToken(true);const r=await gfetch('https://www.googleapis.com/oauth2/v3/userinfo'),j=await r.json();c.email=j.email||'';c.on=true;c.auto=true;syncSave();syncBoot();SYNC.busy=false;await syncNow(true)}catch(e){setStatus('err',e)}}
+async function syLogout(){const c=syncCfg();try{if(SYNC.token&&window.google)google.accounts.oauth2.revoke(SYNC.token,()=>{})}catch(e){}SYNC.token='';c.on=false;c.email='';c.fid='';c.rmt='';c.last=0;SYNC.status='';await kvPut('syncBase','');syncSave();render()}
+function syStatusText(){const c=syncCfg(),s=SYNC.status;return s==='busy'?t('sy_s_busy'):s==='err'?t('sy_s_err',{e:SYNC.err}):s==='login'?t('sy_s_login'):s==='link'?t('sy_s_link'):t('sy_s_ok')}
+function syncCard(){const c=syncCfg();if(c.cid&&!SYNC.gis&&!(window.google&&google.accounts))loadGis().catch(()=>{});
+ let b=`<div class='card'><h3>${ic('sync')} ${t('sy_t')}</h3><small>${t('sy_d')}</small>`;
+ if(!c.cid)b+=`<div style='margin-top:6px'>${fld(t('sy_cid'),'sy_cid','',`placeholder='xxxx.apps.googleusercontent.com' autocomplete='off'`)}</div><small>${t('sy_cid_h')}</small><div class='sg' style='margin-top:6px'><button class='btn p' data-act='syc'>${ic('check')}${t('sy_save')}</button></div>`;
+ else if(!c.on)b+=`<div class='sg' style='margin-top:8px'><button class='btn p' data-act='syi'>${ic('sync')}${t('sy_login')}</button><button class='lk' data-act='syx'>${t('sy_chg')}</button></div>${SYNC.status==='err'?`<small class='neg'>${t('sy_s_err',{e:SYNC.err})}</small>`:SYNC.status==='busy'?`<small>${t('sy_s_busy')}</small>`:''}`;
+ else b+=`<div class='row' style='margin-top:6px'><div class='mid'><span class='nm'>${esc(c.email||'Google')}</span><small class='${SYNC.status==='err'||SYNC.status==='link'||SYNC.status==='login'?'neg':SYNC.status==='busy'?'':'pos'}'>${syStatusText()}</small></div></div><small>${t('sy_last')}: ${c.last?new Date(c.last).toLocaleString(L()==='vi'?'vi-VN':'en-US'):t('sy_never')}</small><label class='chk' style='margin-top:6px'><input type='checkbox' id='sy_auto'${c.auto?' checked':''}> ${t('sy_auto')}</label><div class='sg'><button class='btn p' data-act='syn'${SYNC.busy?' disabled':''}>${ic('sync')}${t('sy_now')}</button><button class='btn' data-act='syo'>${ic('x')}${t('sy_out')}</button></div>`;
+ return b+`</div>`}
+
 /* ---------- Các màn hình ---------- */
 const mon=()=>vm||td().slice(0,7);
 const shiftM=(m,d)=>{const[y,n]=m.split('-').map(Number),x=new Date(y,n-1+d,1);return x.getFullYear()+'-'+String(x.getMonth()+1).padStart(2,'0')};
@@ -1073,7 +1177,7 @@ function vStat1Old(){const[f,e]=range(),S=statsR(f,e),K=sp.k;
 function vSet(){const l=L(),st={idb:'st_idb',ls:'st_ls',mem:'st_mem'}[Store.mode];
  return `<div class='card'><h3>${t('set_lang')}</h3><div class='sg' style='margin-top:6px'>${['vi','en'].map(k=>`<button class='btn${k===l?' on':''}' data-act='lang' data-v='${k}' style='display:flex;align-items:center;gap:6px'>${FLAG[k]}${k==='vi'?'Tiếng Việt':'English'}</button>`).join('')}</div></div>
  <div class='card'><h3>${t('set_cur')}</h3><div class='f2' style='margin-top:6px'>${sel('','s_cur',[['VND','VND'],['USD','USD']],db.settings.cur,`data-act='cur'`)}${fld('','s_rate',numIn(db.settings.rate,2),mi(2)+` aria-label='${esc(t('rate'))}'`)}</div><small>${t('rate')} · ${t('cur_note')}</small></div>
- ${appearCard()}${installCard()}<div class='card'><h3>${t('data')}</h3><small>${t('storage')}: ${t(st)}</small><div class='sg' style='margin-top:6px'><button class='btn' data-act='exp'>${ic('up')}${t('export')}</button><button class='btn' data-act='imp'>${ic('down')}${t('import')}</button><button class='btn d' data-act='rst'>${ic('trash')}${t('reset')}</button></div></div>${aboutCard()}`}
+ ${appearCard()}${installCard()}${syncCard()}<div class='card'><h3>${t('data')}</h3><small>${t('storage')}: ${t(st)}</small><div class='sg' style='margin-top:6px'><button class='btn' data-act='exp'>${ic('up')}${t('export')}</button><button class='btn' data-act='imp'>${ic('down')}${t('import')}</button><button class='btn d' data-act='rst'>${ic('trash')}${t('reset')}</button></div></div>${aboutCard()}`}
 const VIEWS={home:vHome2,cash:vCash,port:vPort,proj:vProj,stat:vStat,cat:vCat,log:vLog,guide:vGuide,check:vCheck,set:vSet};
 function render(){starSync();applyPrefs();const l=L();document.documentElement.lang=l;document.title=t('app');$('#ttl').innerHTML=`<span class='logo'><svg class='ic' viewBox='0 0 24 24'>${ICON.port}</svg></span>${esc(t('app'))}`;
  $('#nav').innerHTML=ROUTES.filter(r=>!CFG.includes(r)).map(r=>`<button class='pill${r===route?' on':''}' data-act='go' data-v='${r}'><svg viewBox='0 0 24 24' aria-hidden='true'>${ICON[r]}</svg>${t('nav_'+r)}</button>`).join('');
@@ -1101,7 +1205,9 @@ const ACT={go:(b,v)=>{$('#cfgm').hidden=true;location.hash=v},flip:()=>setLang(L
  exp:doExport,imp:doImport,rst:doReset,pmode:(b,v)=>{const p=db.projects.find(x=>x.id===pSel);if(p){p.pmode=v;persist();render()}},stars:()=>starSheet(),gsx:()=>{db.settings.gs=1;persist();render()},fck:(b,v)=>{fc.k=v;render()},fcg:(b,v)=>{fc.g=v;render()},
  gprev:()=>{if(gi>0){gi--;render();scrollTo(0,0)}},gnext:()=>{if(gi<GD.length-1){gi++;render();scrollTo(0,0)}},glv:(b,v)=>{const k=GD.findIndex(x=>x.lv===+v);if(k>=0){gi=k;render()}},gtoc:()=>gToc(),gjump:(b,v)=>{gi=+v;closeSheet();render();scrollTo(0,0)},
  gseed:()=>{seedTo(GD[gi].seed);render();toast(t('g_seeded'))},greset:()=>{const st=db.settings;db=blank();db.settings=Object.assign({},st);render();toast(t('g_reset_ok'))},gtry:(b,v)=>{GD[gi].try[+v][1]()},
- drill:(b,v)=>{const fn=DRQ[v];if(fn)openDrill(fn,b.closest('.drl')?ctx:null)},ckt:(b,v)=>{ckOpen=ckOpen===v?'':v;render()},ckgo:(b,v)=>{const f=FEATS.find(x=>x.k===v);if(f)f.go()},
+ drill:(b,v)=>{const fn=DRQ[v];if(fn)openDrill(fn,b.closest('.drl')?ctx:null)},syc:()=>{const v=($('#sy_cid')||{}).value;if(!v||!v.trim())return toast(t('sy_e_cid'));syncCfg().cid=v.trim();syncSave();render()},syi:()=>syLogin(),syn:()=>syncNow(true),syo:()=>syLogout(),
+ syx:()=>{const c=syncCfg();c.cid='';SYNC.tc=null;syncSave();render()},
+ ckt:(b,v)=>{ckOpen=ckOpen===v?'':v;render()},ckgo:(b,v)=>{const f=FEATS.find(x=>x.k===v);if(f)f.go()},
  nunit:()=>unitForm(),eunit:b=>unitForm(b.dataset.id),qunit:b=>qunit(b.dataset.for),ufmic:()=>ufListen(),ufgo:()=>ufAnalyze(),inst:()=>{const p=window._ip;if(p){p.prompt();window._ip=null;render()}},frm:(b,v)=>{db.settings.frame=v;persist();render()},fsz:(b,v)=>{db.settings.fs=+v;persist();render()},cfg:()=>{const m=$('#cfgm');m.hidden=!m.hidden},ncat:()=>catForm(),ecat:b=>catForm(b.dataset.id),qcat:b=>qcat(b.dataset.for)};
 ACT.mprev=()=>{if(route==='cash'){vm=shiftM(mon(),-1);render()}};ACT.mnext=()=>{if(route==='cash'){vm=shiftM(mon(),1);render()}};
 document.addEventListener('click',e=>{if(!e.target.closest('#cfgm,#cfgb'))$('#cfgm').hidden=true;const b=e.target.closest('[data-act]');if(!b)return;if(ctx&&b.dataset.act!=='drill'&&b.closest('.drl'))ctx.child=true;const f=ACT[b.dataset.act];if(f)f(b,b.dataset.v)});
@@ -1110,6 +1216,7 @@ document.addEventListener('change',e=>{const x=e.target,a=x.dataset.act;
  if(a==='cur'){db.settings.cur=x.value;persist();render()}
  else if(x.id==='s_rate'){const r=parseNum(x.value);if(r>0){db.settings.rate=r;persist()}else toast(t('rate_bad'));render()}
  else if(a==='ufr'){ufRead();F._d=1;ufShow()}
+ else if(x.id==='sy_auto'){const c=syncCfg();c.auto=x.checked;syncSave();if(c.auto)syncNow(false)}
  else if(a==='adjr')adjSet(true)
  else if(x.id==='s_fs'){db.settings.fs=+x.value;persist();render()}
  else if(x.id==='s_ff'){db.settings.ff=x.value;persist();render()}
@@ -1119,7 +1226,7 @@ function go(){const h=location.hash.slice(1);route=ROUTES.includes(h)?h:'home';i
 addEventListener('hashchange',go);
 window.App={get db(){return db},money,t,persist,render,openSheet,closeSheet,toast,Store,Calc};
 (async()=>{const raw=await Store.load();try{db=raw?norm(JSON.parse(raw)):blank()}catch(e){db=blank()}
- snapInit();usageBackfill();if(!raw)persist();try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}catch(e){}go();render()})();
+ snapInit();usageBackfill();if(!raw)persist();try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}catch(e){}syncBoot();go();render()})();
 </script>
 <script>
 if('serviceWorker' in navigator){addEventListener('load',function(){navigator.serviceWorker.register('sw.js').catch(function(){})})}
