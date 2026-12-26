@@ -213,6 +213,8 @@ html[data-fr=glass] #starb{background:rgba(12,24,52,.7);color:#fff}
 .drl .row[data-act]:hover,.chip[data-act=drill]:hover,.ov3>div[data-act=drill]:hover,.row[data-act=drill]:hover{background:rgba(47,109,240,.07)}
 .chip[data-act=drill]:hover{outline:1.5px solid var(--bl);outline-offset:-1.5px}
 svg text,svg circle,svg polyline,svg polygon,svg rect:not([data-act]),svg line{pointer-events:none}
+.tabs .btn{display:inline-flex;border:1px solid var(--ln);background:#fff;padding:0;height:26px;width:26px;border-radius:15px;color:var(--tx);margin:0}.tabs .btn.p{background:var(--bl);border-color:var(--bl);color:#fff}
+html[data-fr=glass] .tabs .btn{background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.2);color:#fff}html[data-fr=glass] .tabs .btn.p{background:#2f6df0;border-color:#2f6df0}
 .ckb{width:22px;height:22px;border-radius:50%;border:2px solid var(--ln);display:flex;align-items:center;justify-content:center;flex:none;color:#fff}.ckb.ok{background:var(--gr);border-color:var(--gr)}.ckb .ic{width:14px;height:14px;stroke-width:3}
 .ckd{background:var(--ch);border-radius:10px;padding:8px 10px;margin:2px 0 6px;font-size:13px}.ckd p{margin:0 0 4px}
 .cal{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;margin-top:6px}.cal div{text-align:center;border-radius:8px;padding:5px 0;font-size:12px;background:var(--ch)}.cal .ok{background:rgba(26,154,86,.2);color:var(--gr)}.cal .no2{background:rgba(214,59,59,.15);color:var(--rd)}
@@ -281,6 +283,8 @@ v_err:['Không dùng được micro ({e}). Hãy gõ câu lệnh.','Microphone un
 v_ph:['Nói hoặc gõ: chi 50 nghìn ăn trưa','Speak or type: spent 20 on lunch'],cat_g_tx:['Mục thu chi','Income & expense categories'],inst_t:['Cài đặt ứng dụng','Install app'],inst_b:['Cài app vào thiết bị','Install on this device'],
 drag_h:['Kéo để đổi thứ tự (hoặc dùng phím ↑ ↓)','Drag to reorder (or use ↑ ↓ keys)'],prog_by:['Tiến độ theo','Progress by'],pm_money:['Tiền','Amount'],pm_qty:['Số lượng','Quantity'],
 cat_g_unit:['Danh mục đơn vị','Units'],new_unit:['Đơn vị mới','New unit'],spent_l:['Đã chi','Spent'],dup_u:['Đơn vị đã tồn tại','Unit already exists'],unit_used_t:['Không thể xóa đơn vị','Can’t delete unit'],unit_used_m:['Đơn vị “{n}” đang được dùng ở:','Unit “{n}” is used in:'],lg_units:['Đơn vị','Unit'],
+f_t:['Lọc / tìm kiếm','Filter / search'],f_text:['Tìm theo nội dung','Search text'],f_text_ph:['ghi chú, hạng mục, người, số tiền...','note, category, person, amount...'],f_kind:['Loại phiếu','Entry kind'],f_io:['Thu chi thường','Regular income/expense'],f_mv:['Chuyển đổi (gửi rút, mua bán...)','Conversions (deposits, trades...)'],
+f_min:['Số tiền từ','Amount from'],f_max:['Đến số tiền','Amount to'],f_clear:['Hủy lọc','Clear filter'],f_apply:['Áp dụng','Apply'],f_res:['{n} phiếu','{n} entries'],f_cap:['Hiển thị 300 phiếu đầu, hãy thu hẹp bộ lọc để xem thêm.','Showing the first 300 entries; narrow the filter to see more.'],
 sy_t:['Đồng bộ Google Drive','Google Drive sync'],sy_d:['Đăng nhập tài khoản Google để dữ liệu tự đồng bộ giữa các máy. Dữ liệu nằm trong thư mục ẩn riêng của app trên Drive của bạn, không lẫn với file khác.','Sign in with Google to keep your data in sync across devices. It is stored in a private hidden app folder in your Drive, separate from your other files.'],
 sy_cid:['Google OAuth Client ID','Google OAuth Client ID'],sy_cid_h:['Tạo Client ID loại Web tại Google Cloud Console, bật Google Drive API và thêm địa chỉ web của app vào "Authorized JavaScript origins". Xem README.','Create a Web Client ID in Google Cloud Console, enable the Google Drive API and add this app\u2019s web address to "Authorized JavaScript origins". See the README.'],
 sy_save:['Lưu Client ID','Save Client ID'],sy_login:['Đăng nhập Google','Sign in with Google'],sy_auto:['Tự động đồng bộ khi mở app và khi có thay đổi','Sync automatically on open and on changes'],sy_now:['Đồng bộ ngay','Sync now'],sy_out:['Đăng xuất','Sign out'],sy_chg:['Đổi Client ID','Change Client ID'],
@@ -530,7 +534,7 @@ const IC={plus:'<path d="M12 5v14M5 12h14"/>',edit:'<path d="M4 20h4L19 9l-4-4L4
 const AI={io:'swap',dep:'down',wd:'up',sell:'tag',gift:'gift',lost:'lost',repay:'up',collect:'down',more:'plus',buy:'cart'};
 const ic=n=>`<svg class='ic' viewBox='0 0 24 24' aria-hidden='true'>${IC[n]||''}</svg>`;
 const ib=(n,l,a,c)=>`<button class='btn s i ${c||''}' ${a} title='${esc(l)}' aria-label='${esc(l)}'>${ic(n)}</button>`;
-function btnIcon(l){const m={};m[t('cancel')]='x';m[t('close')]='x';m[t('save')]='check';m[t('del')]='trash';m[t('create')]='check';m[t('copy')]='copy';m[t('download')]='down';m[t('import')]='down';m['+ '+t('add')]='plus';m[t('v_mic')]='mic';m[t('edit')]='edit';return m[l]}
+function btnIcon(l){const m={};m[t('cancel')]='x';m[t('close')]='x';m[t('save')]='check';m[t('del')]='trash';m[t('create')]='check';m[t('copy')]='copy';m[t('download')]='down';m[t('import')]='down';m['+ '+t('add')]='plus';m[t('v_mic')]='mic';m[t('edit')]='edit';m[t('f_clear')]='filterx';m[t('f_apply')]='check';return m[l]}
 const tf=(l,i,v,r)=>`<label class='fl'>${l}<textarea id='${i}' rows='${r||2}'>${esc(v)}</textarea></label>`;
 const catOf=x=>{const c=x.cid&&db.cats.find(k=>k.id===x.cid);return c?c.name:(x.cat||'')};
 const catSel=(l,i,v)=>`<div class='fl'>${l}<div class='sr'><select id='${i}'>${[['','—'],...db.cats.map(c=>[c.id,c.name])].map(([k,n])=>`<option value='${esc(k)}'${String(v||'')===String(k)?' selected':''}>${esc(n)}</option>`).join('')}</select>${ib('plus',t('new_cat'),`data-act='qcat' data-for='${i}'`)}</div></div>`;
@@ -1116,6 +1120,33 @@ function syncCard(){const c=syncCfg();if(c.cid&&!SYNC.gis&&!(window.google&&goog
  else b+=`<div class='row' style='margin-top:6px'><div class='mid'><span class='nm'>${esc(c.email||'Google')}</span><small class='${SYNC.status==='err'||SYNC.status==='link'||SYNC.status==='login'?'neg':SYNC.status==='busy'?'':'pos'}'>${syStatusText()}</small></div></div><small>${t('sy_last')}: ${c.last?new Date(c.last).toLocaleString(L()==='vi'?'vi-VN':'en-US'):t('sy_never')}</small><label class='chk' style='margin-top:6px'><input type='checkbox' id='sy_auto'${c.auto?' checked':''}> ${t('sy_auto')}</label><div class='sg'><button class='btn p' data-act='syn'${SYNC.busy?' disabled':''}>${ic('sync')}${t('sy_now')}</button><button class='btn' data-act='syo'>${ic('x')}${t('sy_out')}</button></div>`;
  return b+`</div>`}
 
+/* ---------- Lọc / tìm kiếm danh sách thu chi ---------- */
+IC.filter='<path d="M3 4h18l-7 9v6l-4 2v-8z"/>';
+IC.filterx='<path d="M3 4h18l-7 9v6l-4 2v-8z"/><path d="M16 17l5 5M21 17l-5 5"/>';
+const TF={q:'',from:'',to:'',type:'',kind:'',cid:'',acc:'',pj:'',min:'',max:''};
+const tfActive=()=>Object.keys(TF).some(k=>TF[k]);
+const tfReset=()=>Object.keys(TF).forEach(k=>{TF[k]=''});
+function tfMatch(x){if(TF.from&&x.date<TF.from)return false;if(TF.to&&x.date>TF.to)return false;if(TF.type&&x.type!==TF.type)return false;
+ if(TF.kind==='io'&&x.mv)return false;if(TF.kind==='mv'&&!x.mv)return false;if(TF.cid&&x.cid!==TF.cid)return false;if(TF.acc&&x.nk!==TF.acc)return false;if(TF.pj&&x.pid!==TF.pj)return false;
+ if(TF.min&&x.amt<toBase(parseNum(TF.min)))return false;if(TF.max&&x.amt>toBase(parseNum(TF.max)))return false;
+ if(TF.q){const pjn=x.pid?(db.projects.find(p=>p.id===x.pid)||{}).name:'',hay=na([txT(x),catOf(x),x.who,x.note,x.tag,nname(x.nk),pjn,String(x.amt),numIn(toDisp(x.amt),cdec())].filter(Boolean).join(' '));
+  return na(TF.q).split(/\s+/).filter(Boolean).every(w=>hay.includes(w))}
+ return true}
+const tfBtns=()=>`<span style='display:flex;gap:4px;align-items:center'>${tfActive()?ib('x',t('f_clear'),`data-act='tfc'`):''}${ib('filter',t('f_t'),`data-act='tfo'`,tfActive()?'p':'')}</span>`;
+function tfBar(l){const I=sm(l.filter(x=>x.type==='in').map(x=>x.amt)),O=sm(l.filter(x=>x.type!=='in').map(x=>x.amt)),tg=[];
+ if(TF.q)tg.push('\u201c'+esc(TF.q)+'\u201d');if(TF.from||TF.to)tg.push(`${TF.from?fd(TF.from):'\u2026'} \u2192 ${TF.to?fd(TF.to):'\u2026'}`);if(TF.type)tg.push(t(TF.type==='in'?'t_in':'t_out'));if(TF.kind)tg.push(t(TF.kind==='mv'?'f_mv':'f_io'));
+ if(TF.cid){const c=db.cats.find(x=>x.id===TF.cid);if(c)tg.push(esc(c.name))}if(TF.acc)tg.push(esc(nname(TF.acc)));if(TF.pj)tg.push(pn(TF.pj));if(TF.min||TF.max)tg.push(`${TF.min||'0'} \u2013 ${TF.max||'\u221e'}`);
+ return `<div class='tip' style='margin:2px 0 6px'><div class='sg' style='gap:4px'>${tg.map(x=>`<span class='tag'>${x}</span>`).join('')}</div><div class='mu' style='margin-top:4px'>${t('f_res',{n:l.length})} \u00b7 <b class='pos'>+${money(I)}</b> \u00b7 <b class='neg'>${mz(O)}</b></div></div>`+(l.length>300?`<p class='mu'>${t('f_cap')}</p>`:'')}
+function tfSheet(){const all=[['',t('all')]];
+ openSheet(t('f_t'),fld(t('f_text'),'f_q',TF.q,`placeholder='${esc(t('f_text_ph'))}' autocomplete='off'`)
+ +`<div class='f2'>${dtf(t('from'),'f_from',TF.from)}${dtf(t('to'),'f_to',TF.to)}</div>`
+ +`<div class='f2'>${sel(t('dir'),'f_type',[...all,['in',t('t_in')],['out',t('t_out')]],TF.type)}${sel(t('f_kind'),'f_kind',[...all,['io',t('f_io')],['mv',t('f_mv')]],TF.kind)}</div>`
+ +sel(t('cat'),'f_cid',[...all,...db.cats.map(c=>[c.id,c.name])],TF.cid)
+ +`<div class='f2'>${fld(t('f_min'),'f_min',TF.min,mi(cdec()))}${fld(t('f_max'),'f_max',TF.max,mi(cdec()))}</div>`
+ +sel(t('acct'),'f_acc',[...all,...accList()],TF.acc)+(db.projects.length?sel(t('nav_proj'),'f_pj',[...all,...db.projects.map(p=>[p.id,p.name])],TF.pj):''),
+ [{l:t('cancel')},{l:t('f_clear'),f:()=>{tfReset();closeSheet();render()}},{l:t('f_apply'),c:'p',f:()=>{TF.q=$('#f_q').value.trim();TF.from=$('#f_from').value;TF.to=$('#f_to').value;TF.type=$('#f_type').value;TF.kind=$('#f_kind').value;TF.cid=$('#f_cid').value;TF.min=$('#f_min').value;TF.max=$('#f_max').value;TF.acc=$('#f_acc').value;TF.pj=$('#f_pj')?$('#f_pj').value:'';closeSheet();render()}}]);
+ setTimeout(()=>{const q=$('#f_q');if(q)q.focus()},50)}
+
 /* ---------- Các màn hình ---------- */
 const mon=()=>vm||td().slice(0,7);
 const shiftM=(m,d)=>{const[y,n]=m.split('-').map(Number),x=new Date(y,n-1+d,1);return x.getFullYear()+'-'+String(x.getMonth()+1).padStart(2,'0')};
@@ -1154,8 +1185,8 @@ function vPDOld(p){const s=pStat(p),ph=p.phases||[];
 function vCash(){const MM=mon(),M=stats(MM),T=td(),od=actP().filter(p=>p.date<=T).length;
  let h=`<div class='card'><div class='hero'><div><div class='mu'>${t('avail')}</div><div class='big'>${money(Calc.avail())}</div></div><div class='rt'><small>${t('proj')}</small><b>${money(Calc.proj())}</b></div></div></div>`;
  h+=`<div class='card'>${mnav(MM)}${chipsP(MM+'-01',monthEnd(MM),M,` style='margin-top:0'`)}<div class='l2'><button class='btn s' data-act='adjf'>${ic('sliders')}${t('adjust')}</button></div></div>`;
- h+=`<div class='card'><div class='tabs'><button class='${sub==='tx'?'on':''}' data-act='sub' data-v='tx'>${t('s_tx')}</button><button class='${sub==='plan'?'on':''}' data-act='sub' data-v='plan'>${t('s_plan')}${od?` <span class='tag neg'>${od}</span>`:''}</button></div>`;
- if(sub==='tx'){const l=db.tx.map((x,i)=>[x,i]).filter(a=>a[0].date.slice(0,7)===MM).sort((a,b)=>b[0].date.localeCompare(a[0].date)||b[1]-a[1]).map(a=>a[0]);h+=l.length?l.map(txRow).join(''):`<p class='mu'>${t('none')}</p>`}
+ h+=`<div class='card'><div class='tabs'><button class='${sub==='tx'?'on':''}' data-act='sub' data-v='tx'>${t('s_tx')}</button><button class='${sub==='plan'?'on':''}' data-act='sub' data-v='plan'>${t('s_plan')}${od?` <span class='tag neg'>${od}</span>`:''}</button><span style='flex:1'></span>${sub==='tx'?tfBtns():''}</div>`;
+ if(sub==='tx'){const l=db.tx.map((x,i)=>[x,i]).filter(a=>tfActive()?tfMatch(a[0]):a[0].date.slice(0,7)===MM).sort((a,b)=>b[0].date.localeCompare(a[0].date)||b[1]-a[1]).map(a=>a[0]);h+=(tfActive()?tfBar(l):'')+(l.length?l.slice(0,300).map(txRow).join(''):`<p class='mu'>${t('none')}</p>`)}
  else{const l=[...db.plans].sort((a,b)=>a.date.localeCompare(b.date)).filter(p=>pf==='over_in'?!p.off&&p.date<=T&&p.type==='in':pf==='over_out'?!p.off&&p.date<=T&&p.type!=='in':1),R=pItemsRem();
   h+=`<div class='sg' style='margin-bottom:4px'>${[['','f_all'],['over_in','f_oi'],['over_out','f_oo']].map(([k,n])=>`<button class='btn s${pf===k?' on':''}' data-act='pf' data-v='${k}'>${t(n)}</button>`).join('')}<span style='flex:1'></span><button class='btn s p' data-act='npl' data-v='in'>${ic('plus')}${t('p_in')}</button><button class='btn s p' data-act='npl' data-v='out'>${ic('plus')}${t('p_out')}</button></div>`;
   h+=l.length?l.map(prow).join(''):`<p class='mu'>${t('none')}</p>`;
@@ -1205,7 +1236,7 @@ const ACT={go:(b,v)=>{$('#cfgm').hidden=true;location.hash=v},flip:()=>setLang(L
  exp:doExport,imp:doImport,rst:doReset,pmode:(b,v)=>{const p=db.projects.find(x=>x.id===pSel);if(p){p.pmode=v;persist();render()}},stars:()=>starSheet(),gsx:()=>{db.settings.gs=1;persist();render()},fck:(b,v)=>{fc.k=v;render()},fcg:(b,v)=>{fc.g=v;render()},
  gprev:()=>{if(gi>0){gi--;render();scrollTo(0,0)}},gnext:()=>{if(gi<GD.length-1){gi++;render();scrollTo(0,0)}},glv:(b,v)=>{const k=GD.findIndex(x=>x.lv===+v);if(k>=0){gi=k;render()}},gtoc:()=>gToc(),gjump:(b,v)=>{gi=+v;closeSheet();render();scrollTo(0,0)},
  gseed:()=>{seedTo(GD[gi].seed);render();toast(t('g_seeded'))},greset:()=>{const st=db.settings;db=blank();db.settings=Object.assign({},st);render();toast(t('g_reset_ok'))},gtry:(b,v)=>{GD[gi].try[+v][1]()},
- drill:(b,v)=>{const fn=DRQ[v];if(fn)openDrill(fn,b.closest('.drl')?ctx:null)},syc:()=>{const v=($('#sy_cid')||{}).value;if(!v||!v.trim())return toast(t('sy_e_cid'));syncCfg().cid=v.trim();syncSave();render()},syi:()=>syLogin(),syn:()=>syncNow(true),syo:()=>syLogout(),
+ tfo:()=>tfSheet(),tfc:()=>{tfReset();render()},drill:(b,v)=>{const fn=DRQ[v];if(fn)openDrill(fn,b.closest('.drl')?ctx:null)},syc:()=>{const v=($('#sy_cid')||{}).value;if(!v||!v.trim())return toast(t('sy_e_cid'));syncCfg().cid=v.trim();syncSave();render()},syi:()=>syLogin(),syn:()=>syncNow(true),syo:()=>syLogout(),
  syx:()=>{const c=syncCfg();c.cid='';SYNC.tc=null;syncSave();render()},
  ckt:(b,v)=>{ckOpen=ckOpen===v?'':v;render()},ckgo:(b,v)=>{const f=FEATS.find(x=>x.k===v);if(f)f.go()},
  nunit:()=>unitForm(),eunit:b=>unitForm(b.dataset.id),qunit:b=>qunit(b.dataset.for),ufmic:()=>ufListen(),ufgo:()=>ufAnalyze(),inst:()=>{const p=window._ip;if(p){p.prompt();window._ip=null;render()}},frm:(b,v)=>{db.settings.frame=v;persist();render()},fsz:(b,v)=>{db.settings.fs=+v;persist();render()},cfg:()=>{const m=$('#cfgm');m.hidden=!m.hidden},ncat:()=>catForm(),ecat:b=>catForm(b.dataset.id),qcat:b=>qcat(b.dataset.for)};
