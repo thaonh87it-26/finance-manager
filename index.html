@@ -215,6 +215,7 @@ html[data-fr=glass] #starb{background:rgba(12,24,52,.7);color:#fff}
 svg text,svg circle,svg polyline,svg polygon,svg rect:not([data-act]),svg line{pointer-events:none}
 .tabs .btn{display:inline-flex;border:1px solid var(--ln);background:#fff;padding:0;height:26px;width:26px;border-radius:15px;color:var(--tx);margin:0}.tabs .btn.p{background:var(--bl);border-color:var(--bl);color:#fff}
 html[data-fr=glass] .tabs .btn{background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.2);color:#fff}html[data-fr=glass] .tabs .btn.p{background:#2f6df0;border-color:#2f6df0}
+.ahi{display:flex;gap:6px;flex-wrap:wrap;margin-top:4px}.ahi img{width:64px;height:64px;object-fit:cover;border-radius:6px;border:1px solid var(--ln);cursor:zoom-in}
 .ckb{width:22px;height:22px;border-radius:50%;border:2px solid var(--ln);display:flex;align-items:center;justify-content:center;flex:none;color:#fff}.ckb.ok{background:var(--gr);border-color:var(--gr)}.ckb .ic{width:14px;height:14px;stroke-width:3}
 .ckd{background:var(--ch);border-radius:10px;padding:8px 10px;margin:2px 0 6px;font-size:13px}.ckd p{margin:0 0 4px}
 .cal{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;margin-top:6px}.cal div{text-align:center;border-radius:8px;padding:5px 0;font-size:12px;background:var(--ch)}.cal .ok{background:rgba(26,154,86,.2);color:var(--gr)}.cal .no2{background:rgba(214,59,59,.15);color:var(--rd)}
@@ -283,6 +284,10 @@ v_err:['Không dùng được micro ({e}). Hãy gõ câu lệnh.','Microphone un
 v_ph:['Nói hoặc gõ: chi 50 nghìn ăn trưa','Speak or type: spent 20 on lunch'],cat_g_tx:['Mục thu chi','Income & expense categories'],inst_t:['Cài đặt ứng dụng','Install app'],inst_b:['Cài app vào thiết bị','Install on this device'],
 drag_h:['Kéo để đổi thứ tự (hoặc dùng phím ↑ ↓)','Drag to reorder (or use ↑ ↓ keys)'],prog_by:['Tiến độ theo','Progress by'],pm_money:['Tiền','Amount'],pm_qty:['Số lượng','Quantity'],
 cat_g_unit:['Danh mục đơn vị','Units'],new_unit:['Đơn vị mới','New unit'],spent_l:['Đã chi','Spent'],dup_u:['Đơn vị đã tồn tại','Unit already exists'],unit_used_t:['Không thể xóa đơn vị','Can’t delete unit'],unit_used_m:['Đơn vị “{n}” đang được dùng ở:','Unit “{n}” is used in:'],lg_units:['Đơn vị','Unit'],
+a_hist:['Lịch sử','History'],a_cur:['Đơn giá hiện tại','Current unit price'],a_buy_p:['Giá đầu kì (giá mua)','Opening (purchase) price'],a_buy_d:['Ngày mua','Purchase date'],a_chg:['Biến động giá','Price change'],a_val:['Giá trị hiện tại','Current value'],a_pl:['Lãi / lỗ','Gain / loss'],a_chart:['Biến động đơn giá','Unit price over time'],
+a_nochart:['Chưa đủ dữ liệu: thêm lịch sử có giá để vẽ biểu đồ.','Not enough data: add history entries with a price to draw the chart.'],a_h_add:['Thêm lịch sử','Add history'],a_h_text:['Nội dung','Content'],a_h_price_l:['Đơn giá mới (nếu có)','New unit price (optional)'],a_h_img:['Hình ảnh (tối đa 6)','Images (up to 6)'],a_h_empty:['Hãy nhập nội dung, giá hoặc hình ảnh','Enter content, a price or an image'],
+a_h_buy:['Mua / khai báo tài sản','Bought / declared'],a_h_price:['Cập nhật đơn giá','Unit price updated'],a_h_sell:['Bán {q}, thu về {v}','Sold {q} for {v}'],a_h_gift:['Cho tặng {q}','Gave away {q}'],a_h_lost:['Mất {q}, thu lại {v}','Lost {q}, recovered {v}'],
+ca_who:['Đối tượng thu chi','Payees and payers'],new_who:['Đối tượng mới','New payee / payer'],who_used_t:['Không thể xóa đối tượng','Can\u2019t delete payee'],who_used_m:['Đối tượng \u201c{n}\u201d đang được dùng ở:','Payee \u201c{n}\u201d is used in:'],dup_w:['Đối tượng đã tồn tại','Payee already exists'],top_who:['Top chi cho ai','Top spending by payee'],unsel:['Bỏ chọn','Clear selection'],lg_payees:['Đối tượng','Payee'],
 f_t:['Lọc / tìm kiếm','Filter / search'],f_text:['Tìm theo nội dung','Search text'],f_text_ph:['ghi chú, hạng mục, người, số tiền...','note, category, person, amount...'],f_kind:['Loại phiếu','Entry kind'],f_io:['Thu chi thường','Regular income/expense'],f_mv:['Chuyển đổi (gửi rút, mua bán...)','Conversions (deposits, trades...)'],
 f_min:['Số tiền từ','Amount from'],f_max:['Đến số tiền','Amount to'],f_clear:['Hủy lọc','Clear filter'],f_apply:['Áp dụng','Apply'],f_res:['{n} phiếu','{n} entries'],f_cap:['Hiển thị 300 phiếu đầu, hãy thu hẹp bộ lọc để xem thêm.','Showing the first 300 entries; narrow the filter to see more.'],
 sy_t:['Đồng bộ Google Drive','Google Drive sync'],sy_d:['Đăng nhập tài khoản Google để dữ liệu tự đồng bộ giữa các máy. Dữ liệu nằm trong thư mục ẩn riêng của app trên Drive của bạn, không lẫn với file khác.','Sign in with Google to keep your data in sync across devices. It is stored in a private hidden app folder in your Drive, separate from your other files.'],
@@ -318,10 +323,10 @@ let db=null,route='home',timer=0,sub='tx',pf='',vm='',pSel=null,phSel=null,dk='a
 const sp={m:'month',ref:'',f:'',e:'',k:'out'};
 
 /* ---------- Dữ liệu, lưu trữ ---------- */
-const blank=()=>({meta:{v:2,created:Date.now()},settings:{lang:'vi',cur:'VND',rate:25000,frame:'light',fs:1,ff:'sys'},accounts:[{id:'cash',type:'cash',name:'cash',bal:0}],assets:[],reserves:[],debts:[],savings:[],cats:[],units:[],stars:{total:0,last:'',today:''},usage:{},log:[],tx:[],plans:[],projects:[]});
+const blank=()=>({meta:{v:2,created:Date.now()},settings:{lang:'vi',cur:'VND',rate:25000,frame:'light',fs:1,ff:'sys'},accounts:[{id:'cash',type:'cash',name:'cash',bal:0}],assets:[],reserves:[],debts:[],savings:[],cats:[],units:[],payees:[],stars:{total:0,last:'',today:''},usage:{},log:[],tx:[],plans:[],projects:[]});
 function norm(p){const b=Object.assign(blank(),p);b.settings=Object.assign({lang:'vi',cur:'VND',rate:25000,frame:'light',fs:1,ff:'sys'},p.settings||{});
  if(!['vi','en'].includes(b.settings.lang))b.settings.lang='vi';if(!['VND','USD'].includes(b.settings.cur))b.settings.cur='VND';if(!(b.settings.rate>0))b.settings.rate=25000;
- ['accounts','assets','reserves','debts','savings','cats','units','log','tx','plans','projects'].forEach(k=>{if(!Array.isArray(b[k]))b[k]=[]});
+ ['accounts','assets','reserves','debts','savings','cats','units','payees','log','tx','plans','projects'].forEach(k=>{if(!Array.isArray(b[k]))b[k]=[]});
  const cs=b.accounts.filter(a=>a.type==='cash'),ids=cs.map(a=>a.id);
  if(!(cs.length===1&&cs[0].id==='cash'))b.accounts=[{id:'cash',type:'cash',name:'cash',bal:sm(cs.map(a=>+a.bal||0))},...b.accounts.filter(a=>a.type!=='cash')];
  const fx=k=>ids.includes(k)?'cash':k,fk=k=>k&&k[0]==='a'&&ids.includes(k.slice(2))?'a:cash':k;
@@ -333,6 +338,8 @@ function norm(p){const b=Object.assign(blank(),p);b.settings=Object.assign({lang
  b.debts.forEach(d=>{if(!d.kind)d.kind='borrow'});
  b.projects.forEach(p=>{if(!p.phases){p.phases=p.items&&p.items.length?[{id:uid(),name:'Giai đoạn 1',start:p.start||'',end:p.end||'',items:p.items}]:[];delete p.items}});
  const umap={};b.units.forEach(u=>umap[u.name]=u.id);b.projects.forEach(p=>(p.phases||[]).forEach(f=>(f.items||[]).forEach(i=>{if(i.unit&&!i.uid){if(!umap[i.unit]){const u={id:uid(),name:i.unit};b.units.push(u);umap[i.unit]=u.id}i.uid=umap[i.unit]}})));
+ b.assets.forEach(a=>{if(a.buy==null)a.buy=a.price||0;if(!a.bdate)a.bdate='';if(!Array.isArray(a.hist))a.hist=[]});
+ const wmap={};b.payees.forEach(c=>wmap[c.name]=c.id);[b.tx,b.plans].forEach(a=>a.forEach(x=>{if(x.who&&!x.wid){if(!wmap[x.who]){const c={id:uid(),name:x.who};b.payees.push(c);wmap[x.who]=c.id}x.wid=wmap[x.who]}}));
  if(!b.stars||typeof b.stars!=='object')b.stars={total:0,last:'',today:''};
  if(!b.usage||typeof b.usage!=='object')b.usage={};
  return b}
@@ -417,20 +424,20 @@ const debtInfo=x=>{const d=x.start&&x.due?Math.max(0,(new Date(x.due)-new Date(x
  return[x.rate?numIn(x.rate,2)+'%':'',x.start?fd(x.start):'',x.due?'→ '+fd(x.due):'',i?t('interest')+': '+money(i):''].filter(Boolean).join(' · ')};
 function eform(k,id){const s=SEC[k],it=id?db[s.c].find(x=>x.id===id):null;
  let b=k==='cash'?'':fld(t('name'),'e_n',it?it.name:'',`maxlength='60'`);
- if(k==='asset')b+=`<div class='f2'>${nf(t('qty'),'e_q',it?it.qty:'',4)}${mf(t('price'),'e_p',it?it.price:'')}</div>`;
+ if(k==='asset')b+=`<div class='f2'>${nf(t('qty'),'e_q',it?it.qty:'',4)}${mf(t('a_cur'),'e_p',it?it.price:'')}</div><div class='f2'>${mf(t('a_buy_p'),'e_bp',it&&it.buy!=null?it.buy:'')}${dtf(t('a_buy_d'),'e_bd',it?it.bdate:td())}</div>`;
  else{if(k==='debt')b+=sel(t('kind'),'e_k',[['borrow',t('borrow')],['lend',t('lend')]],it?it.kind:'borrow');b+=mf(t(k==='debt'?'amount':'bal_l'),'e_a',it?it.bal:'',true)}
  if(k==='debt'||k==='sav')b+=`<div class='f2'>${dtf(t(k==='sav'?'s_start':'d_start'),'e_s',it?it.start:td())}${dtf(t(k==='sav'?'s_due':'d_due'),'e_e',it?it.due:'')}</div>`+nf(t('rate_y'),'e_r',it&&it.rate!=null?it.rate:'',2);
  openSheet(t(k==='cash'?'c_cash':'c_'+k),b,[{l:t('cancel')},...(it&&k!=='cash'?[{l:t('del'),c:'d',f:()=>{db[s.c]=db[s.c].filter(x=>x.id!==id);persist();closeSheet();render();toast(t('deleted'))}}]:[]),
  {l:t('save'),c:'p',f:()=>{const n=k==='cash'?'cash':$('#e_n').value.trim();if(!n)return toast(t('need_name'));const d={name:n};
-  if(k==='asset'){d.qty=parseNum($('#e_q').value);d.price=toBase(parseNum($('#e_p').value));if(!(d.qty>=0&&d.price>=0))return toast(t('bad_num'))}
+  if(k==='asset'){d.qty=parseNum($('#e_q').value);d.price=toBase(parseNum($('#e_p').value));if(!(d.qty>=0&&d.price>=0))return toast(t('bad_num'));d.buy=toBase(parseNum($('#e_bp').value))||d.price;d.bdate=$('#e_bd').value}
   else d.bal=toBase(parseNum($('#e_a').value));
   if(k==='debt')d.kind=$('#e_k').value;if(k==='debt'||k==='sav'){d.start=$('#e_s').value;d.due=$('#e_e').value;d.rate=parseNum($('#e_r').value)}
-  if(it){Object.assign(it,d);logE('edit',t(k==='cash'?'c_cash':'c_'+k)+': '+(k==='cash'?t('c_cash'):d.name)+' → '+money(entVal(k,it)));bump(k,k==='cash'?'a':'e')}else{d.id=uid();if(s.ty)d.type=s.ty;db[s.c].push(d)}persist();closeSheet();render();toast(t('saved'))}}])}
+  if(it){if(k==='asset'&&d.price!==it.price)ahAdd(it,{text:t('a_h_price'),price:d.price,date:td()});Object.assign(it,d);logE('edit',t(k==='cash'?'c_cash':'c_'+k)+': '+(k==='cash'?t('c_cash'):d.name)+' → '+money(entVal(k,it)));bump(k,k==='cash'?'a':'e')}else{d.id=uid();if(s.ty)d.type=s.ty;if(k==='asset')d.hist=[{id:uid(),date:d.bdate||td(),text:t('a_h_buy'),price:d.buy,imgs:[]}];db[s.c].push(d)}persist();closeSheet();render();toast(t('saved'))}}])}
 function detail(k){let r=rowsOf(k);if(k==='debt'&&dk!=='all')r=r.filter(x=>x.kind===dk);
  const P=(l,sr,x,ac)=>`<button class='btn s' data-act='ufp' data-src='${sr}' data-ent='${x.id}' data-ac='${ac}'>${ic(AI[ac])}${t(l)}</button>`,
- pills=x=>k==='bank'?P('a_io','bank',x,'io')+P('p_dep','bank',x,'dep')+P('p_wd','bank',x,'wd'):k==='asset'?P('a_sell','asset',x,'sell')+P('a_gift','asset',x,'gift')+P('a_lost','asset',x,'lost'):(k==='res'||k==='sav')?P('p_dep',k,x,'dep')+P('p_wd',k,x,'wd'):
+ pills=x=>k==='bank'?P('a_io','bank',x,'io')+P('p_dep','bank',x,'dep')+P('p_wd','bank',x,'wd'):k==='asset'?P('a_sell','asset',x,'sell')+P('a_gift','asset',x,'gift')+P('a_lost','asset',x,'lost')+`<button class='btn s' data-act='ahist' data-id='${x.id}'>${ic('clock')}${t('a_hist')}</button>`:(k==='res'||k==='sav')?P('p_dep',k,x,'dep')+P('p_wd',k,x,'wd'):
   (x.kind==='lend'?P('a_collect','debt',x,'collect')+P('a_more_l','debt',x,'more'):P('a_repay','debt',x,'repay')+P('a_more','debt',x,'more')),
- info=x=>k==='asset'?`${numIn(x.qty,4)} × ${money(x.price)}`:(k==='debt'||k==='sav')?debtInfo(x):'';
+ info=x=>k==='asset'?`${numIn(x.qty,4)} × ${money(x.price)}${aChgTxt(x)}`:(k==='debt'||k==='sav')?debtInfo(x):'';
  openSheet(t('c_'+k),(k==='debt'?`<div class='tabs'>${['all','borrow','lend'].map(m=>`<button class='${dk===m?'on':''}' data-act='dkf' data-v='${m}'>${t(m)}</button>`).join('')}</div>`:'')+
  (r.length?r.map(x=>{const b=k==='debt'&&x.kind!=='lend';return `<div class='ent'><div class='row' data-act='edit' data-k='${k}' data-id='${x.id}'><div class='mid'><span class='nm'>${esc(x.name)}${k==='debt'?` <span class='tag'>${t(x.kind==='lend'?'lend':'borrow')}</span>`:''}</span><small>${info(x)}</small></div><b class='amt ${b?'neg':''}'>${b?'−':''}${money(entVal(k,x))}</b></div><div class='acts'>${pills(x)}</div></div>`}).join(''):`<p class='mu'>${t('none')}</p>`),
  [{l:t('close')},{l:'+ '+t('add'),c:'p',f:()=>eform(k)}])}
@@ -441,8 +448,8 @@ const entList=s=>s==='bank'?db.accounts.filter(a=>a.type==='bank').map(a=>[a.id,
 const accList=()=>[['a:cash',t('c_cash')],...db.accounts.filter(a=>a.type==='bank').map(b=>['a:'+b.id,b.name])];
 function actList(s){if(s==='cash'||s==='bank')return['io','dep','wd','buy','sell'];if(s==='asset')return['sell','gift','lost'];if(s==='res'||s==='sav')return['dep','wd','io'];if(s==='proj')return['io'];const d=db.debts.find(x=>x.id===F.ent);return d&&d.kind==='lend'?['collect','more','io']:['repay','more','io']}
 function alab(s,a){if(a==='dep'||a==='wd')return t('a_'+a+'_'+s);if(a==='more'){const d=db.debts.find(x=>x.id===F.ent);return t(d&&d.kind==='lend'?'a_more_l':'a_more')}return t('a_'+a)}
-function uf(pre){F=Object.assign({src:'cash',act:'io',dir:'out',acc:'a:cash',date:td(),amt:'',qty:'',proc:'',nm:'',cid:'',who:'',note:''},pre||{});ufShow()}
-function ufRead(){const vv=$('#u_voice');if(vv)F._vt=vv.value;const o=[F.src,F.act,F.ent,F.it];['src','ent','act','dir','acc','bk','as','ph','it','nm','qty','amt','proc','cid','who','note','date'].forEach(k=>{const e=$('#u_'+k);if(e)F[k]=e.value});
+function uf(pre){F=Object.assign({src:'cash',act:'io',dir:'out',acc:'a:cash',date:td(),amt:'',qty:'',proc:'',nm:'',cid:'',wid:'',note:''},pre||{});ufShow()}
+function ufRead(){const vv=$('#u_voice');if(vv)F._vt=vv.value;const o=[F.src,F.act,F.ent,F.it];['src','ent','act','dir','acc','bk','as','ph','it','nm','qty','amt','proc','cid','wid','note','date'].forEach(k=>{const e=$('#u_'+k);if(e)F[k]=e.value});
  if(F.src!==o[0]){F.act='io';F.ent='';F.qty='';F.proc='';F.ph='';F.it=''}else if(F.act!==o[1]){F.qty='';F.proc=''}
  if(F.src==='proj'&&F.ent!==o[2]){F.ph='';F.it=''}}
 function ufShow(){const s=F.src,ents=entList(s),acts=actList(s);
@@ -458,7 +465,7 @@ function ufShow(){const s=F.src,ents=entList(s),acts=actList(s);
    if(s==='proj'){const p=db.projects.find(x=>x.id===F.ent),phs=p?p.phases:[];if(!phs.some(x=>x.id===F.ph))F.ph=phs.length?phs[0].id:'';const f=phs.find(x=>x.id===F.ph),its=f?f.items:[];
     if(F.it&&!its.some(x=>x.id===F.it))F.it='';const i=its.find(x=>x.id===F.it);if(i&&F._it!==F.it){F.dir=i.type==='in'?'in':'out'}F._it=F.it;
     ph=`<div class='f2'>${sel(t('u_ph'),'u_ph',phs.map(x=>[x.id,x.name]),F.ph,R)}${sel(t('u_it'),'u_it',[['',t('no_item')],...its.map(x=>[x.id,x.name])],F.it,R)}</div>`+(F.it?nf(t('qty')+(i&&i.unit?' ('+i.unit+')':''),'u_qty',F.qty,4):'')}
-   h+=ph+accSel+`<div class='f2'>${sel(t('dir'),'u_dir',[['out',t('t_out')],['in',t('t_in')]],F.dir)}${A}</div>`+(s==='proj'?'':`<div class='f2'>${catSel(t('cat'),'u_cid',F.cid)}${fld(t('who'),'u_who',F.who,`maxlength='60'`)}</div>`)}
+   h+=ph+accSel+`<div class='f2'>${sel(t('dir'),'u_dir',[['out',t('t_out')],['in',t('t_in')]],F.dir)}${A}</div>`+(s==='proj'?'':`<div class='f2'>${catSel(t('cat'),'u_cid',F.cid)}${payeeSel(t('who'),'u_wid',F.wid)}</div>`)}
   else if(a==='dep'||a==='wd'){h+=(s==='cash'?sel(t('u_bk'),'u_bk',banks,F.bk,''):'')+accSel+A}
   else if(a==='buy'){h+=fld(t('u_nm'),'u_nm',F.nm,`maxlength='60'`)+`<div class='f2'>${nf(t('qty'),'u_qty',F.qty===''?1:F.qty,4)}${A}</div>`}
   else if(a==='sell'||a==='gift'||a==='lost'){const as=db.assets.find(x=>x.id===(s==='asset'?F.ent:F.as));
@@ -469,17 +476,17 @@ function ufShow(){const s=F.src,ents=entList(s),acts=actList(s);
 function ufSave(){ufRead();const s=F.src,a=F.act,amt=toBase(parseNum(F.amt)),ent=F.ent,acc=s==='cash'?'a:cash':s==='bank'?'a:'+ent:F.acc,
  B={date:F.date||td(),gid:uid(),note:(F.note||'').trim(),act:a},mv={mv:1},bad=m=>toast(t(m||'bad_num')),
  O=(nk,v,x)=>addLeg(Object.assign({},B,{type:'out',amt:v,nk},x)),I=(nk,v,x)=>addLeg(Object.assign({},B,{type:'in',amt:v,nk},x));
- if(a==='io'){if(!(amt>0))return bad();const x={cid:F.cid||'',who:(F.who||'').trim()};
+ if(a==='io'){if(!(amt>0))return bad();const x={cid:F.cid||'',wid:F.wid||'',who:pNm(F.wid)};
   if(s==='res'||s==='sav'||s==='debt')x.tag=(entList(s).find(e=>e[0]===ent)||[])[1];
   if(s==='proj'){x.pid=ent;if(F.it){x.iid=F.it;x.q=parseNum(F.qty);const it0=allItems(db.projects.find(p=>p.id===ent)).find(i=>i.id===F.it);if(it0)x.cat=it0.name}}
   (F.dir==='in'?I:O)(acc,amt,x)}
  else if(a==='dep'||a==='wd'){if(!(amt>0))return bad();
   if(s==='res'||s==='sav'){const r=(s==='sav'?'v:':'r:')+ent;if(a==='dep'){O(acc,amt,mv);I(r,amt,mv)}else{O(r,amt,mv);I(acc,amt,mv)}}
   else{const bk=s==='bank'?'a:'+ent:F.bk?'a:'+F.bk:null;if(!bk)return bad('none');if(a==='dep'){O('a:cash',amt,mv);I(bk,amt,mv)}else{O(bk,amt,mv);I('a:cash',amt,mv)}}}
- else if(a==='buy'){const nm=(F.nm||'').trim(),q=parseNum(F.qty)||1;if(!nm)return bad('need_name');if(!(amt>0))return bad();const id=uid();db.assets.push({id,name:nm,qty:q,price:amt/q});O(acc,amt,mv);addLeg(Object.assign({},B,{type:'in',amt,nk:'s:'+id,q},mv),false)}
+ else if(a==='buy'){const nm=(F.nm||'').trim(),q=parseNum(F.qty)||1;if(!nm)return bad('need_name');if(!(amt>0))return bad();const id=uid();db.assets.push({id,name:nm,qty:q,price:amt/q,buy:amt/q,bdate:B.date,hist:[{id:uid(),date:B.date,text:t('a_h_buy'),price:amt/q,imgs:[]}]});O(acc,amt,mv);addLeg(Object.assign({},B,{type:'in',amt,nk:'s:'+id,q},mv),false)}
  else if(a==='sell'||a==='gift'||a==='lost'){const aid=s==='asset'?ent:F.as,as=db.assets.find(x=>x.id===aid);if(!as)return bad('none');
   const q=F.qty===''?+as.qty:parseNum(F.qty),pr=toBase(parseNum(F.proc));if(!(q>0&&q<=as.qty+1e-6))return bad();if(a==='sell'&&!(pr>0))return bad();
-  O('s:'+aid,Math.round(q*as.price),Object.assign({q},mv));if(pr>0)I(acc,pr,mv)}
+  O('s:'+aid,Math.round(q*as.price),Object.assign({q},mv));if(pr>0)I(acc,pr,mv);ahAdd(as,{date:B.date,text:t('a_h_'+a,{q:numIn(q,4),v:money(pr)})})}
  else{if(!(amt>0))return bad();const d=db.debts.find(x=>x.id===ent);
   if(a==='repay'){O(acc,amt,mv);O('d:'+ent,amt,mv)}else if(a==='collect'){I(acc,amt,mv);O('d:'+ent,amt,mv)}else if(d.kind==='lend'){O(acc,amt,mv);I('d:'+ent,amt,mv)}else{I(acc,amt,mv);I('d:'+ent,amt,mv)}}
  persist();closeSheet();render();toast(t('saved'))}
@@ -495,11 +502,11 @@ function adjDiff(){const d=toBase(parseNum($('#j_r').value))-val($('#j_a').value
 
 /* ---------- Dự thu chi ---------- */
 function plForm(ty,id){const p=id?db.plans.find(x=>x.id===id):null;ty=p?p.type:ty;
- openSheet(t(ty==='in'?'p_in':'p_out'),`<div class='f2'>${dtf(t('date'),'p_d',p?p.date:td())}${mf(t('amount'),'p_a',p?p.amt:'')}</div>`+sel(t('acct'),'p_c',accList(),p?p.nk:'a:cash')+`<div class='f2'>${catSel(t('cat'),'p_t',p?p.cid:'')}${fld(t('who'),'p_w',p?p.who:'',`maxlength='60'`)}</div>`+tf(t('note'),'p_o',p?p.note:'')+
+ openSheet(t(ty==='in'?'p_in':'p_out'),`<div class='f2'>${dtf(t('date'),'p_d',p?p.date:td())}${mf(t('amount'),'p_a',p?p.amt:'')}</div>`+sel(t('acct'),'p_c',accList(),p?p.nk:'a:cash')+`<div class='f2'>${catSel(t('cat'),'p_t',p?p.cid:'')}${payeeSel(t('who'),'p_w',p?p.wid:'')}</div>`+tf(t('note'),'p_o',p?p.note:'')+
  (db.projects.length?sel(t('nav_proj'),'p_j',[['','-'],...db.projects.map(x=>[x.id,x.name])],p?p.pid||'':''):'')+sel(t('repeat'),'p_r',['','day','week','month'].map(r=>[r,t('rep_'+(r||'none'))]),p?p.rep||'':'')+wdmd(p)+`<label class='chk'><input type='checkbox' id='p_on'${p&&p.off?'':' checked'}> ${t('sug_on')}</label>`,
  [{l:t('cancel')},...(p?[{l:t('del'),c:'d',f:()=>{db.plans=db.plans.filter(x=>x.id!==id);persist();closeSheet();render();toast(t('deleted'))}}]:[]),
  {l:t('save'),c:'p',f:()=>{const a=toBase(parseNum($('#p_a').value));if(!(a>0))return toast(t('bad_num'));
-  const d={type:ty,date:$('#p_d').value||td(),amt:a,nk:$('#p_c').value,cid:$('#p_t').value,who:$('#p_w').value.trim(),note:$('#p_o').value.trim(),pid:$('#p_j')?$('#p_j').value:'',rep:$('#p_r').value,wd:+$('#p_wd').value,md:+$('#p_md').value,off:!$('#p_on').checked};if(d.rep==='week'||d.rep==='month')d.date=firstOcc(d,d.date);
+  const d={type:ty,date:$('#p_d').value||td(),amt:a,nk:$('#p_c').value,cid:$('#p_t').value,wid:$('#p_w').value,who:pNm($('#p_w').value),note:$('#p_o').value.trim(),pid:$('#p_j')?$('#p_j').value:'',rep:$('#p_r').value,wd:+$('#p_wd').value,md:+$('#p_md').value,off:!$('#p_on').checked};if(d.rep==='week'||d.rep==='month')d.date=firstOcc(d,d.date);
   if(p)Object.assign(p,d);else{d.id=uid();db.plans.push(d)}persist();closeSheet();render();toast(t('saved'))}}])}
 const lbl=x=>esc([catOf(x),x.who,(x.note||'').replace(/\s+/g,' ')].filter(Boolean).join(' · ')||t('a_io'));
 function apFormOld(id){const p=db.plans.find(x=>x.id===id);if(!p)return;
@@ -559,11 +566,11 @@ function firstOcc(p,from){const d=ld(from);if(p.rep==='week'){while(d.getDay()!=
 function nextOcc(p,after){const a=ld(after);if(p.rep==='day')return iso(new Date(a.getFullYear(),a.getMonth(),a.getDate()+1));
  return firstOcc(Object.assign({},p,{wd:p.wd!=null?p.wd:ld(p.date).getDay(),md:p.md||ld(p.date).getDate()}),iso(new Date(a.getFullYear(),a.getMonth(),a.getDate()+1)))}
 function apForm(id){const p=db.plans.find(x=>x.id===id);if(!p)return;
- openSheet(t(p.type==='in'?'mk_in':'mk_out'),`<div class='f2'>${mf(t('real_amt'),'a_a',p.amt)}${dtf(t('date'),'a_d',td())}</div>`+sel(t('acct'),'a_c',accList(),get(p.nk)?p.nk:'a:cash')+`<div class='f2'>${catSel(t('cat'),'a_t',p.cid)}${fld(t('who'),'a_w',p.who,`maxlength='60'`)}</div>`+tf(t('note'),'a_o',p.note)+(db.projects.length?sel(t('nav_proj'),'a_j',[['','-'],...db.projects.map(x=>[x.id,x.name])],p.pid||''):''),
+ openSheet(t(p.type==='in'?'mk_in':'mk_out'),`<div class='f2'>${mf(t('real_amt'),'a_a',p.amt)}${dtf(t('date'),'a_d',td())}</div>`+sel(t('acct'),'a_c',accList(),get(p.nk)?p.nk:'a:cash')+`<div class='f2'>${catSel(t('cat'),'a_t',p.cid)}${payeeSel(t('who'),'a_w',p.wid)}</div>`+tf(t('note'),'a_o',p.note)+(db.projects.length?sel(t('nav_proj'),'a_j',[['','-'],...db.projects.map(x=>[x.id,x.name])],p.pid||''):''),
  [{l:t('cancel')},{l:t('create'),c:'p',f:()=>{const a=toBase(parseNum($('#a_a').value));if(!(a>0))return toast(t('bad_num'));
-  addLeg({type:p.type,amt:a,nk:$('#a_c').value,date:$('#a_d').value||td(),cid:$('#a_t').value,who:$('#a_w').value.trim(),note:$('#a_o').value.trim(),pid:$('#a_j')?$('#a_j').value:'',act:'plan'});
+  addLeg({type:p.type,amt:a,nk:$('#a_c').value,date:$('#a_d').value||td(),cid:$('#a_t').value,wid:$('#a_w').value,who:pNm($('#a_w').value),note:$('#a_o').value.trim(),pid:$('#a_j')?$('#a_j').value:'',act:'plan'});
   if(p.rep)p.date=nextOcc(p,p.date>td()?p.date:td());else db.plans=db.plans.filter(y=>y.id!==id);persist();closeSheet();render();toast(t('approved'))}}])}
-const COLS=['accounts','assets','reserves','debts','savings','cats','units','tx','plans','projects'],QUIET=['accounts','assets','reserves','debts','savings'];
+const COLS=['accounts','assets','reserves','debts','savings','cats','units','payees','tx','plans','projects'],QUIET=['accounts','assets','reserves','debts','savings'];
 let snap=null;
 const sj=o=>JSON.stringify(o);
 function snapInit(){const cut=Date.now()-30*864e5;db.log=db.log.filter(e=>e.ts>=cut);snap={};COLS.forEach(c=>{snap[c]=new Map(db[c].map(x=>[x.id,sj(x)]))})}
@@ -650,6 +657,7 @@ function parseVoice(text){const T=w2d(toks(text)),A=findAmt(T);let amt=0;
  else if(any(['tai san','asset'])&&dir==='out'){P.act='buy';rmW(['tai','san','asset','mua','bought','buy'])}
  else if(dir==='in'&&db.assets.length&&nmM(db.assets)){const a=nmM(db.assets);P=Object.assign(P,{act:'sell',as:a.id,proc:P.amt,amt:''})}
  for(const c of [...db.cats].sort((a,b)=>b.name.length-a.name.length)){const n=na(c.name);if(n&&S().includes(' '+n+' ')){P.cid=c.id;rmP(T,n);break}}
+ for(const c of [...db.payees].sort((a,b)=>b.name.length-a.name.length)){const n=na(c.name);if(n&&S().includes(' '+n+' ')){P.wid=c.id;rmP(T,n);break}}
  const note=T.filter(x=>!x.rm&&!FILL.includes(x.w)).map(x=>x.o).filter(Boolean).join(' ').trim(),cap=note.charAt(0).toUpperCase()+note.slice(1);
  if(P.act==='buy')P.nm=cap;else P.note=cap;
  return P}
@@ -679,7 +687,7 @@ function ufListen(){const SR=window.SpeechRecognition||window.webkitSpeechRecogn
  r.onerror=e=>{err=true;toast(t('v_err',{e:e.error}))};
  r.onend=()=>{rec2=null;const b=$('#u_mic');if(b)b.classList.remove('rec');if(!err){if(txt.trim())ufAnalyze(txt);else toast(t('v_none'))}};
  try{r.start()}catch(e){rec2=null;btn.classList.remove('rec');toast(t('v_unsup'))}}
-function ufAnalyze(text){const x=text==null?(($('#u_voice')||{}).value||''):text;if(!x.trim())return;ufRead();F._vt=x;bump('voice','a',1);const P=parseVoice(x);delete P._v;['amt','note','nm','proc','cid'].forEach(k=>{if(!P[k])delete P[k]});F=Object.assign(F,P,{_d:1});ufShow();toast(t('v_check'))}
+function ufAnalyze(text){const x=text==null?(($('#u_voice')||{}).value||''):text;if(!x.trim())return;ufRead();F._vt=x;bump('voice','a',1);const P=parseVoice(x);delete P._v;['amt','note','nm','proc','cid','wid'].forEach(k=>{if(!P[k])delete P[k]});F=Object.assign(F,P,{_d:1});ufShow();toast(t('v_check'))}
 window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();window._ip=e;if(db&&route==='set')render()});
 const installCard=()=>window._ip?`<div class='card'><h3>${t('inst_t')}</h3><div class='sg' style='margin-top:6px'><button class='btn p' data-act='inst'>${ic('down')}${t('inst_b')}</button></div></div>`:'';
 
@@ -717,7 +725,7 @@ function unitForm(id){const u=id?db.units.find(x=>x.id===id):null;
   if(u){u.name=n;db.projects.forEach(p=>(p.phases||[]).forEach(f=>(f.items||[]).forEach(i=>{if(i.uid===id)i.unit=n})))}else db.units.push({id:uid(),name:n});persist();closeSheet();render();toast(t('saved'))}}])}
 function unitBlock(u,us){openSheet(t('unit_used_t'),`<p class='mu'>${t('unit_used_m',{n:esc(u.name)})}</p>`+us.slice(0,12).map(o=>`<div class='row'><div class='mid'><span class='nm'>${esc(o.i.name)}</span><small>${esc(o.p.name)} › ${esc(o.f.name)}</small></div></div>`).join(''),[{l:t('close')}])}
 function unitCard(){return `<div class='card'><div class='grp'><div class='hd'><div><span class='nm'>${t('cat_g_unit')}</span><small>${t('n_items',{n:db.units.length})}</small></div>${ib('plus',t('add'),`data-act='nunit'`,'p')}</div>`+(db.units.length?db.units.map(u=>`<div class='row' data-act='eunit' data-id='${u.id}'><div class='mid'><span class='nm'>${esc(u.name)}</span><small>${t('used_n',{n:unitUsage(u.id).length})}</small></div>${ic('edit')}</div>`).join(''):`<p class='mu'>${t('none')}</p>`)+`</div></div>`}
-function vCat(){return vCat1()+unitCard()}
+function vCat(){return vCat1()+unitCard()+whoCard()}
 const dchip=(l,v)=>chip(l,(v>0?'+':v<0?'−':'')+money(Math.abs(v)),v>0?'pos':v<0?'neg':'');
 const stOf=its=>{let po=0,so=0,pi=0,si=0;its.forEach(i=>{const b=itemStat(i);if(i.type==='in'){pi+=b.plan;si+=b.spent}else{po+=b.plan;so+=b.spent}});return{po,so,pi,si}};
 const sumChips=S=>(S.po||S.so?`<div class='chips'>${chip(t('plan_out'),money(S.po))}${chip(t('spent_l'),money(S.so))}${dchip(t('diff'),S.so-S.po)}</div>`:'')+(S.pi||S.si?`<div class='chips'>${chip(t('plan_in'),money(S.pi))}${chip(t('got'),money(S.si))}${dchip(t('diff'),S.si-S.pi)}</div>`:'');
@@ -902,7 +910,7 @@ function groupFeat(L0){const x=L0[0],a=x.act||'io';
 function trk(k,c,x,old,seen){
  if(c==='tx'){const key=x.gid||x.id;if(seen.has(key))return;seen.add(key);const L0=x.gid?db.tx.filter(y=>y.gid===x.gid):[x];bump(groupFeat(L0),'a');if((x.act||'')==='plan')bump('plan','u');return}
  if(c==='accounts')return bump(x.type==='cash'?'cash':'bank',k);
- const M={assets:'asset',reserves:'res',savings:'sav',debts:'debt',cats:'cat'};
+ const M={assets:'asset',reserves:'res',savings:'sav',debts:'debt',cats:'cat',payees:'payee'};
  if(M[c])return bump(M[c],k);
  if(c==='plans'){bump('plan',k);if(k==='a'&&x.rep)bump('repeat','a');return}
  if(c==='projects'){if(k==='a'||k==='d')return bump('project',k);
@@ -919,13 +927,14 @@ function usageBackfill(){if(!db||db.uinit)return;if(!db.usage)db.usage={};
  const B=(f,k,n)=>{if(n>0){const u=db.usage[f]||(db.usage[f]={a:0,e:0,d:0,u:0});u[k]=Math.max(u[k]||0,n)}},g={},c={};
  db.tx.forEach(x=>{const k=x.gid||x.id;(g[k]=g[k]||[]).push(x)});Object.values(g).forEach(l=>{const f=groupFeat(l);c[f]=(c[f]||0)+1});
  Object.keys(c).forEach(f=>B(f,'a',c[f]));
- B('cash','a',db.accounts.some(a=>a.type==='cash'&&a.bal)?1:0);B('bank','a',db.accounts.filter(a=>a.type==='bank').length);B('asset','a',db.assets.length);B('res','a',db.reserves.length);B('sav','a',db.savings.length);B('debt','a',db.debts.length);B('cat','a',db.cats.length);
+ B('cash','a',db.accounts.some(a=>a.type==='cash'&&a.bal)?1:0);B('bank','a',db.accounts.filter(a=>a.type==='bank').length);B('asset','a',db.assets.length);B('res','a',db.reserves.length);B('sav','a',db.savings.length);B('debt','a',db.debts.length);B('cat','a',db.cats.length);B('payee','a',db.payees.length);
  B('plan','a',db.plans.length);B('repeat','a',db.plans.filter(p=>p.rep).length);B('project','a',db.projects.length);B('phase','a',sm(db.projects.map(p=>(p.phases||[]).length)));B('guide','u',db.settings.gs?1:0);
  db.uinit=1;persist()}
 const FEATS=[
 {k:'income',g:'flow',t:['Ghi khoản thu','Record income'],d:['Ghi tiền vào như lương, bán hàng, được cho. Chọn tiền mặt hoặc ngân hàng nhận tiền.','Record money in such as salary, sales or gifts. Pick cash or a bank account.'],rel:['Cộng vào Tiền sẵn có; hiện ở Thu chi, Thống kê và đồ thị; có thể gắn Hạng mục và Dự án.','Adds to Available cash; shows in Cash flow, Statistics and charts; can carry a Category and a Project.'],go:()=>uf({src:'cash',act:'io',dir:'in'})},
 {k:'expense',g:'flow',t:['Ghi khoản chi','Record expense'],d:['Ghi tiền ra như ăn uống, điện nước, mua sắm.','Record money out such as food, bills or shopping.'],rel:['Trừ vào Tiền sẵn có; cộng vào "Chi" của tháng và thống kê theo hạng mục, người, dự án.','Reduces Available cash; counts in the month\u2019s Expense and in reports by category, person and project.'],go:()=>uf({src:'cash',act:'io',dir:'out'})},
 {k:'cat',g:'flow',t:['Hạng mục thu chi','Categories'],d:['Nhãn phân loại thu chi như Ăn uống, Đi lại, Lương.','Labels that classify entries, like Food, Transport, Salary.'],rel:['Chọn khi ghi thu chi và dự kiến; Thống kê chi theo hạng mục; hạng mục đã dùng thì không xóa được.','Chosen when logging entries and plans; powers the report by category; a used category cannot be deleted.'],go:()=>catForm()},
+{k:'payee',g:'flow',t:['Đối tượng thu chi','Payees'],d:['Danh sách người hoặc nơi bạn chi tiền cho hay thu tiền từ (cửa hàng, người thân, công ty...). Khi ghi thu chi chỉ cần chọn từ danh sách, thêm nhanh bằng nút +.','A list of people or places you pay or get paid by (shops, family, companies...). Just pick one when logging an entry, or add one quickly with +.'],rel:['Dùng trong Ghi sổ, dự kiến, sửa phiếu và bộ lọc; Thống kê có báo cáo "Top chi cho ai".','Used in the entry form, plans, editing and filters; Statistics has a "Top payees" report.'],go:()=>whoForm()},
 {k:'voice',g:'flow',noed:1,t:['Nhập bằng giọng nói','Voice entry'],d:['Nói hoặc gõ câu như "chi 50 nghìn ăn trưa", app tự bóc tách số tiền, ngày, tài khoản, hạng mục.','Speak or type a sentence like "spent 20 on lunch" and the app extracts amount, date, account and category.'],rel:['Chỉ điền sẵn vào form Ghi sổ để bạn kiểm tra rồi lưu, nên vẫn là thu chi thật như các cách nhập khác.','It only pre-fills the entry form for you to review and save, so it creates a normal real entry.'],go:()=>uf()},
 {k:'adjust',g:'flow',noed:1,t:['Điều chỉnh số dư','Balance adjustment'],d:['Nhập số tiền thực tế trong ví hoặc tài khoản, app tạo phiếu chênh lệch để sổ khớp.','Enter the actual amount in your wallet or account and the app creates a difference entry so books match.'],rel:['Tạo một phiếu thu hoặc chi tên "Điều chỉnh", ảnh hưởng Tiền sẵn có và số liệu Thu - Chi.','Creates an income or expense called "Adjustment" that affects Available cash and Income - Expense figures.'],go:()=>adjForm()},
 {k:'cash',g:'acct',t:['Tiền mặt (số ban đầu)','Cash (opening amount)'],d:['Khai báo số tiền mặt bạn đang có làm điểm xuất phát.','Declare the cash you hold now as the starting point.'],rel:['Là một phần của Tiền sẵn có; mọi thu chi tiền mặt sau đó cộng trừ trên số này.','Part of Available cash; every later cash entry adds to or subtracts from it.'],go:()=>eform('cash','cash')},
@@ -936,6 +945,7 @@ const FEATS=[
 {k:'sav',g:'save',t:['Tiết kiệm','Savings'],d:['Quản lý sổ tiết kiệm: số dư, lãi suất, ngày gửi, đáo hạn; gửi hoặc rút sổ.','Manage savings books: balance, rate, start and maturity dates; deposit or withdraw.'],rel:['Gửi sẽ trừ tiền mặt hoặc ngân hàng nhưng không phải chi; vẫn tính trong Tổng giá trị.','Depositing reduces cash or bank but is not an expense; it still counts in Total value.'],go:()=>db.savings.length?uf({src:'sav',act:'dep'}):eform('sav')},
 {k:'res',g:'save',t:['Quỹ dự phòng','Emergency fund'],d:['Quỹ dành cho việc bất ngờ; nạp hoặc rút khi cần.','A fund for surprises; top it up or withdraw when needed.'],rel:['Nạp sẽ trừ Tiền sẵn có (không phải chi), cộng vào Tổng sau điều chỉnh và Tổng giá trị.','Topping up reduces Available cash (not an expense) and adds to Adjusted total and Total value.'],go:()=>db.reserves.length?uf({src:'res',act:'dep'}):eform('res')},
 {k:'asset',g:'save',t:['Tài sản','Assets'],d:['Khai báo tài sản (vàng, xe, nhà...) với số lượng và đơn giá.','Declare assets (gold, vehicle, house...) with quantity and unit price.'],rel:['Cộng vào Tổng giá trị và đồ thị Tổng tài sản; mua bán thực hiện qua Ghi sổ.','Adds to Total value and the Net worth chart; buying and selling are done through the entry form.'],go:()=>eform('asset')},
+{k:'ahist',g:'save',t:['Lịch sử và biến động giá tài sản','Asset history and price changes'],d:['Ghi lại diễn biến của từng tài sản: ngày, nội dung, hình ảnh và đơn giá mới. App tính giá mua (đầu kì), biến động giá, lãi hoặc lỗ và vẽ biểu đồ đơn giá.','Log what happens to each asset: date, notes, images and a new unit price. The app shows purchase price, price change, gain or loss and a price chart.'],rel:['Đơn giá mới cập nhật Giá trị tài sản trong Tổng giá trị và đồ thị Tổng tài sản; mua, bán, tặng, mất tự ghi vào lịch sử.','A new unit price updates the asset value in Total value and the Net worth chart; buying, selling, giving away and losing are logged automatically.'],go:()=>{if(!db.assets.length)return eform('asset');ah=db.assets[0].id;if(location.hash==='#port')render();else location.hash='port'}},
 {k:'trade',g:'save',noed:1,t:['Mua / bán tài sản','Buy / sell assets'],d:['Mua tài sản (tạo mới, giảm tiền) hoặc bán, tặng, mất (giảm tài sản, có thể tăng tiền).','Buy an asset (creates it, reduces money) or sell, give away or lose it (reduces the asset, may add money).'],rel:['Đổi qua lại giữa tiền và tài sản nên không tính là thu chi; Tổng giá trị gần như không đổi.','Swaps money and assets, so it is not income or expense; Total value barely changes.'],go:()=>uf({src:'cash',act:'buy'})},
 {k:'debt',g:'debt',t:['Vay nợ / cho vay','Loans'],d:['Khai báo khoản vay nợ hoặc cho vay: số tiền, ngày vay, ngày trả, lãi suất.','Declare money you borrowed or lent: amount, dates and interest rate.'],rel:['Vay nợ bị trừ khỏi Tổng giá trị, cho vay được cộng vào; có tính lãi dự kiến đến hạn.','Borrowed money is subtracted from Total value, lent money is added; expected interest is estimated.'],go:()=>eform('debt')},
 {k:'repay',g:'debt',noed:1,t:['Trả nợ / thu nợ','Repay / collect'],d:['Trả nợ hoặc thu nợ, vay thêm, cho vay thêm.','Repay or collect a loan, borrow more or lend more.'],rel:['Một dòng đổi tiền, một dòng đổi số nợ; không phải thu chi.','One line changes money, another changes the debt; it is not income or expense.'],go:()=>db.debts.length?uf({src:'debt',ent:db.debts[0].id,act:db.debts[0].kind==='lend'?'collect':'repay'}):eform('debt')},
@@ -964,12 +974,12 @@ function vCheck(){let tot=0,mx=0;const R=FEATS.map(f=>{const r=featPts(f);tot+=r
 function txEdit(id){const x=db.tx.find(y=>y.id===id);if(!x)return;
  const L0=x.gid?db.tx.filter(y=>y.gid===x.gid):[x],single=L0.length===1&&!x.mv&&x.nk[0]==='a',amtOk=!single&&L0.every(y=>y.amt===x.amt&&y.nk[0]!=='s'),note=tf(t('note'),'x_note',x.note);let b;
  if(single){const accs=accList();if(!accs.some(a=>a[0]===x.nk))accs.push([x.nk,nname(x.nk)]);
-  b=`<div class='f2'>${sel(t('dir'),'x_dir',[['out',t('t_out')],['in',t('t_in')]],x.type)}${mf(t('amount'),'x_amt',x.amt)}</div><div class='f2'>${dtf(t('date'),'x_date',x.date)}${sel(t('acct'),'x_acc',accs,x.nk)}</div><div class='f2'>${catSel(t('cat'),'x_cid',x.cid)}${fld(t('who'),'x_who',x.who||'',`maxlength='60'`)}</div>`+(db.projects.length?sel(t('nav_proj'),'x_pid',[['','-'],...db.projects.map(p=>[p.id,p.name])],x.pid||''):'')+(x.iid?nf(t('qty'),'x_q',x.q,4):'')+note}
+  b=`<div class='f2'>${sel(t('dir'),'x_dir',[['out',t('t_out')],['in',t('t_in')]],x.type)}${mf(t('amount'),'x_amt',x.amt)}</div><div class='f2'>${dtf(t('date'),'x_date',x.date)}${sel(t('acct'),'x_acc',accs,x.nk)}</div><div class='f2'>${catSel(t('cat'),'x_cid',x.cid)}${payeeSel(t('who'),'x_wid',x.wid)}</div>`+(db.projects.length?sel(t('nav_proj'),'x_pid',[['','-'],...db.projects.map(p=>[p.id,p.name])],x.pid||''):'')+(x.iid?nf(t('qty'),'x_q',x.q,4):'')+note}
  else b=(amtOk?mf(t('amount'),'x_amt',x.amt):`<p class='mu'>${t('tx_lock')}</p>`)+dtf(t('date'),'x_date',x.date)+note;
  openSheet(t('edit')+': '+txTitle(x),b,[{l:t('cancel')},{l:t('save'),c:'p',f:()=>txEditSave(id,single,amtOk)}])}
 function txEditSave(id,single,amtOk){const x=db.tx.find(y=>y.id===id);if(!x)return;const L0=x.gid?db.tx.filter(y=>y.gid===x.gid):[x],date=$('#x_date').value||x.date,note=$('#x_note').value.trim();
  if(single){const a=toBase(parseNum($('#x_amt').value));if(!(a>0))return toast(t('bad_num'));
-  adj(x.nk,-eff(x));x.type=$('#x_dir').value;x.amt=a;x.nk=$('#x_acc').value;x.cid=$('#x_cid').value;x.who=$('#x_who').value.trim();
+  adj(x.nk,-eff(x));x.type=$('#x_dir').value;x.amt=a;x.nk=$('#x_acc').value;x.cid=$('#x_cid').value;x.wid=$('#x_wid').value;x.who=pNm(x.wid);
   if($('#x_pid')){const np=$('#x_pid').value;if(np!==(x.pid||'')&&x.iid){delete x.iid;delete x.q}x.pid=np}
   if(x.iid&&$('#x_q'))x.q=parseNum($('#x_q').value);adj(x.nk,eff(x))}
  else if(amtOk){const a=toBase(parseNum($('#x_amt').value));if(!(a>0))return toast(t('bad_num'));L0.forEach(y=>{adj(y.nk,-eff(y));y.amt=a;adj(y.nk,eff(y))})}
@@ -1022,7 +1032,7 @@ function vStat1(){const[f,e]=range(),S=statsR(f,e),K=sp.k;
  h+=`<div class='card'><h3>${t('after')}</h3><small>${t('after_hint')}</small>${ln(t('avail'),av,'','',dq(drAvail))}${ln(t('c_res'),rs,'+ ','',dq(entList2(t('c_res'),'res')))}${ln(t('c_sav'),Calc.savings(),'+ ','',dq(entList2(t('c_sav'),'sav')))}${ln(t('lend'),Calc.lend(),'+ ','pos',dq(entList2(t('lend'),'debt',x=>x.kind==='lend')))}${ln(t('borrow'),Calc.borrow(),'\u2212 ','neg',dq(entList2(t('borrow'),'debt',x=>x.kind!=='lend')))}${ln(t('plan_exp'),pl,'\u2212 ','neg',dq(drPlanOut))}${ln(t('after'),av+rs+Calc.savings()+Calc.lend()-Calc.borrow()-pl,'= ','')}</div>`;
  h+=`<div class='card'><div class='sg'>${['out','in'].map(k=>`<button class='btn s${K===k?' on':''}' data-act='skind' data-v='${k}'>${t(k==='out'?'t_out':'t_in')}</button>`).join('')}</div></div>`;
  const gk=(fn)=>n=>dq(txList(n,()=>legs().filter(x=>x.type===K&&x.date>=f&&x.date<=e&&(fn(x)||'\u2014')===n))),pj=x=>(db.projects.find(p=>p.id===x.pid)||{}).name;
- return h+grpHtml2(t('by_cat'),groupBy(f,e,K,catOf),gk(catOf))+grpHtml2(t('by_who'),groupBy(f,e,K,x=>x.who),gk(x=>x.who))+grpHtml2(t('by_proj'),groupBy(f,e,K,pj),gk(pj))}
+ return h+grpHtml2(t('top_who'),groupBy(f,e,'out',x=>x.who).filter(r=>r[0]!=='—').slice(0,5),n=>dq(txList(n,()=>legs().filter(x=>x.type==='out'&&x.date>=f&&x.date<=e&&x.who===n))))+grpHtml2(t('by_cat'),groupBy(f,e,K,catOf),gk(catOf))+grpHtml2(t('by_who'),groupBy(f,e,K,x=>x.who),gk(x=>x.who))+grpHtml2(t('by_proj'),groupBy(f,e,K,pj),gk(pj))}
 
 /* ---------- Đồng bộ Google Drive ---------- */
 const GCLIENT='';/* Điền Google OAuth Client ID tại đây, hoặc nhập trong Cài đặt */
@@ -1070,7 +1080,7 @@ function mergeArr(b,l,r,lNew){const m=a=>new Map((a||[]).map(x=>[x.id,x])),bm=m(
   else v=mergeObj(bi,li,ri,lNew);
   if(v)out.push(v)});return out}
 function mergeDb(B,L,R,lNew){const o={};
- ['accounts','assets','reserves','debts','savings','cats','units','tx','plans','projects'].forEach(c=>{o[c]=mergeArr(B[c]||[],L[c]||[],R[c]||[],lNew)});
+ ['accounts','assets','reserves','debts','savings','cats','units','payees','tx','plans','projects'].forEach(c=>{o[c]=mergeArr(B[c]||[],L[c]||[],R[c]||[],lNew)});
  const lg=new Map();[...(L.log||[]),...(R.log||[])].forEach(e=>lg.set(e.id,e));o.log=[...lg.values()].sort((a,b)=>a.ts-b.ts).filter(e=>e.ts>=Date.now()-30*864e5);
  const sl=L.stars||{},sr=R.stars||{};o.stars={total:Math.max(sl.total||0,sr.total||0),last:[sl.last||'',sr.last||''].sort().pop(),today:[sl.today||'',sr.today||''].sort().pop()};
  const u={};new Set([...Object.keys(L.usage||{}),...Object.keys(R.usage||{})]).forEach(k=>{const a=(L.usage||{})[k]||{},b=(R.usage||{})[k]||{};u[k]={a:Math.max(a.a||0,b.a||0),e:Math.max(a.e||0,b.e||0),d:Math.max(a.d||0,b.d||0),u:Math.max(a.u||0,b.u||0)}});o.usage=u;
@@ -1123,11 +1133,11 @@ function syncCard(){const c=syncCfg();if(c.cid&&!SYNC.gis&&!(window.google&&goog
 /* ---------- Lọc / tìm kiếm danh sách thu chi ---------- */
 IC.filter='<path d="M3 4h18l-7 9v6l-4 2v-8z"/>';
 IC.filterx='<path d="M3 4h18l-7 9v6l-4 2v-8z"/><path d="M16 17l5 5M21 17l-5 5"/>';
-const TF={q:'',from:'',to:'',type:'',kind:'',cid:'',acc:'',pj:'',min:'',max:''};
+const TF={q:'',from:'',to:'',type:'',kind:'',cid:'',wid:'',acc:'',pj:'',min:'',max:''};
 const tfActive=()=>Object.keys(TF).some(k=>TF[k]);
 const tfReset=()=>Object.keys(TF).forEach(k=>{TF[k]=''});
 function tfMatch(x){if(TF.from&&x.date<TF.from)return false;if(TF.to&&x.date>TF.to)return false;if(TF.type&&x.type!==TF.type)return false;
- if(TF.kind==='io'&&x.mv)return false;if(TF.kind==='mv'&&!x.mv)return false;if(TF.cid&&x.cid!==TF.cid)return false;if(TF.acc&&x.nk!==TF.acc)return false;if(TF.pj&&x.pid!==TF.pj)return false;
+ if(TF.kind==='io'&&x.mv)return false;if(TF.kind==='mv'&&!x.mv)return false;if(TF.cid&&x.cid!==TF.cid)return false;if(TF.wid&&x.wid!==TF.wid)return false;if(TF.acc&&x.nk!==TF.acc)return false;if(TF.pj&&x.pid!==TF.pj)return false;
  if(TF.min&&x.amt<toBase(parseNum(TF.min)))return false;if(TF.max&&x.amt>toBase(parseNum(TF.max)))return false;
  if(TF.q){const pjn=x.pid?(db.projects.find(p=>p.id===x.pid)||{}).name:'',hay=na([txT(x),catOf(x),x.who,x.note,x.tag,nname(x.nk),pjn,String(x.amt),numIn(toDisp(x.amt),cdec())].filter(Boolean).join(' '));
   return na(TF.q).split(/\s+/).filter(Boolean).every(w=>hay.includes(w))}
@@ -1135,17 +1145,63 @@ function tfMatch(x){if(TF.from&&x.date<TF.from)return false;if(TF.to&&x.date>TF.
 const tfBtns=()=>`<span style='display:flex;gap:4px;align-items:center'>${tfActive()?ib('x',t('f_clear'),`data-act='tfc'`):''}${ib('filter',t('f_t'),`data-act='tfo'`,tfActive()?'p':'')}</span>`;
 function tfBar(l){const I=sm(l.filter(x=>x.type==='in').map(x=>x.amt)),O=sm(l.filter(x=>x.type!=='in').map(x=>x.amt)),tg=[];
  if(TF.q)tg.push('\u201c'+esc(TF.q)+'\u201d');if(TF.from||TF.to)tg.push(`${TF.from?fd(TF.from):'\u2026'} \u2192 ${TF.to?fd(TF.to):'\u2026'}`);if(TF.type)tg.push(t(TF.type==='in'?'t_in':'t_out'));if(TF.kind)tg.push(t(TF.kind==='mv'?'f_mv':'f_io'));
- if(TF.cid){const c=db.cats.find(x=>x.id===TF.cid);if(c)tg.push(esc(c.name))}if(TF.acc)tg.push(esc(nname(TF.acc)));if(TF.pj)tg.push(pn(TF.pj));if(TF.min||TF.max)tg.push(`${TF.min||'0'} \u2013 ${TF.max||'\u221e'}`);
+ if(TF.cid){const c=db.cats.find(x=>x.id===TF.cid);if(c)tg.push(esc(c.name))}if(TF.wid)tg.push(esc(pNm(TF.wid)));if(TF.acc)tg.push(esc(nname(TF.acc)));if(TF.pj)tg.push(pn(TF.pj));if(TF.min||TF.max)tg.push(`${TF.min||'0'} \u2013 ${TF.max||'\u221e'}`);
  return `<div class='tip' style='margin:2px 0 6px'><div class='sg' style='gap:4px'>${tg.map(x=>`<span class='tag'>${x}</span>`).join('')}</div><div class='mu' style='margin-top:4px'>${t('f_res',{n:l.length})} \u00b7 <b class='pos'>+${money(I)}</b> \u00b7 <b class='neg'>${mz(O)}</b></div></div>`+(l.length>300?`<p class='mu'>${t('f_cap')}</p>`:'')}
 function tfSheet(){const all=[['',t('all')]];
  openSheet(t('f_t'),fld(t('f_text'),'f_q',TF.q,`placeholder='${esc(t('f_text_ph'))}' autocomplete='off'`)
  +`<div class='f2'>${dtf(t('from'),'f_from',TF.from)}${dtf(t('to'),'f_to',TF.to)}</div>`
  +`<div class='f2'>${sel(t('dir'),'f_type',[...all,['in',t('t_in')],['out',t('t_out')]],TF.type)}${sel(t('f_kind'),'f_kind',[...all,['io',t('f_io')],['mv',t('f_mv')]],TF.kind)}</div>`
- +sel(t('cat'),'f_cid',[...all,...db.cats.map(c=>[c.id,c.name])],TF.cid)
+ +sel(t('cat'),'f_cid',[...all,...db.cats.map(c=>[c.id,c.name])],TF.cid)+sel(t('who'),'f_wid',[...all,...db.payees.map(c=>[c.id,c.name])],TF.wid)
  +`<div class='f2'>${fld(t('f_min'),'f_min',TF.min,mi(cdec()))}${fld(t('f_max'),'f_max',TF.max,mi(cdec()))}</div>`
  +sel(t('acct'),'f_acc',[...all,...accList()],TF.acc)+(db.projects.length?sel(t('nav_proj'),'f_pj',[...all,...db.projects.map(p=>[p.id,p.name])],TF.pj):''),
- [{l:t('cancel')},{l:t('f_clear'),f:()=>{tfReset();closeSheet();render()}},{l:t('f_apply'),c:'p',f:()=>{TF.q=$('#f_q').value.trim();TF.from=$('#f_from').value;TF.to=$('#f_to').value;TF.type=$('#f_type').value;TF.kind=$('#f_kind').value;TF.cid=$('#f_cid').value;TF.min=$('#f_min').value;TF.max=$('#f_max').value;TF.acc=$('#f_acc').value;TF.pj=$('#f_pj')?$('#f_pj').value:'';closeSheet();render()}}]);
+ [{l:t('cancel')},{l:t('f_clear'),f:()=>{tfReset();closeSheet();render()}},{l:t('f_apply'),c:'p',f:()=>{TF.q=$('#f_q').value.trim();TF.from=$('#f_from').value;TF.to=$('#f_to').value;TF.type=$('#f_type').value;TF.kind=$('#f_kind').value;TF.cid=$('#f_cid').value;TF.wid=$('#f_wid').value;TF.min=$('#f_min').value;TF.max=$('#f_max').value;TF.acc=$('#f_acc').value;TF.pj=$('#f_pj')?$('#f_pj').value:'';closeSheet();render()}}]);
  setTimeout(()=>{const q=$('#f_q');if(q)q.focus()},50)}
+
+/* ---------- Danh mục đối tượng thu chi (chi cho ai / thu từ ai) ---------- */
+const pNm=id=>{const p=id&&db.payees.find(x=>x.id===id);return p?p.name:''};
+const payeeSel=(l,i,v)=>`<div class='fl'>${l}<div class='sr'><select id='${i}'>${[['','\u2014'],...db.payees.map(c=>[c.id,c.name])].map(([k,n])=>`<option value='${esc(k)}'${String(v||'')===String(k)?' selected':''}>${esc(n)}</option>`).join('')}</select>${ib('x',t('unsel'),`data-act='selclr' data-for='${i}'`)}${ib('plus',t('new_who'),`data-act='qwho' data-for='${i}'`)}</div></div>`;
+const whoUsage=id=>({tx:db.tx.filter(x=>x.wid===id),pl:db.plans.filter(x=>x.wid===id)});
+function qwho(sid){if($('#ov .cf'))return;const c=document.createElement('div');c.className='cf';
+ c.innerHTML=`<div class='cfb'><h3>${t('new_who')}</h3><label class='fl'><input id='qw_n' maxlength='60'></label><div class='ar'><button class='btn i' id='qw_x' title='${esc(t('cancel'))}'>${ic('x')}</button><button class='btn p i' id='qw_k' title='${esc(t('save'))}'>${ic('check')}</button></div></div>`;
+ $('#ov').appendChild(c);$('#qw_n').focus();$('#qw_x').onclick=()=>c.remove();
+ $('#qw_k').onclick=()=>{const n=$('#qw_n').value.trim();if(!n)return toast(t('need_name'));let k=db.payees.find(x=>x.name.toLowerCase()===n.toLowerCase());if(!k){k={id:uid(),name:n};db.payees.push(k);persist()}
+  const s=$('#'+sid);if(![...s.options].some(o=>o.value===k.id))s.add(new Option(k.name,k.id));s.value=k.id;dirty=true;c.remove()}}
+function whoForm(id){const u=id?db.payees.find(x=>x.id===id):null;
+ openSheet(t('ca_who'),fld(t('name'),'w2_n',u?u.name:'',`maxlength='60'`),[{l:t('cancel')},...(u?[{l:t('del'),c:'d',f:()=>{const us=whoUsage(id);if(us.tx.length||us.pl.length)return whoBlock(u,us);db.payees=db.payees.filter(x=>x.id!==id);persist();closeSheet();render();toast(t('deleted'))}}]:[]),
+ {l:t('save'),c:'p',f:()=>{const n=$('#w2_n').value.trim();if(!n)return toast(t('need_name'));if(db.payees.some(x=>x.id!==id&&x.name.toLowerCase()===n.toLowerCase()))return toast(t('dup_w'));
+  if(u){u.name=n;db.tx.forEach(x=>{if(x.wid===id)x.who=n});db.plans.forEach(x=>{if(x.wid===id)x.who=n})}else db.payees.push({id:uid(),name:n});persist();closeSheet();render();toast(t('saved'))}}])}
+function whoBlock(u,us){const row=x=>`<div class='row'><div class='mid'><small>${fd(x.date)} \u00b7 ${esc(nname(x.nk))}</small></div><span class='amt ${x.type==='in'?'pos':'neg'}'>${x.type==='in'?'+':'\u2212'}${money(x.amt)}</span></div>`;
+ openSheet(t('who_used_t'),`<p class='mu'>${t('who_used_m',{n:esc(u.name)})}</p><div class='mu' style='font-weight:600'>${t('lg_tx')} (${us.tx.length})</div>${us.tx.slice(0,10).map(row).join('')}${us.pl.length?`<div class='mu' style='font-weight:600;margin-top:6px'>${t('lg_plans')} (${us.pl.length})</div>`+us.pl.slice(0,10).map(row).join(''):''}`,[{l:t('close')}])}
+function whoCard(){return `<div class='card'><div class='grp'><div class='hd'><div><span class='nm'>${t('ca_who')}</span><small>${t('n_items',{n:db.payees.length})}</small></div>${ib('plus',t('add'),`data-act='nwho'`,'p')}</div>`+(db.payees.length?db.payees.map(u=>{const us=whoUsage(u.id);return `<div class='row' data-act='ewho' data-id='${u.id}'><div class='mid'><span class='nm'>${esc(u.name)}</span><small>${t('used_n',{n:us.tx.length+us.pl.length})}</small></div>${ic('edit')}</div>`}).join(''):`<p class='mu'>${t('none')}</p>`)+`</div></div>`}
+
+/* ---------- Tài sản: lịch sử, giá đầu kì, biến động giá ---------- */
+let ah=null,AH={imgs:[]};
+IC.clock='<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>';
+function aChg(a){const buy=+a.buy||0,pr=+a.price||0,q=+a.qty||0;return{buy,pl:(pr-buy)*q,pct:buy>0?(pr/buy-1)*100:0,cls:pr>buy?'pos':pr<buy?'neg':''}}
+const aChgTxt=x=>{const c=aChg(x);return c.buy>0?` \u00b7 <span class='${c.cls}'>${c.pct>=0?'+':'\u2212'}${Math.abs(c.pct).toFixed(1)}%</span>`:''};
+function ahAdd(a,e){(a.hist=a.hist||[]).push(Object.assign({id:uid(),imgs:[]},e))}
+function ahPrice(a){const ps=(a.hist||[]).filter(h=>h.price>0).sort((x,y)=>x.date.localeCompare(y.date));if(ps.length)a.price=ps[ps.length-1].price;else if(a.buy>0)a.price=a.buy}
+function aSeries(a){const pts=[];if(a.buy>0)pts.push([a.bdate||((a.hist||[]).find(h=>h.price)||{}).date||td(),+a.buy]);(a.hist||[]).forEach(h=>{if(h.price>0)pts.push([h.date,+h.price])});
+ pts.sort((x,y)=>x[0].localeCompare(y[0]));const out=[];pts.forEach(p=>{const l=out[out.length-1];if(!l||l[0]!==p[0]||l[1]!==p[1])out.push(p)});
+ if(out.length&&a.price>0&&out[out.length-1][1]!==+a.price)out.push([td(),+a.price]);return out}
+function readImgs(files){return Promise.all([...files].slice(0,6).map(f=>new Promise(res=>{const r=new FileReader();r.onload=()=>{const im=new Image();im.onload=()=>{const M=900,k=Math.min(1,M/Math.max(im.width,im.height)),c=document.createElement('canvas');c.width=Math.max(1,Math.round(im.width*k));c.height=Math.max(1,Math.round(im.height*k));c.getContext('2d').drawImage(im,0,0,c.width,c.height);res(c.toDataURL('image/jpeg',.65))};im.onerror=()=>res(null);im.src=r.result};r.onerror=()=>res(null);r.readAsDataURL(f)}))).then(a=>a.filter(Boolean))}
+function ahPrev(){const e=$('#h_prev');if(e)e.innerHTML=AH.imgs.map((s,i)=>`<span style='position:relative'><img src='${s}' alt=''><button class='btn s i' data-act='ahrm' data-i='${i}' style='position:absolute;top:-6px;right:-6px;width:20px;height:20px'>${ic('x')}</button></span>`).join('')}
+function ahForm(aid,hid){const a=db.assets.find(x=>x.id===aid);if(!a)return;const h=hid?(a.hist||[]).find(x=>x.id===hid):null;AH={imgs:[...((h&&h.imgs)||[])]};
+ openSheet(t('a_hist')+': '+esc(a.name),dtf(t('date'),'h_d',h?h.date:td())+tf(t('a_h_text'),'h_t',h?h.text:'')+mf(t('a_h_price_l'),'h_p',h&&h.price?h.price:'')+`<label class='fl'>${t('a_h_img')}<input type='file' id='h_f' accept='image/*' multiple></label><div class='ahi' id='h_prev'></div>`,
+ [{l:t('cancel')},...(h?[{l:t('del'),c:'d',f:()=>{a.hist=a.hist.filter(x=>x.id!==hid);ahPrice(a);bump('ahist','d');persist();closeSheet();render();toast(t('deleted'))}}]:[]),
+ {l:t('save'),c:'p',f:()=>{const d=$('#h_d').value||td(),tx=$('#h_t').value.trim(),pr=toBase(parseNum($('#h_p').value));if(!tx&&!(pr>0)&&!AH.imgs.length)return toast(t('a_h_empty'));
+  const e={date:d,text:tx,imgs:AH.imgs.slice()};if(pr>0)e.price=pr;
+  if(h){Object.assign(h,e);if(!(pr>0))delete h.price;bump('ahist','e')}else{ahAdd(a,e);bump('ahist','a')}
+  ahPrice(a);persist();closeSheet();render();toast(t('saved'))}}]);
+ ahPrev();$('#h_f').onchange=async e=>{const l=await readImgs(e.target.files);AH.imgs=[...AH.imgs,...l].slice(0,6);e.target.value='';ahPrev();dirty=true}}
+function ahImg(aid,hid,i){const a=db.assets.find(x=>x.id===aid),h=a&&(a.hist||[]).find(x=>x.id===hid);if(!h||!h.imgs[i])return;openSheet(fd(h.date)+' \u00b7 '+esc(a.name),`<img src='${h.imgs[i]}' alt='' style='max-width:100%;border-radius:6px;display:block;margin:0 auto'>`+(h.text?`<p class='mu' style='white-space:pre-wrap'>${esc(h.text)}</p>`:''),[{l:t('close')}])}
+function vAsset(a){const c=aChg(a),val=(+a.qty||0)*(+a.price||0),ser=aSeries(a),hs=[...(a.hist||[])].sort((x,y)=>y.date.localeCompare(x.date));
+ return `<div class='card'><div class='hd'>${ib('back',t('back'),`data-act='ahb'`)}<div class='acts' style='margin:0'>${ib('edit',t('edit'),`data-act='edit' data-k='asset' data-id='${a.id}'`)}${ib('plus',t('a_h_add'),`data-act='ahn' data-id='${a.id}'`,'p')}</div></div><h3>${esc(a.name)}</h3>
+ <div class='chips'>${chip(t('qty'),numIn(a.qty,4))}${chip(t('a_buy_p'),money(a.buy||0))}${chip(t('a_cur'),money(a.price))}${chip(t('a_chg'),(c.pct>=0?'+':'\u2212')+Math.abs(c.pct).toFixed(1)+'%',c.cls)}</div>
+ <div class='chips'>${chip(t('a_val'),money(val))}${chip(t('a_pl'),(c.pl>0?'+':c.pl<0?'\u2212':'')+money(Math.abs(c.pl)),c.cls)}</div></div>
+ <div class='card'><h3>${t('a_chart')}</h3>${ser.length>1?lineSvg(ser.map(p=>({l:fd(p[0]).slice(0,5),v:p[1]})),'#f0a500'):`<p class='mu'>${t('a_nochart')}</p>`}</div>
+ <div class='card'><h3>${t('a_hist')}</h3>`+(hs.length?hs.map(h=>`<div class='row' data-act='ahe' data-id='${a.id}' data-hid='${h.id}' style='align-items:flex-start'><div class='mid'><span class='nm'>${fd(h.date)}${h.price?` <span class='tag'>${money(h.price)}</span>`:''}</span><small style='white-space:pre-wrap'>${esc(h.text||'')}</small>${(h.imgs||[]).length?`<div class='ahi'>${h.imgs.map((s,i)=>`<img src='${s}' alt='' data-act='ahimg' data-id='${a.id}' data-hid='${h.id}' data-i='${i}'>`).join('')}</div>`:''}</div>${ic('edit')}</div>`).join(''):`<p class='mu'>${t('none')}</p>`)+`</div>`}
+function vPort(){const a=ah&&db.assets.find(x=>x.id===ah);return a?vAsset(a):vPort0()}
 
 /* ---------- Các màn hình ---------- */
 const mon=()=>vm||td().slice(0,7);
@@ -1172,7 +1228,7 @@ function vHome(){const M=stats(),O=overdue(),mo=td().slice(0,7),e=iso(new Date(+
 function secCard(k){const r=rowsOf(k),tt=k==='asset'?Calc.assets():k==='debt'?Calc.lend()-Calc.borrow():sm(r.map(x=>+x.bal||0)),
  sb=k==='debt'?`${t('borrow')} ${mz(Calc.borrow())} · ${t('lend')} ${money(Calc.lend())}`:k==='cash'?'':t('n_items',{n:r.length});
  return `<div class='card'><div class='row' style='border:0;padding:0'><div class='mid'><h3>${t('c_'+k)}</h3><small>${sb}</small></div><b class='amt ${k==='debt'?(tt<0?'neg':''):''}'>${k==='debt'&&tt<0?mz(-tt):money(tt)}</b>${k==='cash'?ib('edit',t('update'),`data-act='edit' data-k='cash' data-id='cash'`):ib('list',t('detail'),`data-act='det' data-k='${k}'`)+ib('plus',t('add'),`data-act='add' data-k='${k}'`,'p')}</div></div>`}
-function vPort(){return `<div class='card'><div class='hero'><div><div class='mu'>${t('avail')} · ${t('avail_h')}</div><div class='big'>${money(Calc.avail())}</div></div><div class='rt'><small>${t('grand')}</small><b>${money(Calc.grand())}</b><small>${t('grand_h')}</small></div></div>
+function vPort0(){return `<div class='card'><div class='hero'><div><div class='mu'>${t('avail')} · ${t('avail_h')}</div><div class='big'>${money(Calc.avail())}</div></div><div class='rt'><small>${t('grand')}</small><b>${money(Calc.grand())}</b><small>${t('grand_h')}</small></div></div>
  <div class='chips'>${chip(t('c_cash'),money(Calc.cash()))}${chip(t('c_bank'),money(Calc.bank()))}${chip(t('c_sav'),money(Calc.savings()))}${chip(t('c_asset'),money(Calc.assets()))}${chip(t('c_res'),money(Calc.reserve()))}</div></div>`+['cash','bank','sav','asset','res','debt'].map(secCard).join('')}
 function vProj(){const p=pSel&&db.projects.find(x=>x.id===pSel);if(p)return vPD(p);
  return `<div class='card'><div class='hd'><h3>${t('nav_proj')}</h3>${ib('plus',t('add'),`data-act='npj'`,'p')}</div>`+(db.projects.length?db.projects.map(p=>{const s=pStat(p),pc=s.po>0?Math.min(100,Math.round(s.so*100/s.po)):0;
@@ -1224,7 +1280,7 @@ function doImport(){openSheet(t('import'),`<p class='mu'>${t('imp_hint')}</p><in
 function doReset(){openSheet(t('reset'),`<p>${t('reset_q')}</p>`,[{l:t('cancel')},{l:t('del'),c:'d',f:()=>{const s=db.settings;db=blank();db.settings=s;snapInit();logE('del',t('reset_ok'));persist();closeSheet();render();toast(t('reset_ok'))}}])}
 
 /* ---------- Sự kiện ---------- */
-const ACT={go:(b,v)=>{$('#cfgm').hidden=true;location.hash=v},flip:()=>setLang(L()==='vi'?'en':'vi'),lang:(b,v)=>setLang(v),
+const ACT={go:(b,v)=>{$('#cfgm').hidden=true;if(v==='port')ah=null;if(v==='proj')pSel=null;if(location.hash==='#'+v)render();else location.hash=v},flip:()=>setLang(L()==='vi'?'en':'vi'),lang:(b,v)=>setLang(v),
  edit:b=>eform(b.dataset.k,b.dataset.id),add:b=>eform(b.dataset.k),det:b=>detail(b.dataset.k),dkf:(b,v)=>{dk=v;detail('debt')},
  ufp:b=>uf({src:b.dataset.src,ent:b.dataset.ent,act:b.dataset.ac}),uf:()=>route==='proj'?(pSel&&db.projects.some(p=>p.id===pSel)?phForm():pjForm()):uf(),ufj:b=>uf({src:'proj',ent:b.dataset.pj,ph:b.dataset.ph,it:b.dataset.it}),
  adjf:adjForm,tx:b=>txDetail(b.dataset.id),sub:(b,v)=>{sub=v;render()},mprev:()=>{vm=shiftM(mon(),-1);render()},mnext:()=>{vm=shiftM(mon(),1);render()},
@@ -1236,7 +1292,7 @@ const ACT={go:(b,v)=>{$('#cfgm').hidden=true;location.hash=v},flip:()=>setLang(L
  exp:doExport,imp:doImport,rst:doReset,pmode:(b,v)=>{const p=db.projects.find(x=>x.id===pSel);if(p){p.pmode=v;persist();render()}},stars:()=>starSheet(),gsx:()=>{db.settings.gs=1;persist();render()},fck:(b,v)=>{fc.k=v;render()},fcg:(b,v)=>{fc.g=v;render()},
  gprev:()=>{if(gi>0){gi--;render();scrollTo(0,0)}},gnext:()=>{if(gi<GD.length-1){gi++;render();scrollTo(0,0)}},glv:(b,v)=>{const k=GD.findIndex(x=>x.lv===+v);if(k>=0){gi=k;render()}},gtoc:()=>gToc(),gjump:(b,v)=>{gi=+v;closeSheet();render();scrollTo(0,0)},
  gseed:()=>{seedTo(GD[gi].seed);render();toast(t('g_seeded'))},greset:()=>{const st=db.settings;db=blank();db.settings=Object.assign({},st);render();toast(t('g_reset_ok'))},gtry:(b,v)=>{GD[gi].try[+v][1]()},
- tfo:()=>tfSheet(),tfc:()=>{tfReset();render()},drill:(b,v)=>{const fn=DRQ[v];if(fn)openDrill(fn,b.closest('.drl')?ctx:null)},syc:()=>{const v=($('#sy_cid')||{}).value;if(!v||!v.trim())return toast(t('sy_e_cid'));syncCfg().cid=v.trim();syncSave();render()},syi:()=>syLogin(),syn:()=>syncNow(true),syo:()=>syLogout(),
+ qwho:b=>qwho(b.dataset.for),selclr:b=>{const e=$('#'+b.dataset.for);if(e){e.value='';dirty=true}},nwho:()=>whoForm(),ewho:b=>whoForm(b.dataset.id),ahist:b=>{closeSheet();ah=b.dataset.id;if(route==='port'){render();scrollTo(0,0)}else location.hash='port'},ahb:()=>{ah=null;render()},ahn:b=>ahForm(b.dataset.id),ahe:b=>ahForm(b.dataset.id,b.dataset.hid),ahimg:b=>ahImg(b.dataset.id,b.dataset.hid,+b.dataset.i),ahrm:b=>{AH.imgs.splice(+b.dataset.i,1);ahPrev();dirty=true},tfo:()=>tfSheet(),tfc:()=>{tfReset();render()},drill:(b,v)=>{const fn=DRQ[v];if(fn)openDrill(fn,b.closest('.drl')?ctx:null)},syc:()=>{const v=($('#sy_cid')||{}).value;if(!v||!v.trim())return toast(t('sy_e_cid'));syncCfg().cid=v.trim();syncSave();render()},syi:()=>syLogin(),syn:()=>syncNow(true),syo:()=>syLogout(),
  syx:()=>{const c=syncCfg();c.cid='';SYNC.tc=null;syncSave();render()},
  ckt:(b,v)=>{ckOpen=ckOpen===v?'':v;render()},ckgo:(b,v)=>{const f=FEATS.find(x=>x.k===v);if(f)f.go()},
  nunit:()=>unitForm(),eunit:b=>unitForm(b.dataset.id),qunit:b=>qunit(b.dataset.for),ufmic:()=>ufListen(),ufgo:()=>ufAnalyze(),inst:()=>{const p=window._ip;if(p){p.prompt();window._ip=null;render()}},frm:(b,v)=>{db.settings.frame=v;persist();render()},fsz:(b,v)=>{db.settings.fs=+v;persist();render()},cfg:()=>{const m=$('#cfgm');m.hidden=!m.hidden},ncat:()=>catForm(),ecat:b=>catForm(b.dataset.id),qcat:b=>qcat(b.dataset.for)};
