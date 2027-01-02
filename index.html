@@ -216,6 +216,9 @@ svg text,svg circle,svg polyline,svg polygon,svg rect:not([data-act]),svg line{p
 .tabs .btn{display:inline-flex;border:1px solid var(--ln);background:#fff;padding:0;height:26px;width:26px;border-radius:15px;color:var(--tx);margin:0}.tabs .btn.p{background:var(--bl);border-color:var(--bl);color:#fff}
 html[data-fr=glass] .tabs .btn{background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.2);color:#fff}html[data-fr=glass] .tabs .btn.p{background:#2f6df0;border-color:#2f6df0}
 .ahi{display:flex;gap:6px;flex-wrap:wrap;margin-top:4px}.ahi img{width:64px;height:64px;object-fit:cover;border-radius:6px;border:1px solid var(--ln);cursor:zoom-in}
+#fab.fab-ah{background:linear-gradient(135deg,#c084fc,#9333ea);color:#fff;box-shadow:0 8px 22px rgba(147,51,234,.5)}
+.ahi.big img{width:96px;height:96px}
+.duec{border:1px solid rgba(214,59,59,.5)}
 .ckb{width:22px;height:22px;border-radius:50%;border:2px solid var(--ln);display:flex;align-items:center;justify-content:center;flex:none;color:#fff}.ckb.ok{background:var(--gr);border-color:var(--gr)}.ckb .ic{width:14px;height:14px;stroke-width:3}
 .ckd{background:var(--ch);border-radius:10px;padding:8px 10px;margin:2px 0 6px;font-size:13px}.ckd p{margin:0 0 4px}
 .cal{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;margin-top:6px}.cal div{text-align:center;border-radius:8px;padding:5px 0;font-size:12px;background:var(--ch)}.cal .ok{background:rgba(26,154,86,.2);color:var(--gr)}.cal .no2{background:rgba(214,59,59,.15);color:var(--rd)}
@@ -284,8 +287,10 @@ v_err:['Không dùng được micro ({e}). Hãy gõ câu lệnh.','Microphone un
 v_ph:['Nói hoặc gõ: chi 50 nghìn ăn trưa','Speak or type: spent 20 on lunch'],cat_g_tx:['Mục thu chi','Income & expense categories'],inst_t:['Cài đặt ứng dụng','Install app'],inst_b:['Cài app vào thiết bị','Install on this device'],
 drag_h:['Kéo để đổi thứ tự (hoặc dùng phím ↑ ↓)','Drag to reorder (or use ↑ ↓ keys)'],prog_by:['Tiến độ theo','Progress by'],pm_money:['Tiền','Amount'],pm_qty:['Số lượng','Quantity'],
 cat_g_unit:['Danh mục đơn vị','Units'],new_unit:['Đơn vị mới','New unit'],spent_l:['Đã chi','Spent'],dup_u:['Đơn vị đã tồn tại','Unit already exists'],unit_used_t:['Không thể xóa đơn vị','Can’t delete unit'],unit_used_m:['Đơn vị “{n}” đang được dùng ở:','Unit “{n}” is used in:'],lg_units:['Đơn vị','Unit'],
+overdue:['Quá hạn {n} ngày','{n} days overdue'],due_today:['Đến hạn hôm nay','Due today'],due_top:['Cần xử lý: dự thu chi đến hạn','Due now: planned income and expenses'],
+a_desc:['Mô tả','Description'],a_img:['Hình ảnh tài sản (tối đa 5)','Asset images (up to 5)'],a_img_t:['Hình ảnh','Images'],a_img_max:['Tối đa 5 ảnh','Up to 5 images'],
 a_hist:['Lịch sử','History'],a_cur:['Đơn giá hiện tại','Current unit price'],a_buy_p:['Giá đầu kì (giá mua)','Opening (purchase) price'],a_buy_d:['Ngày mua','Purchase date'],a_chg:['Biến động giá','Price change'],a_val:['Giá trị hiện tại','Current value'],a_pl:['Lãi / lỗ','Gain / loss'],a_chart:['Biến động đơn giá','Unit price over time'],
-a_nochart:['Chưa đủ dữ liệu: thêm lịch sử có giá để vẽ biểu đồ.','Not enough data: add history entries with a price to draw the chart.'],a_h_add:['Thêm lịch sử','Add history'],a_h_text:['Nội dung','Content'],a_h_price_l:['Đơn giá mới (nếu có)','New unit price (optional)'],a_h_img:['Hình ảnh (tối đa 6)','Images (up to 6)'],a_h_empty:['Hãy nhập nội dung, giá hoặc hình ảnh','Enter content, a price or an image'],
+a_nochart:['Chưa đủ dữ liệu: thêm lịch sử có giá để vẽ biểu đồ.','Not enough data: add history entries with a price to draw the chart.'],a_h_add:['Thêm lịch sử','Add history'],a_h_text:['Nội dung','Content'],a_h_price_l:['Đơn giá mới (nếu có)','New unit price (optional)'],a_h_img:['Hình ảnh (tối đa 5)','Images (up to 5)'],a_h_empty:['Hãy nhập nội dung, giá hoặc hình ảnh','Enter content, a price or an image'],
 a_h_buy:['Mua / khai báo tài sản','Bought / declared'],a_h_price:['Cập nhật đơn giá','Unit price updated'],a_h_sell:['Bán {q}, thu về {v}','Sold {q} for {v}'],a_h_gift:['Cho tặng {q}','Gave away {q}'],a_h_lost:['Mất {q}, thu lại {v}','Lost {q}, recovered {v}'],
 ca_who:['Đối tượng thu chi','Payees and payers'],new_who:['Đối tượng mới','New payee / payer'],who_used_t:['Không thể xóa đối tượng','Can\u2019t delete payee'],who_used_m:['Đối tượng \u201c{n}\u201d đang được dùng ở:','Payee \u201c{n}\u201d is used in:'],dup_w:['Đối tượng đã tồn tại','Payee already exists'],top_who:['Top chi cho ai','Top spending by payee'],unsel:['Bỏ chọn','Clear selection'],lg_payees:['Đối tượng','Payee'],
 f_t:['Lọc / tìm kiếm','Filter / search'],f_text:['Tìm theo nội dung','Search text'],f_text_ph:['ghi chú, hạng mục, người, số tiền...','note, category, person, amount...'],f_kind:['Loại phiếu','Entry kind'],f_io:['Thu chi thường','Regular income/expense'],f_mv:['Chuyển đổi (gửi rút, mua bán...)','Conversions (deposits, trades...)'],
@@ -338,7 +343,7 @@ function norm(p){const b=Object.assign(blank(),p);b.settings=Object.assign({lang
  b.debts.forEach(d=>{if(!d.kind)d.kind='borrow'});
  b.projects.forEach(p=>{if(!p.phases){p.phases=p.items&&p.items.length?[{id:uid(),name:'Giai đoạn 1',start:p.start||'',end:p.end||'',items:p.items}]:[];delete p.items}});
  const umap={};b.units.forEach(u=>umap[u.name]=u.id);b.projects.forEach(p=>(p.phases||[]).forEach(f=>(f.items||[]).forEach(i=>{if(i.unit&&!i.uid){if(!umap[i.unit]){const u={id:uid(),name:i.unit};b.units.push(u);umap[i.unit]=u.id}i.uid=umap[i.unit]}})));
- b.assets.forEach(a=>{if(a.buy==null)a.buy=a.price||0;if(!a.bdate)a.bdate='';if(!Array.isArray(a.hist))a.hist=[]});
+ b.assets.forEach(a=>{if(a.buy==null)a.buy=a.price||0;if(!a.bdate)a.bdate='';if(!Array.isArray(a.hist))a.hist=[];if(!Array.isArray(a.imgs))a.imgs=[]});
  const wmap={};b.payees.forEach(c=>wmap[c.name]=c.id);[b.tx,b.plans].forEach(a=>a.forEach(x=>{if(x.who&&!x.wid){if(!wmap[x.who]){const c={id:uid(),name:x.who};b.payees.push(c);wmap[x.who]=c.id}x.wid=wmap[x.who]}}));
  if(!b.stars||typeof b.stars!=='object')b.stars={total:0,last:'',today:''};
  if(!b.usage||typeof b.usage!=='object')b.usage={};
@@ -422,14 +427,14 @@ addEventListener('popstate',()=>{if(skipPop){skipPop--;return}if(hOpen&&sheetOn(
 /* ---------- Danh mục: thêm/sửa, chi tiết ---------- */
 const debtInfo=x=>{const d=x.start&&x.due?Math.max(0,(new Date(x.due)-new Date(x.start))/864e5):0,i=Math.round((+x.bal||0)*(+x.rate||0)/100*d/365);
  return[x.rate?numIn(x.rate,2)+'%':'',x.start?fd(x.start):'',x.due?'→ '+fd(x.due):'',i?t('interest')+': '+money(i):''].filter(Boolean).join(' · ')};
-function eform(k,id){const s=SEC[k],it=id?db[s.c].find(x=>x.id===id):null;
+function eform(k,id){const s=SEC[k],it=id?db[s.c].find(x=>x.id===id):null;if(k==='asset')AIM={imgs:[...((it&&it.imgs)||[])]};
  let b=k==='cash'?'':fld(t('name'),'e_n',it?it.name:'',`maxlength='60'`);
- if(k==='asset')b+=`<div class='f2'>${nf(t('qty'),'e_q',it?it.qty:'',4)}${mf(t('a_cur'),'e_p',it?it.price:'')}</div><div class='f2'>${mf(t('a_buy_p'),'e_bp',it&&it.buy!=null?it.buy:'')}${dtf(t('a_buy_d'),'e_bd',it?it.bdate:td())}</div>`;
+ if(k==='asset')b+=`<div class='f2'>${nf(t('qty'),'e_q',it?it.qty:'',4)}${mf(t('a_cur'),'e_p',it?it.price:'')}</div><div class='f2'>${mf(t('a_buy_p'),'e_bp',it&&it.buy!=null?it.buy:'')}${dtf(t('a_buy_d'),'e_bd',it?it.bdate:td())}</div>${tf(t('a_desc'),'e_ds',it?it.desc:'')}<label class='fl'>${t('a_img')}<input type='file' id='e_f' accept='image/*' multiple></label><div class='ahi' id='e_prev'>${aiThumbs()}</div>`;
  else{if(k==='debt')b+=sel(t('kind'),'e_k',[['borrow',t('borrow')],['lend',t('lend')]],it?it.kind:'borrow');b+=mf(t(k==='debt'?'amount':'bal_l'),'e_a',it?it.bal:'',true)}
  if(k==='debt'||k==='sav')b+=`<div class='f2'>${dtf(t(k==='sav'?'s_start':'d_start'),'e_s',it?it.start:td())}${dtf(t(k==='sav'?'s_due':'d_due'),'e_e',it?it.due:'')}</div>`+nf(t('rate_y'),'e_r',it&&it.rate!=null?it.rate:'',2);
  openSheet(t(k==='cash'?'c_cash':'c_'+k),b,[{l:t('cancel')},...(it&&k!=='cash'?[{l:t('del'),c:'d',f:()=>{db[s.c]=db[s.c].filter(x=>x.id!==id);persist();closeSheet();render();toast(t('deleted'))}}]:[]),
  {l:t('save'),c:'p',f:()=>{const n=k==='cash'?'cash':$('#e_n').value.trim();if(!n)return toast(t('need_name'));const d={name:n};
-  if(k==='asset'){d.qty=parseNum($('#e_q').value);d.price=toBase(parseNum($('#e_p').value));if(!(d.qty>=0&&d.price>=0))return toast(t('bad_num'));d.buy=toBase(parseNum($('#e_bp').value))||d.price;d.bdate=$('#e_bd').value}
+  if(k==='asset'){d.qty=parseNum($('#e_q').value);d.price=toBase(parseNum($('#e_p').value));if(!(d.qty>=0&&d.price>=0))return toast(t('bad_num'));d.buy=toBase(parseNum($('#e_bp').value))||d.price;d.bdate=$('#e_bd').value;d.desc=$('#e_ds').value.trim();d.imgs=AIM.imgs.slice()}
   else d.bal=toBase(parseNum($('#e_a').value));
   if(k==='debt')d.kind=$('#e_k').value;if(k==='debt'||k==='sav'){d.start=$('#e_s').value;d.due=$('#e_e').value;d.rate=parseNum($('#e_r').value)}
   if(it){if(k==='asset'&&d.price!==it.price)ahAdd(it,{text:t('a_h_price'),price:d.price,date:td()});Object.assign(it,d);logE('edit',t(k==='cash'?'c_cash':'c_'+k)+': '+(k==='cash'?t('c_cash'):d.name)+' → '+money(entVal(k,it)));bump(k,k==='cash'?'a':'e')}else{d.id=uid();if(s.ty)d.type=s.ty;if(k==='asset')d.hist=[{id:uid(),date:d.bdate||td(),text:t('a_h_buy'),price:d.buy,imgs:[]}];db[s.c].push(d)}persist();closeSheet();render();toast(t('saved'))}}])}
@@ -755,7 +760,7 @@ function starSheet(){const keep=db;db=realDb||db;let h;
   const tot=S.total,lv=tot>=100?3:tot>=30?2:tot>=7?1:0;
   h=`<div class='hero'><div><div class='big'>★ ${tot}</div><small>${t('st_lv'+lv)}</small></div><div class='rt'><b>${t('streak_n',{n:streakNow()})}</b><small>${t('st_best')}: ${bestStreak()}</small></div></div><p class='mu'>${t('st_rules')}</p><div class='cal'>${cal.map(([k,ok,td0])=>`<div class='${ok?'ok':td0?'':'no2'}' title='${fd(k)}'>${+k.slice(8)}<br>${ok?'✓':td0?'·':'✕'}</div>`).join('')}</div>`}finally{db=keep}
  openSheet(t('st_t'),h,[{l:t('close')}])}
-function homeTop(){const S=db.stars,dec=declared().has(td());let h='';
+function homeTop(){const S=db.stars,dec=declared().has(td());let h=dueTop();
  if(!db.settings.gs)h+=`<div class='card gbn'><div class='hd' style='margin:0'><div><b>${t('gs_t')}</b><div class='mu'>${t('gs_d')}</div></div><button class='lk' data-act='gsx' aria-label='${esc(t('close'))}'>${ic('x')}</button></div><div class='l2'><button class='btn s p' data-act='go' data-v='guide'>${ic('book')}${t('gs_open')}</button></div></div>`;
  h+=`<div class='card'><div class='hero'><div><div class='mu'>${t('st_today')}</div><b>${dec?t('st_done'):t('st_todo')}</b></div><div class='rt' data-act='stars' style='cursor:pointer'><b>★ ${S.total}</b><small>${t('streak_n',{n:streakNow()})}</small></div></div>${dec?'':`<div class='l2'><button class='btn s p' data-act='uf'>${ic('plus')}${t('log')}</button></div>`}</div>`;return h}
 function vHome2(){return homeTop()+vHome2b()}
@@ -1184,7 +1189,7 @@ function ahPrice(a){const ps=(a.hist||[]).filter(h=>h.price>0).sort((x,y)=>x.dat
 function aSeries(a){const pts=[];if(a.buy>0)pts.push([a.bdate||((a.hist||[]).find(h=>h.price)||{}).date||td(),+a.buy]);(a.hist||[]).forEach(h=>{if(h.price>0)pts.push([h.date,+h.price])});
  pts.sort((x,y)=>x[0].localeCompare(y[0]));const out=[];pts.forEach(p=>{const l=out[out.length-1];if(!l||l[0]!==p[0]||l[1]!==p[1])out.push(p)});
  if(out.length&&a.price>0&&out[out.length-1][1]!==+a.price)out.push([td(),+a.price]);return out}
-function readImgs(files){return Promise.all([...files].slice(0,6).map(f=>new Promise(res=>{const r=new FileReader();r.onload=()=>{const im=new Image();im.onload=()=>{const M=900,k=Math.min(1,M/Math.max(im.width,im.height)),c=document.createElement('canvas');c.width=Math.max(1,Math.round(im.width*k));c.height=Math.max(1,Math.round(im.height*k));c.getContext('2d').drawImage(im,0,0,c.width,c.height);res(c.toDataURL('image/jpeg',.65))};im.onerror=()=>res(null);im.src=r.result};r.onerror=()=>res(null);r.readAsDataURL(f)}))).then(a=>a.filter(Boolean))}
+function readImgs(files){return Promise.all([...files].slice(0,5).map(f=>new Promise(res=>{const r=new FileReader();r.onload=()=>{const im=new Image();im.onload=()=>{const M=900,k=Math.min(1,M/Math.max(im.width,im.height)),c=document.createElement('canvas');c.width=Math.max(1,Math.round(im.width*k));c.height=Math.max(1,Math.round(im.height*k));c.getContext('2d').drawImage(im,0,0,c.width,c.height);res(c.toDataURL('image/jpeg',.65))};im.onerror=()=>res(null);im.src=r.result};r.onerror=()=>res(null);r.readAsDataURL(f)}))).then(a=>a.filter(Boolean))}
 function ahPrev(){const e=$('#h_prev');if(e)e.innerHTML=AH.imgs.map((s,i)=>`<span style='position:relative'><img src='${s}' alt=''><button class='btn s i' data-act='ahrm' data-i='${i}' style='position:absolute;top:-6px;right:-6px;width:20px;height:20px'>${ic('x')}</button></span>`).join('')}
 function ahForm(aid,hid){const a=db.assets.find(x=>x.id===aid);if(!a)return;const h=hid?(a.hist||[]).find(x=>x.id===hid):null;AH={imgs:[...((h&&h.imgs)||[])]};
  openSheet(t('a_hist')+': '+esc(a.name),dtf(t('date'),'h_d',h?h.date:td())+tf(t('a_h_text'),'h_t',h?h.text:'')+mf(t('a_h_price_l'),'h_p',h&&h.price?h.price:'')+`<label class='fl'>${t('a_h_img')}<input type='file' id='h_f' accept='image/*' multiple></label><div class='ahi' id='h_prev'></div>`,
@@ -1193,15 +1198,26 @@ function ahForm(aid,hid){const a=db.assets.find(x=>x.id===aid);if(!a)return;cons
   const e={date:d,text:tx,imgs:AH.imgs.slice()};if(pr>0)e.price=pr;
   if(h){Object.assign(h,e);if(!(pr>0))delete h.price;bump('ahist','e')}else{ahAdd(a,e);bump('ahist','a')}
   ahPrice(a);persist();closeSheet();render();toast(t('saved'))}}]);
- ahPrev();$('#h_f').onchange=async e=>{const l=await readImgs(e.target.files);AH.imgs=[...AH.imgs,...l].slice(0,6);e.target.value='';ahPrev();dirty=true}}
-function ahImg(aid,hid,i){const a=db.assets.find(x=>x.id===aid),h=a&&(a.hist||[]).find(x=>x.id===hid);if(!h||!h.imgs[i])return;openSheet(fd(h.date)+' \u00b7 '+esc(a.name),`<img src='${h.imgs[i]}' alt='' style='max-width:100%;border-radius:6px;display:block;margin:0 auto'>`+(h.text?`<p class='mu' style='white-space:pre-wrap'>${esc(h.text)}</p>`:''),[{l:t('close')}])}
+ ahPrev();$('#h_f').onchange=async e=>{const l=await readImgs(e.target.files);if(AH.imgs.length+l.length>5)toast(t('a_img_max'));AH.imgs=[...AH.imgs,...l].slice(0,5);e.target.value='';ahPrev();dirty=true}}
+function ahImg(aid,hid,i){const a=db.assets.find(x=>x.id===aid),h=hid?(a&&(a.hist||[]).find(x=>x.id===hid)):(a&&{imgs:a.imgs||[],date:td(),text:a.desc||''});if(!h||!h.imgs[i])return;openSheet(fd(h.date)+' \u00b7 '+esc(a.name),`<img src='${h.imgs[i]}' alt='' style='max-width:100%;border-radius:6px;display:block;margin:0 auto'>`+(h.text?`<p class='mu' style='white-space:pre-wrap'>${esc(h.text)}</p>`:''),[{l:t('close')}])}
 function vAsset(a){const c=aChg(a),val=(+a.qty||0)*(+a.price||0),ser=aSeries(a),hs=[...(a.hist||[])].sort((x,y)=>y.date.localeCompare(x.date));
- return `<div class='card'><div class='hd'>${ib('back',t('back'),`data-act='ahb'`)}<div class='acts' style='margin:0'>${ib('edit',t('edit'),`data-act='edit' data-k='asset' data-id='${a.id}'`)}${ib('plus',t('a_h_add'),`data-act='ahn' data-id='${a.id}'`,'p')}</div></div><h3>${esc(a.name)}</h3>
+ return `<div class='card'><div class='hd'>${ib('back',t('back'),`data-act='ahb'`)}<div class='acts' style='margin:0'>${ib('edit',t('edit'),`data-act='edit' data-k='asset' data-id='${a.id}'`)}</div></div><h3>${esc(a.name)}</h3>${a.desc?`<p style='white-space:pre-wrap;margin:4px 0 8px'>${esc(a.desc)}</p>`:''}
  <div class='chips'>${chip(t('qty'),numIn(a.qty,4))}${chip(t('a_buy_p'),money(a.buy||0))}${chip(t('a_cur'),money(a.price))}${chip(t('a_chg'),(c.pct>=0?'+':'\u2212')+Math.abs(c.pct).toFixed(1)+'%',c.cls)}</div>
  <div class='chips'>${chip(t('a_val'),money(val))}${chip(t('a_pl'),(c.pl>0?'+':c.pl<0?'\u2212':'')+money(Math.abs(c.pl)),c.cls)}</div></div>
- <div class='card'><h3>${t('a_chart')}</h3>${ser.length>1?lineSvg(ser.map(p=>({l:fd(p[0]).slice(0,5),v:p[1]})),'#f0a500'):`<p class='mu'>${t('a_nochart')}</p>`}</div>
+ ${a.imgs&&a.imgs.length?`<div class='card'><h3>${t('a_img_t')}</h3><div class='ahi big'>${a.imgs.map((s,i)=>`<img src='${s}' alt='' data-act='ahimg' data-id='${a.id}' data-hid='' data-i='${i}'>`).join('')}</div></div>`:''}<div class='card'><h3>${t('a_chart')}</h3>${ser.length>1?lineSvg(ser.map(p=>({l:fd(p[0]).slice(0,5),v:p[1]})),'#f0a500'):`<p class='mu'>${t('a_nochart')}</p>`}</div>
  <div class='card'><h3>${t('a_hist')}</h3>`+(hs.length?hs.map(h=>`<div class='row' data-act='ahe' data-id='${a.id}' data-hid='${h.id}' style='align-items:flex-start'><div class='mid'><span class='nm'>${fd(h.date)}${h.price?` <span class='tag'>${money(h.price)}</span>`:''}</span><small style='white-space:pre-wrap'>${esc(h.text||'')}</small>${(h.imgs||[]).length?`<div class='ahi'>${h.imgs.map((s,i)=>`<img src='${s}' alt='' data-act='ahimg' data-id='${a.id}' data-hid='${h.id}' data-i='${i}'>`).join('')}</div>`:''}</div>${ic('edit')}</div>`).join(''):`<p class='mu'>${t('none')}</p>`)+`</div>`}
 function vPort(){const a=ah&&db.assets.find(x=>x.id===ah);return a?vAsset(a):vPort0()}
+
+/* ---------- Ảnh tài sản (tối đa 5) ---------- */
+let AIM={imgs:[]};
+const aiThumbs=()=>AIM.imgs.map((s,i)=>`<span style='position:relative'><img src='${s}' alt=''><button class='btn s i' data-act='airm' data-i='${i}' style='position:absolute;top:-6px;right:-6px;width:20px;height:20px'>${ic('x')}</button></span>`).join('');
+function aiAdd(x){readImgs(x.files).then(l=>{if(AIM.imgs.length+l.length>5)toast(t('a_img_max'));AIM.imgs=[...AIM.imgs,...l].slice(0,5);x.value='';const e=$('#e_prev');if(e)e.innerHTML=aiThumbs();dirty=true})}
+
+/* ---------- Dự thu chi đến hạn / quá hạn: hiện đầu màn Tổng quan ---------- */
+function dueTop(){const T=td(),l=actP().filter(p=>p.date<=T).sort((a,b)=>a.date.localeCompare(b.date));if(!l.length)return'';
+ const rows=l.slice(0,5).map(p=>{const dd=Math.round((ld(T)-ld(p.date))/864e5);
+  return `<div class='row' style='align-items:flex-start'>${rIc({type:p.type,nk:'a:x'})}<div class='mid'><span class='nm'>${lbl(p)}</span><small class='neg'>${fd(p.date)} \u00b7 ${dd>0?t('overdue',{n:dd}):t('due_today')}</small><div class='acts'><button class='btn s p' data-act='mk' data-id='${p.id}'>${ic('check')}${t(p.type==='in'?'mk_in':'mk_out')}</button><button class='btn s' data-act='skp' data-id='${p.id}'>${ic('x')}${t('cancel')}</button></div></div><span class='amt ${p.type==='in'?'pos':'neg'}'>${p.type==='in'?'+':'\u2212'}${money(p.amt)}</span></div>`}).join('');
+ return `<div class='card duec'><div class='hd'><h3>${ic('clock')} ${t('due_top')} <span class='tag neg'>${l.length}</span></h3>${l.length>5?`<button class='lk' data-act='goplan' data-v=''>${t('see_all')} \u203a</button>`:''}</div>${rows}</div>`}
 
 /* ---------- Các màn hình ---------- */
 const mon=()=>vm||td().slice(0,7);
@@ -1268,7 +1284,7 @@ function vSet(){const l=L(),st={idb:'st_idb',ls:'st_ls',mem:'st_mem'}[Store.mode
 const VIEWS={home:vHome2,cash:vCash,port:vPort,proj:vProj,stat:vStat,cat:vCat,log:vLog,guide:vGuide,check:vCheck,set:vSet};
 function render(){starSync();applyPrefs();const l=L();document.documentElement.lang=l;document.title=t('app');$('#ttl').innerHTML=`<span class='logo'><svg class='ic' viewBox='0 0 24 24'>${ICON.port}</svg></span>${esc(t('app'))}`;
  $('#nav').innerHTML=ROUTES.filter(r=>!CFG.includes(r)).map(r=>`<button class='pill${r===route?' on':''}' data-act='go' data-v='${r}'><svg viewBox='0 0 24 24' aria-hidden='true'>${ICON[r]}</svg>${t('nav_'+r)}</button>`).join('');
- cfgRender();{const fv=route==='cash'||route==='proj';$('#fab').hidden=!fv;document.body.classList.toggle('nofab',!fv);const fl=route==='proj'?t(pSel&&db.projects.some(p=>p.id===pSel)?'phase':'nav_proj'):t('log');$('#fab').title=fl;const dt=route==='proj'&&pSel&&db.projects.some(p=>p.id===pSel);$('#fab').classList.toggle('fab-ph',!!dt);$('#fab').classList.toggle('fab-p',route==='proj'&&!dt);$('#fab').setAttribute('aria-label',fl)}$('#app').innerHTML=VIEWS[route]();const on=$('#nav .on');if(on&&on.scrollIntoView)on.scrollIntoView({inline:'center',block:'nearest'})}
+ cfgRender();{const aa=route==='port'&&ah&&db.assets.some(x=>x.id===ah),dt=route==='proj'&&pSel&&db.projects.some(p=>p.id===pSel),fv=route==='cash'||route==='proj'||aa;$('#fab').hidden=!fv;document.body.classList.toggle('nofab',!fv);const fl=aa?t('a_h_add'):route==='proj'?t(dt?'phase':'nav_proj'):t('log');$('#fab').title=fl;$('#fab').classList.toggle('fab-ph',!!dt);$('#fab').classList.toggle('fab-p',route==='proj'&&!dt);$('#fab').classList.toggle('fab-ah',!!aa);$('#fab').setAttribute('aria-label',fl)}$('#app').innerHTML=VIEWS[route]();const on=$('#nav .on');if(on&&on.scrollIntoView)on.scrollIntoView({inline:'center',block:'nearest'})}
 function setLang(l){db.settings.lang=l;persist();render()}
 
 /* ---------- Sao lưu / khôi phục ---------- */
@@ -1282,7 +1298,7 @@ function doReset(){openSheet(t('reset'),`<p>${t('reset_q')}</p>`,[{l:t('cancel')
 /* ---------- Sự kiện ---------- */
 const ACT={go:(b,v)=>{$('#cfgm').hidden=true;if(v==='port')ah=null;if(v==='proj')pSel=null;if(location.hash==='#'+v)render();else location.hash=v},flip:()=>setLang(L()==='vi'?'en':'vi'),lang:(b,v)=>setLang(v),
  edit:b=>eform(b.dataset.k,b.dataset.id),add:b=>eform(b.dataset.k),det:b=>detail(b.dataset.k),dkf:(b,v)=>{dk=v;detail('debt')},
- ufp:b=>uf({src:b.dataset.src,ent:b.dataset.ent,act:b.dataset.ac}),uf:()=>route==='proj'?(pSel&&db.projects.some(p=>p.id===pSel)?phForm():pjForm()):uf(),ufj:b=>uf({src:'proj',ent:b.dataset.pj,ph:b.dataset.ph,it:b.dataset.it}),
+ ufp:b=>uf({src:b.dataset.src,ent:b.dataset.ent,act:b.dataset.ac}),uf:()=>route==='port'&&ah?ahForm(ah):route==='proj'?(pSel&&db.projects.some(p=>p.id===pSel)?phForm():pjForm()):uf(),ufj:b=>uf({src:'proj',ent:b.dataset.pj,ph:b.dataset.ph,it:b.dataset.it}),
  adjf:adjForm,tx:b=>txDetail(b.dataset.id),sub:(b,v)=>{sub=v;render()},mprev:()=>{vm=shiftM(mon(),-1);render()},mnext:()=>{vm=shiftM(mon(),1);render()},
  npl:(b,v)=>plForm(v),epl:b=>plForm(null,b.dataset.id),mk:b=>apForm(b.dataset.id),pf:(b,v)=>{pf=v;render()},
  ptog:b=>{const p=db.plans.find(x=>x.id===b.dataset.id);if(p){p.off=!b.checked;persist();render()}},
@@ -1292,7 +1308,7 @@ const ACT={go:(b,v)=>{$('#cfgm').hidden=true;if(v==='port')ah=null;if(v==='proj'
  exp:doExport,imp:doImport,rst:doReset,pmode:(b,v)=>{const p=db.projects.find(x=>x.id===pSel);if(p){p.pmode=v;persist();render()}},stars:()=>starSheet(),gsx:()=>{db.settings.gs=1;persist();render()},fck:(b,v)=>{fc.k=v;render()},fcg:(b,v)=>{fc.g=v;render()},
  gprev:()=>{if(gi>0){gi--;render();scrollTo(0,0)}},gnext:()=>{if(gi<GD.length-1){gi++;render();scrollTo(0,0)}},glv:(b,v)=>{const k=GD.findIndex(x=>x.lv===+v);if(k>=0){gi=k;render()}},gtoc:()=>gToc(),gjump:(b,v)=>{gi=+v;closeSheet();render();scrollTo(0,0)},
  gseed:()=>{seedTo(GD[gi].seed);render();toast(t('g_seeded'))},greset:()=>{const st=db.settings;db=blank();db.settings=Object.assign({},st);render();toast(t('g_reset_ok'))},gtry:(b,v)=>{GD[gi].try[+v][1]()},
- qwho:b=>qwho(b.dataset.for),selclr:b=>{const e=$('#'+b.dataset.for);if(e){e.value='';dirty=true}},nwho:()=>whoForm(),ewho:b=>whoForm(b.dataset.id),ahist:b=>{closeSheet();ah=b.dataset.id;if(route==='port'){render();scrollTo(0,0)}else location.hash='port'},ahb:()=>{ah=null;render()},ahn:b=>ahForm(b.dataset.id),ahe:b=>ahForm(b.dataset.id,b.dataset.hid),ahimg:b=>ahImg(b.dataset.id,b.dataset.hid,+b.dataset.i),ahrm:b=>{AH.imgs.splice(+b.dataset.i,1);ahPrev();dirty=true},tfo:()=>tfSheet(),tfc:()=>{tfReset();render()},drill:(b,v)=>{const fn=DRQ[v];if(fn)openDrill(fn,b.closest('.drl')?ctx:null)},syc:()=>{const v=($('#sy_cid')||{}).value;if(!v||!v.trim())return toast(t('sy_e_cid'));syncCfg().cid=v.trim();syncSave();render()},syi:()=>syLogin(),syn:()=>syncNow(true),syo:()=>syLogout(),
+ qwho:b=>qwho(b.dataset.for),selclr:b=>{const e=$('#'+b.dataset.for);if(e){e.value='';dirty=true}},nwho:()=>whoForm(),ewho:b=>whoForm(b.dataset.id),ahist:b=>{closeSheet();ah=b.dataset.id;if(route==='port'){render();scrollTo(0,0)}else location.hash='port'},ahb:()=>{ah=null;render()},ahn:b=>ahForm(b.dataset.id),ahe:b=>ahForm(b.dataset.id,b.dataset.hid),ahimg:b=>ahImg(b.dataset.id,b.dataset.hid,+b.dataset.i),ahrm:b=>{AH.imgs.splice(+b.dataset.i,1);ahPrev();dirty=true},airm:b=>{AIM.imgs.splice(+b.dataset.i,1);const e=$('#e_prev');if(e)e.innerHTML=aiThumbs();dirty=true},skp:b=>{const p=db.plans.find(x=>x.id===b.dataset.id);if(p){p.off=true;persist();render()}},tfo:()=>tfSheet(),tfc:()=>{tfReset();render()},drill:(b,v)=>{const fn=DRQ[v];if(fn)openDrill(fn,b.closest('.drl')?ctx:null)},syc:()=>{const v=($('#sy_cid')||{}).value;if(!v||!v.trim())return toast(t('sy_e_cid'));syncCfg().cid=v.trim();syncSave();render()},syi:()=>syLogin(),syn:()=>syncNow(true),syo:()=>syLogout(),
  syx:()=>{const c=syncCfg();c.cid='';SYNC.tc=null;syncSave();render()},
  ckt:(b,v)=>{ckOpen=ckOpen===v?'':v;render()},ckgo:(b,v)=>{const f=FEATS.find(x=>x.k===v);if(f)f.go()},
  nunit:()=>unitForm(),eunit:b=>unitForm(b.dataset.id),qunit:b=>qunit(b.dataset.for),ufmic:()=>ufListen(),ufgo:()=>ufAnalyze(),inst:()=>{const p=window._ip;if(p){p.prompt();window._ip=null;render()}},frm:(b,v)=>{db.settings.frame=v;persist();render()},fsz:(b,v)=>{db.settings.fs=+v;persist();render()},cfg:()=>{const m=$('#cfgm');m.hidden=!m.hidden},ncat:()=>catForm(),ecat:b=>catForm(b.dataset.id),qcat:b=>qcat(b.dataset.for)};
@@ -1305,6 +1321,7 @@ document.addEventListener('change',e=>{const x=e.target,a=x.dataset.act;
  else if(a==='ufr'){ufRead();F._d=1;ufShow()}
  else if(x.id==='sy_auto'){const c=syncCfg();c.auto=x.checked;syncSave();if(c.auto)syncNow(false)}
  else if(a==='adjr')adjSet(true)
+ else if(x.id==='e_f'){aiAdd(x)}
  else if(x.id==='s_fs'){db.settings.fs=+x.value;persist();render()}
  else if(x.id==='s_ff'){db.settings.ff=x.value;persist();render()}
  else if(x.id==='p_r'){$('#p_wd_w').hidden=x.value!=='week';$('#p_md_w').hidden=x.value!=='month'}
